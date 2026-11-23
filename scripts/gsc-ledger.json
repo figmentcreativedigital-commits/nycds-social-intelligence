@@ -77,7 +77,7 @@
     },
     "2026-11-09": {
       "clicks": 42,
-      "impressions": 1534,
+      "impressions": 1535,
       "ctr": 2.74,
       "nameCtr": 6.1,
       "doctorCtr": 5.8,
@@ -85,9 +85,24 @@
       "nameImpressions": 82,
       "doctorClicks": 16,
       "doctorImpressions": 275,
-      "position": 38.6,
+      "position": 38.5,
       "nameRule": "v1-nov3",
-      "source": "gsc-pull 2026-11-16T13:35:09.675Z"
+      "source": "gsc-pull 2026-11-16T13:35:09.675Z",
+      "restated": "gsc-pull 2026-11-23T13:48:08.851Z"
+    },
+    "2026-11-16": {
+      "clicks": 33,
+      "impressions": 1941,
+      "ctr": 1.7,
+      "nameCtr": 12.9,
+      "doctorCtr": 4,
+      "nameClicks": 9,
+      "nameImpressions": 70,
+      "doctorClicks": 9,
+      "doctorImpressions": 224,
+      "position": 38.5,
+      "nameRule": "v1-nov3",
+      "source": "gsc-pull 2026-11-23T13:48:08.851Z"
     }
   },
   "eec": {
@@ -141,12 +156,22 @@
     },
     "2026-11-09": {
       "clicks": 58,
-      "impressions": 1089,
-      "ctr": 5.33,
-      "usPosition": 8.24,
+      "impressions": 1094,
+      "ctr": 5.3,
+      "usPosition": 8.23,
       "usClicks": 51,
-      "usImpressions": 846,
-      "source": "gsc-pull 2026-11-16T12:53:14.734Z"
+      "usImpressions": 849,
+      "source": "gsc-pull 2026-11-16T12:53:14.734Z",
+      "restated": "gsc-pull 2026-11-23T14:14:20.299Z"
+    },
+    "2026-11-16": {
+      "clicks": 60,
+      "impressions": 2450,
+      "ctr": 2.45,
+      "usPosition": 13.91,
+      "usClicks": 52,
+      "usImpressions": 1819,
+      "source": "gsc-pull 2026-11-23T14:14:20.299Z"
     }
   }
 }

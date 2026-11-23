@@ -45,6 +45,13 @@
       "googleVisits": 78,
       "source": "ga4-pull 2026-11-16T12:53:32.486Z",
       "note": "our own traffic filtered out of every report"
+    },
+    "2026-11-16": {
+      "newUsers": 181,
+      "sessions": 230,
+      "googleVisits": 86,
+      "source": "ga4-pull 2026-11-23T14:14:44.752Z",
+      "note": "our own traffic filtered out of every report"
     }
   },
   "nycds": {
@@ -73,7 +80,15 @@
       "sessions": 77,
       "googleVisits": 16,
       "source": "ga4-pull 2026-11-16T13:35:41.658Z",
-      "note": "as reported: no spam referral this week; 3 sessions from figmentcreative.com (Figment’s own visits) kept in, as NYCDS has no own-traffic rule"
+      "note": "as reported: no spam referral this week; 3 sessions from figmentcreative.com (Figment’s own visits) kept in, as NYCDS has no own-traffic rule",
+      "restated": "ga4-pull 2026-11-23T13:48:36.929Z"
+    },
+    "2026-11-16": {
+      "newUsers": 3,
+      "sessions": 67,
+      "googleVisits": 15,
+      "source": "ga4-pull 2026-11-23T13:48:36.929Z",
+      "note": "as reported: no spam referral; 2 sessions from Figment’s Manhattan guide preview kept in, as NYCDS has no own-traffic rule"
     }
   }
 }
