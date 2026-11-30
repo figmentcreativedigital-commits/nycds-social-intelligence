@@ -84,17 +84,32 @@
     },
     "2026-11-16": {
       "followers": 804,
-      "views": 2924,
-      "reach": 1466,
-      "reachPerDay": 209,
+      "views": 2926,
+      "reach": 1469,
+      "reachPerDay": 210,
       "interactions": 138,
       "er": 9.43,
       "accountsEngaged": 142,
       "storiesImpressions": 172,
-      "fbViews": 189,
+      "fbViews": 191,
       "fbPageVisits": 8,
       "fbFollowers": 980,
-      "source": "metricool-pull 2026-11-23T13:47:47.233Z"
+      "source": "metricool-pull 2026-11-23T13:47:47.233Z",
+      "restated": "metricool-pull 2026-11-30T14:12:01.036Z"
+    },
+    "2026-11-23": {
+      "followers": 807,
+      "views": 2474,
+      "reach": 838,
+      "reachPerDay": 120,
+      "interactions": 61,
+      "er": 7.26,
+      "accountsEngaged": 81,
+      "storiesImpressions": 261,
+      "fbViews": 119,
+      "fbPageVisits": 4,
+      "fbFollowers": 980,
+      "source": "metricool-pull 2026-11-30T14:12:01.036Z"
     }
   },
   "eec": {

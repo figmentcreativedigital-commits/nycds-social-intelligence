@@ -92,7 +92,7 @@
     },
     "2026-11-16": {
       "clicks": 33,
-      "impressions": 1941,
+      "impressions": 1942,
       "ctr": 1.7,
       "nameCtr": 12.9,
       "doctorCtr": 4,
@@ -102,7 +102,22 @@
       "doctorImpressions": 224,
       "position": 38.5,
       "nameRule": "v1-nov3",
-      "source": "gsc-pull 2026-11-23T13:48:08.851Z"
+      "source": "gsc-pull 2026-11-23T13:48:08.851Z",
+      "restated": "gsc-pull 2026-11-30T14:12:08.088Z"
+    },
+    "2026-11-23": {
+      "clicks": 27,
+      "impressions": 2234,
+      "ctr": 1.21,
+      "nameCtr": 10.3,
+      "doctorCtr": 7,
+      "nameClicks": 7,
+      "nameImpressions": 68,
+      "doctorClicks": 10,
+      "doctorImpressions": 142,
+      "position": 48.7,
+      "nameRule": "v1-nov3",
+      "source": "gsc-pull 2026-11-30T14:12:08.088Z"
     }
   },
   "eec": {
