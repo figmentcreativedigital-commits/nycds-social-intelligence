@@ -33,8 +33,8 @@
 
    ADS AND EMAIL — no email November 30 – December 6 (Walter, Dec 7); none
      since November 5. The Smile Pass Intro Offer ($79) email is a draft.
-     detail.email is null. No ads reported; Metricool shows no paid reach
-     on any NYCDS Instagram piece.
+     detail.email is null. No ads ran (Walter, Dec 7); Metricool shows no
+     paid reach on any NYCDS Instagram piece.
 
    SHORT LINKS — Short.io API pull, path view, unfiltered, every week read
      December 7 (Walter, Nov 9). Booking 31 against 116; trend 55, 102, 75,
@@ -57,7 +57,12 @@
    SOCIAL — hidden until the social lead’s write-up arrives after first review.
 
    SMILE PASS — July 1 – December 6. GA4 pull: 3,445 new visitors, 11 this
-     week against 13. Organic social from the Metricool connector, read
+     week against 13; 19 sessions against 17, 22 page views against 17.
+     Site Kit weekly report for nycsmilepass.com (Walter, Dec 7): 17 visitors
+     against 15 (+13.3%; all users, not only new), Direct 10 against 9,
+     Organic Search 6 against 3, Organic Social 0; homepage 16 page views,
+     Special Pricing 3, Join 2; Search 5 clicks and 59 impressions against
+     40, the same as the Search Console pull. Organic social from the Metricool connector, read
      December 7: Instagram 51 followers, Facebook 40; 8 reels, 4,381 organic
      views, 340 average reach; 3 new feed posts (Dec 2 – 4) promoting the
      $79 offer, 47 reach and 5 interactions in all.
@@ -124,7 +129,7 @@ export const REPORT = {
   brief: {
     title: "The Brief",
     lede: "The week in brief.",
-    head: "Google clicks 35 against 27, appearances 2,471 (the most of the 5 weeks), click rate 1.42%; doctor pages 13 clicks from 251 appearances, Dr. Farahani’s page 7. Instagram reach per day 201 against 120, views 2,955, followers 811, but interactions 24 against 61 and engagement rate 1.71%. Booking links 31 against 116, every location down. Facebook views 219, page visits 28. Smile Pass 11 new visitors with no ads reported; leads hold at 10.",
+    head: "Google clicks 35 against 27, appearances 2,471 (the most of the 5 weeks), click rate 1.42%; doctor pages 13 clicks from 251 appearances, Dr. Farahani’s page 7. Instagram reach per day 201 against 120, views 2,955, followers 811, but interactions 24 against 61 and engagement rate 1.71%. Booking links 31 against 116, every location down. Facebook views 219, page visits 28. Smile Pass 17 visitors against 15, 11 of them new; no ads ran; leads hold at 10.",
     /* The masthead lead, restructured November 16 (Walter: the 3-sentence
        paragraph at display size read as a wall of text). It runs kicker,
        headline, deck, figures, as the EEC report has since November 2.
@@ -305,7 +310,7 @@ export const REPORT = {
       body:
         "Every location fell: Plaza District 37 to 7, Lenox Hill 25 to 7, Murray Hill 25 to 5, Upper East Side 23 to 7, all locations 6 to 5. The main website link fell to 3 from 47 and the link page to 7 from 9. Earlier weeks read the same as on November 30 (55, 102, 75, 116), so this is not Short.io restating them. 31 is the lowest of the 5 weeks shown.",
       so:
-        "Check whether anything changed around November 30 where the booking links are posted (Google Business Profiles, the Instagram bio, the website) and on the Weave and Dentrix booking pages. Re-read next Monday; Short.io can still add clicks to the week.",
+        "The website’s booking buttons still use the short links, and the Google Business Profiles never did (checked December 7: their Website buttons go straight to nycdentalsmiles.com, and the Plaza District and Murray Hill appointment links straight to Dentrix Ascend), so these clicks come from the website and the Instagram link page. Compare referrers and browsers for the 2 weeks in Short.io, and re-read next Monday; Short.io can still add clicks to the week.",
     },
     {
       tag: "issue",
@@ -333,9 +338,9 @@ export const REPORT = {
     },
     {
       tag: "issue",
-      title: "Smile Pass is quiet, and the $79 offer email has not gone out",
+      title: "The $79 offer email has not gone out, and the offer ends December 31",
       body:
-        "11 new visitors November 30 – December 6 against 13, /nycsmilepass 1 click, and no new membership leads for 4 weeks; leads hold at 10. No ads reported, and no email has gone out since November 5; the Smile Pass Intro Offer ($79) email is still a draft, with the offer ending December 31. 3 more Instagram posts promoted the offer, reaching 47 accounts with 5 interactions. Google sent 5 clicks to nycsmilepass.com, against none.",
+        "Smile Pass drew 17 visitors November 30 – December 6 against 15 (Site Kit), 11 of them new against 13, and Google sent 5 clicks against none. /nycsmilepass drew 1 click. No new membership leads for 4 weeks; leads hold at 10. No ads ran, and no email has gone out since November 5; the Smile Pass Intro Offer ($79) email is still a draft. 3 more Instagram posts promoted the offer, reaching 47 accounts with 5 interactions.",
       so:
         "Send the Smile Pass intro offer email before December 31, and wire lead capture to Meta and GA4 before any new ad runs.",
     },
@@ -383,7 +388,7 @@ export const REPORT = {
     },
     {
       action: "Pull the October and November boost figures for the record",
-      why: "The boosted post behind most of /nycds-website’s Facebook clicks in October and early November was never pulled from Ads Manager. No ads reported this week.",
+      why: "The boosted post behind most of /nycds-website’s Facebook clicks in October and early November was never pulled from Ads Manager. No ads ran this week.",
       owner: "Account — Figment",
       measure: "Boost reach, spend and dates in the cycle ledger.",
     },
@@ -611,9 +616,9 @@ export const REPORT = {
     title: "NYC Smile Pass",
     dateLine: "July 1 – December 6, 2026, since launch",
     lede:
-      "Smile Pass since July 1. 10 membership leads to date, none new for 4 weeks. November 30 – December 6 drew 11 new visitors, against 13, with no ads reported, and /nycsmilepass 1 click. 3 more Instagram posts promoted the $79 introductory offer, which ends December 31; the offer email is still a draft. Google sent 5 clicks to the site, against none. The October 23 Dr. Tamay reel remains the strongest Smile Pass piece, now at 3,447 views.",
+      "Smile Pass since July 1. 10 membership leads to date, none new for 4 weeks. November 30 – December 6 drew 17 visitors in all, against 15 (Site Kit), 11 of them new, against 13, with no ads running. Google search sent 5 clicks, against none; organic search brought 6 visitors and Direct 10. /nycsmilepass drew 1 click. 3 more Instagram posts promoted the $79 introductory offer, which ends December 31; the offer email is still a draft. The October 23 Dr. Tamay reel remains the strongest Smile Pass piece, now at 3,447 views.",
     ledeClient:
-      "An overview of NYC Smile Pass since July 1. The site has recorded 10 membership leads and 3,445 new visitors since launch, and new posts this week promote the introductory membership rate, which runs through December 31. The Dr. Tamay reel remains the strongest Smile Pass post so far.",
+      "An overview of NYC Smile Pass since July 1. The site has recorded 10 membership leads and 3,445 new visitors since launch. This week it drew 17 visitors, up from 15, and 5 clicks from Google search. New posts promote the introductory membership rate, which runs through December 31. The Dr. Tamay reel remains the strongest Smile Pass post so far.",
     kv: [
       { k: "Membership leads", v: "10" },
       { k: "New website visitors", v: "3,445" },
@@ -657,7 +662,7 @@ export const REPORT = {
       /* indices into `daily`: 41 = Aug 11, 60 = Aug 30 */
       band: { from: 41, to: 60, label: "August campaign" },
       note:
-        "New website visitors each day since July 1. 2,067 of the 3,445 arrived between August 11 and 30, during the launch campaign. November 30 – December 6 drew 11, against 13 the week before, with no ads reported. The same week, /nycsmilepass drew 1 click.",
+        "New website visitors each day since July 1. 2,067 of the 3,445 arrived between August 11 and 30, during the launch campaign. November 30 – December 6 drew 11, against 13 the week before, with no ads running; counting returning visitors, Site Kit shows 17 against 15. The same week, /nycsmilepass drew 1 click.",
       noteClient:
         "New website visitors each day since July 1. Most arrived during the August launch campaign and the fall campaign, which ran from October to November 9.",
     },
@@ -740,7 +745,7 @@ export const REPORT = {
         { k: "Most common search", v: "“nyc dental smiles”" },
       ],
       note:
-        "July 1 – December 6, from the daily export. The query list shows 172 appearances for “nyc dental smiles” and 37 for “dental membership plan nyc”. The join page drew 3 clicks from 60 appearances. November 30 – December 6 drew 5 clicks from 59 appearances, against none from 40.",
+        "July 1 – December 6, from the daily export. The query list shows 172 appearances for “nyc dental smiles” and 37 for “dental membership plan nyc”. The join page drew 3 clicks from 60 appearances. November 30 – December 6 drew 5 clicks from 59 appearances, against none from 40: 4 to the homepage and 1 to the join page, as Site Kit also shows.",
       noteClient:
         "Search presence is still early for a new site. The search that most often showed Smile Pass was the NYC Dental Smiles name, and the site has drawn 50 clicks from Google since July, 5 of them this week.",
     },
@@ -758,8 +763,8 @@ export const REPORT = {
           client: { t: "The engagement ad brought 336 profile visits", b: "The engagement ad drew 336 visits to the Smile Pass Instagram profile at 30 cents each, and the account has grown to 51 followers." },
         },
         {
-          t: "Visits have been quiet since the ads ended",
-          b: "11 new visitors from November 30 to December 6 against 13, 4 of them on November 30 and 4 on December 4. Paid sources have added no visits since November 9; Direct reached 308 and Google search 140. The 3 new offer posts reached 47 accounts.",
+          t: "Visitors rose to 17 with no ads running",
+          b: "Site Kit counts 17 visitors from November 30 to December 6 against 15: Direct 10 against 9, organic search 6 against 3, unpaid social none. 11 were new, against 13. The GA4 pull reads 19 sessions against 17 and 22 page views against 17; the homepage drew 16 views and the Special Pricing page 3. Paid sources have added no visits since November 9. The 3 new offer posts reached 47 accounts.",
           client: { t: "The ads reached beyond Instagram and Facebook", b: "Audience Network, Meta’s placements across other apps and sites, brought 1,024 visits during the campaigns, 27% of all visits to the site." },
         },
         {
@@ -784,7 +789,7 @@ export const REPORT = {
       ],
     },
     method:
-      "New visitor totals come from GA4’s daily series, July 1 – December 6, property NYC Dental Smiles Membership; visits by source cover the same dates. August campaign figures are Meta’s August export. Fall ad figures are Meta’s final campaign export for October 1 – November 10; both ads ended November 9. Short link clicks are Short.io, November 30 – December 6. Social figures are organic only, from July 10, from Metricool, because account totals include ad delivery. Search covers July 1 – December 6. Membership leads are the website’s own lead list, with repeat entries removed.",
+      "New visitor totals come from GA4’s daily series, July 1 – December 6, property NYC Dental Smiles Membership; visits by source cover the same dates. August campaign figures are Meta’s August export. Fall ad figures are Meta’s final campaign export for October 1 – November 10; both ads ended November 9. Short link clicks are Short.io, November 30 – December 6. Social figures are organic only, from July 10, from Metricool, because account totals include ad delivery. Search covers July 1 – December 6. Membership leads are the website’s own lead list, with repeat entries removed. Weekly visitors in all and by channel come from Site Kit’s weekly report for nycsmilepass.com, which reads the site’s Google Analytics.",
     methodClient:
       "Figures cover July 1 to December 6, 2026. Website figures are from Google Analytics, ad figures from Meta for October 1 to November 9, social figures from Metricool and search figures from Google Search Console. Membership leads are from the website’s own records. Social figures cover unpaid posts only.",
   },
