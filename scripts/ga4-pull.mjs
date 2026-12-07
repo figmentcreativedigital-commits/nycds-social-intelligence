@@ -57,9 +57,10 @@ const CLIENTS = {
   /* excludeSources: our own traffic, left out of every report with a
      session-source filter (Walter, November 9, 2026). Visits through the
      review prototype and figmentcreative.com are Figment's, not the
-     practice's audience. */
+     practice's audience. serpcraft.online is a spam referral, left out the
+     same way from December 7, 2026 (Walter). */
   eec: { name: "Edgard El Chaar, DDS, PC", host: "edgardelchaar.com", idEnv: "GA4_EEC_PROPERTY", from: "2026-09-28",
-    excludeSources: ["eec-prototype.vercel.app", "figmentcreative.com"] },
+    excludeSources: ["eec-prototype.vercel.app", "figmentcreative.com", "serpcraft.online"] },
   smilepass: { name: "NYC Smile Pass", host: "nycsmilepass.com", idEnv: "GA4_SMILEPASS_PROPERTY", from: "2026-07-01" },
 };
 
@@ -473,7 +474,7 @@ function render(pull, ledger) {
   p(`GA4 pull · ${CLIENTS[clientId].name} · property ${pull.property.id} (${pull.property.name})`);
   p(`Week: ${range(mon)}, ${mon.slice(0, 4)} · Monday to Sunday in the property's time zone · against ${range(prev)}`);
   p(`Read: ${new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }).format(new Date(pull.readAt))} New York. GA keeps processing for a few days: sessions can still move by 1 or 2.`);
-  if (pull.excludedSources?.length) p(`Our own traffic left out of every figure: ${pull.excludedSources.join(", ")}.`);
+  if (pull.excludedSources?.length) p(`Left out of every figure (our own traffic and spam referrals): ${pull.excludedSources.join(", ")}.`);
   p();
   p("TOTALS");
   p(`  Sessions          ${int(sessions(cur)).padStart(6)}   from ${int(sessions(pre))}`);

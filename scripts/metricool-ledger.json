@@ -207,14 +207,26 @@
     },
     "2026-11-23": {
       "followers": 3370,
-      "views": 7479,
-      "reach": 4138,
-      "reachPerDay": 591,
-      "interactions": 166,
-      "er": 4.01,
+      "views": 7495,
+      "reach": 4141,
+      "reachPerDay": 592,
+      "interactions": 180,
+      "er": 4.34,
       "accountsEngaged": 183,
       "storiesImpressions": 825,
-      "source": "metricool-pull 2026-11-30T14:39:59.270Z"
+      "source": "metricool-pull 2026-11-30T14:39:59.270Z",
+      "restated": "metricool-pull 2026-12-07T15:17:12.056Z"
+    },
+    "2026-11-30": {
+      "followers": 3380,
+      "views": 3710,
+      "reach": 1230,
+      "reachPerDay": 176,
+      "interactions": 22,
+      "er": 1.79,
+      "accountsEngaged": 64,
+      "storiesImpressions": 620,
+      "source": "metricool-pull 2026-12-07T15:17:12.056Z"
     }
   }
 }

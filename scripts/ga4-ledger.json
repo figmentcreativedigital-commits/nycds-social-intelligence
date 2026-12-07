@@ -55,10 +55,18 @@
     },
     "2026-11-23": {
       "newUsers": 210,
-      "sessions": 245,
+      "sessions": 246,
       "googleVisits": 79,
       "source": "ga4-pull 2026-11-30T14:40:20.130Z",
-      "note": "our own traffic filtered out of every report"
+      "note": "our own traffic filtered out of every report",
+      "restated": "ga4-pull 2026-12-07T15:17:21.860Z"
+    },
+    "2026-11-30": {
+      "newUsers": 206,
+      "sessions": 269,
+      "googleVisits": 88,
+      "source": "ga4-pull 2026-12-07T15:17:21.860Z",
+      "note": "our own traffic filtered out of every report; 1 serpcraft.online session still in (filtered in the pull from Dec 14)"
     }
   },
   "nycds": {
