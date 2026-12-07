@@ -58,8 +58,13 @@ const CLIENTS = {
     metricoolBlogId: 6419911,
     gscSiteEnv: "GSC_EEC_SITE",
     ga4IdEnv: "GA4_EEC_PROPERTY",
-    // Keep in step with ga4-pull.mjs (Walter, November 9, 2026).
-    excludeSources: ["eec-prototype.vercel.app", "figmentcreative.com"],
+    // Keep in step with ga4-pull.mjs (Walter, November 9, 2026). serpcraft.online
+    // is a spam referral, left out from December 7, 2026 (Walter).
+    excludeSources: ["eec-prototype.vercel.app", "figmentcreative.com", "serpcraft.online"],
+    // Facebook (Metricool), monthly Search query and page lists and GA4 sources
+    // over the whole span, as NYCDS, for the 2026 in Review deck (December 7, 2026).
+    facebook: true,
+    extended: true,
     shortio: "eec",
     // Search and website figures are US only (Walter, November 9, 2026).
     // All-country totals are still read, for the self-check and for context.
