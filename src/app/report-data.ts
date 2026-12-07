@@ -2,13 +2,13 @@
    REPORT DATA  ·  NYC Dental Smiles
    --------------------------------------------------------------------------
    THIS CYCLE — a single week.
-     November 23 – 29 against November 16 – 22: two 7-day windows, Monday to
-     Sunday, directly comparable. Built on the 4 API pulls
-     (scripts/*-pull.mjs), all read November 30, 9:11 – 9:12 AM. Metricool
-     account totals for both weeks read November 30: November 16 – 22 views
-     2,924 to 2,926, reach per day 209 to 210, Facebook views 189 to 191.
-     Per-piece figures keep their day-after reading (interactions 138,
-     engagement rate 9.43%).
+     November 30 – December 6 against November 23 – 29: two 7-day windows,
+     Monday to Sunday, directly comparable. Built on the 4 API pulls
+     (scripts/*-pull.mjs), all read December 7, 8:40 AM. Metricool account
+     totals for both weeks read December 7: November 23 – 29 views 2,474 to
+     2,480; reach per day, Facebook views and page visits unchanged.
+     Per-piece figures keep their day-after reading (interactions 61,
+     engagement rate 7.26%).
 
    MASTHEAD — brief.lead (kicker, headline, deck, 4 figures). Headline is
      one idea; every figure renders in both builds. brief.head is the
@@ -17,44 +17,51 @@
    READ-DATE RULE — Metricool per-piece figures are each read the day after
      their week closed.
 
-   WEBSITE (GA4) — the October 19 fix still does not show. The pull reads 52
-     sessions and 3 new visitors; 2 sessions and 2 new visitors came from a
-     spam referral (serpcraft.online, no engagement), dropped silently: 50
-     sessions, 1 new visitor, 22 with no source (44%). All 3 new visitors
-     landed on the homepage, so the 2 spam sessions are taken from its
-     landing views: 28 less 2 = 26. All 3 new visitors were on desktop, so the
-     2 spam visitors are taken from desktop users too: 22 desktop and 9
-     mobile of 31, 71% and 29% (the pull reads 24 and 9 of 33). 2 sessions came
-     from the November 2025 postcard QR code (directmail / qr). Client copy
-     says website figures are being confirmed; no comparison.
+   WEBSITE (GA4) — the October 19 fix still does not show. The pull reads 64
+     sessions and 4 new visitors; 3 sessions and 3 new visitors came from a
+     spam referral (serpcraft.online, no engagement), dropped silently: 61
+     sessions, 1 new visitor, 27 with no source (44%). All 4 new visitors
+     landed on the homepage, so the 3 spam sessions are taken from its
+     landing views: 42 less 3 = 39. The 1 other new visitor came from
+     m.facebook.com, so the mobile new visitor is that one and the 3 spam
+     visitors are desktop: 17 desktop and 19 mobile of 36, 47% and 53% (the
+     pull reads 20 and 19 of 39). 8 sessions came from Figment’s Manhattan
+     guide preview (nycds-manhattan-guide-4w6siev8q.vercel.app), kept in as
+     NYCDS has no own-traffic rule; 1 from the postcard QR code (directmail /
+     qr); 1 from m.facebook.com. Client copy says website figures are being
+     confirmed; no comparison.
 
-   ADS AND EMAIL — none November 23 – 29 (Walter, Nov 30). The Thanksgiving
-     email passed unsent; the Smile Pass Intro Offer ($79) email is a draft.
-     detail.email is null.
+   ADS AND EMAIL — no email November 30 – December 6 (Walter, Dec 7); none
+     since November 5. The Smile Pass Intro Offer ($79) email is a draft.
+     detail.email is null. No ads reported; Metricool shows no paid reach
+     on any NYCDS Instagram piece.
 
    SHORT LINKS — Short.io API pull, path view, unfiltered, every week read
-     November 30 (Walter, Nov 9). Booking 116 against 75; trend 60, 55, 102,
-     75, 116 (October 26 now 60: 59 on Nov 16, 51 on Nov 23). Plaza District
-     37, Lenox Hill 25, Murray Hill 25, Upper East Side 23, all locations 6,
-     Dentrix Ascend links included. Veterans Day nomination 1. /nycsmilepass
-     0. /* catch-all 2. Left out (Walter, Nov 30): /o7cvpm (Weave booking
-     request, 1), /hYDr9l (Nov 2025 postcard QR, 2), /nycds-locations (2);
-     /4NwBwU (1) and /dgMYW6 (1) as before.
+     December 7 (Walter, Nov 9). Booking 31 against 116; trend 55, 102, 75,
+     116, 31 (earlier weeks read the same as on November 30). Plaza
+     District 7, Lenox Hill 7, Upper East Side 7, Murray Hill 5, all
+     locations 5, Dentrix Ascend links included. /nycds-website 3 (from 47),
+     link page 7 (from 9). Veterans Day nomination 2 (/y9wdZ7). /nycsmilepass
+     1. /* catch-all 3. Left out: /thewellnessconnection (7) and /4NwBwU (1),
+     ignored since Nov 9; /o7cvpm, /hYDr9l and /nycds-locations (Walter, Nov
+     30) drew none.
 
-   SEARCH — Search Console API pull (the Chart.csv figures). November 16 –
-     22 re-read November 30: 33 clicks on 1,942 appearances (reported
-     1,941). Searches by name on rule v1-nov3 (the site’s doctor pages now
-     list 8 surnames, Eisdorfer gone; Giraldo still listed): 7 clicks from 68
-     appearances. Doctor pages: 10 clicks from 142 appearances.
+   SEARCH — Search Console API pull (the Chart.csv figures). November 23 –
+     29 re-read December 7: 27 clicks on 2,235 appearances (reported 2,234).
+     Searches by name on rule v1-nov3: the site’s doctor pages now list 7
+     surnames, Giraldo gone (she has retired), so the rule no longer matches
+     her name. This week 6 clicks from 67 appearances; the week before re-read
+     on the same list, 7 from 64 (10.9%, reported 10.3%). Earlier weeks keep
+     their published figures. Doctor pages: 13 clicks from 251 appearances.
 
    SOCIAL — hidden until the social lead’s write-up arrives after first review.
 
-   SMILE PASS — July 1 – November 29. GA4 pull: 3,434 new visitors, 13 this
-     week against 8. Organic social from the Metricool connector, read
-     November 30: Instagram 51 followers, Facebook 40; 8 reels, 4,317 organic
-     views, 327 average reach; 3 new feed posts (Nov 25 – 27) promoting the
-     $79 offer, 47 reach and 3 interactions in all.
-     Membership leads 10, none new (Walter, Nov 30): the lead list of 12
+   SMILE PASS — July 1 – December 6. GA4 pull: 3,445 new visitors, 11 this
+     week against 13. Organic social from the Metricool connector, read
+     December 7: Instagram 51 followers, Facebook 40; 8 reels, 4,381 organic
+     views, 340 average reach; 3 new feed posts (Dec 2 – 4) promoting the
+     $79 offer, 47 reach and 5 interactions in all.
+     Membership leads 10, none new (Walter, Dec 7): the lead list of 12
      entries, less 2 repeat submissions. Names stay out of this file because
      the repo is public.
      Fall ads: Meta’s final export for October 1 – November 10, unchanged.
@@ -79,9 +86,9 @@ export const REPORT = {
   client: { name: "NYC Dental Smiles", short: "NYCDS", agency: "Figment Creative" },
 
   period: {
-    label: "November 23 – 29, 2026",
+    label: "November 30 – December 6, 2026",
     length: "7 days",
-    comparedWith: "the 7 days before it (November 16 – 22)",
+    comparedWith: "the 7 days before it (November 23 – 29)",
     paidStatus:
       "Both weeks are 7 days, Monday to Sunday, so every comparison is direct.",
   },
@@ -92,7 +99,7 @@ export const REPORT = {
       lede: "Each measure this week and the week before, with its trend over the last 5 weeks. This week is the plum point.",
     },
     worked: {
-      title: "A National Flossing Day reel led the week",
+      title: "A full-mouth reconstruction case led the week",
       galleryTitle: "The feed pieces from this week, ranked by views",
     },
     attention: {
@@ -117,7 +124,7 @@ export const REPORT = {
   brief: {
     title: "The Brief",
     lede: "The week in brief.",
-    head: "Booking links 116 against 75, the most of the 5 weeks, every location up; Plaza District 37 from 19. Doctor-page click rate 7.0% from 4.0%; Google appearances 2,234 against 1,942, but clicks 27 against 33, click rate 1.21% and position 48.7 from 38.5. Instagram after the Dr. Tamay week: reach per day 120 against 210, interactions 61 against 138, engagement rate 7.26%; the flossing reel drew 617 views and 46 interactions. Followers 807. Smile Pass 13 new visitors with no ads running; leads hold at 10.",
+    head: "Google clicks 35 against 27, appearances 2,471 (the most of the 5 weeks), click rate 1.42%; doctor pages 13 clicks from 251 appearances, Dr. Farahani’s page 7. Instagram reach per day 201 against 120, views 2,955, followers 811, but interactions 24 against 61 and engagement rate 1.71%. Booking links 31 against 116, every location down. Facebook views 219, page visits 28. Smile Pass 11 new visitors with no ads reported; leads hold at 10.",
     /* The masthead lead, restructured November 16 (Walter: the 3-sentence
        paragraph at display size read as a wall of text). It runs kicker,
        headline, deck, figures, as the EEC report has since November 2.
@@ -126,48 +133,48 @@ export const REPORT = {
        `head` above is internal (shown under the figures in the internal
        build). Each figure carries last week's value in `was`. */
     lead: {
-      kicker: "Booking links",
-      headline: "Every location drew more booking clicks, led by Plaza District.",
-      deck: "Plaza District nearly doubled to 37, and the 116 clicks in all were the most of the last 5 weeks.",
+      kicker: "Google search",
+      headline: "More people found the practice on Google and clicked through.",
+      deck: "Clicks from Google rose to 35 from 27, and the site appeared 2,471 times, the most of the last 5 weeks. Doctor pages drew 13 of the clicks, led by Dr. Farahani’s page with 7.",
       figures: [
-        { v: "116", l: "Booking link clicks", was: "from 75" },
-        { v: "7.0%", l: "Doctor page click rate", was: "from 4.0%" },
-        { v: "2,234", l: "Appearances in Google", was: "from 1,942" },
-        { v: "807", l: "Instagram followers", was: "from 804" },
+        { v: "35", l: "Clicks from Google", was: "from 27" },
+        { v: "2,471", l: "Appearances in Google", was: "from 2,235" },
+        { v: "201", l: "Instagram reach per day", was: "from 120" },
+        { v: "811", l: "Instagram followers", was: "from 807" },
       ] as { v: string; l: string; was: string }[],
     },
     items: [
       {
         role: "The outcome",
-        text: "Booking links 75 to 116: Plaza District 19 to 37, Lenox Hill 16 to 25, Murray Hill 16 to 25, Upper East Side 21 to 23, all locations 3 to 6. Doctor-page click rate 4.0% to 7.0%. Google appearances 1,942 to 2,234.",
+        text: "Google clicks 27 to 35, appearances 2,235 to 2,471 (the most of the 5 weeks), click rate 1.21% to 1.42%, 21 of the clicks on mobile. Doctor pages 13 clicks from 251 appearances, from 10 from 142; Dr. Farahani’s page 7 from 25. Instagram reach per day 120 to 201, views 2,480 to 2,955, followers 807 to 811. Facebook views 119 to 219, page visits 4 to 28.",
         client: {
           role: "The standout",
-          text: "Booking links drew 116 clicks, up from 75, and every location rose, led by Plaza District with 37. Doctor pages clicked through from Google 7.0% of the time, up from 4.0%.",
+          text: "Clicks from Google rose to 35, up from 27, and the site appeared in Google results 2,471 times, the most of the last 5 weeks. Doctor pages drew 13 clicks, led by Dr. Farahani’s page with 7.",
         },
       },
       {
         role: "Strongest signal",
-        text: "The National Flossing Day reel with hygienist Katie: 617 views, 389 reach, 46 interactions, 6 shares, 11.8%. Dr. Laura Koo Min Chee’s reel 15.2%, the week’s highest. Followers 804 to 807; 11 Stories drew 261 impressions against 172.",
+        text: "The December 2 full-mouth reconstruction post (Dr. Farahani and Dr. El Chaar): 728 views, 260 reach, 8 interactions, 3.1%. Dr. Kapparova’s December 4 reel 301 views, 194 reach, 12 interactions, 6.2%, 38% of its 21 seconds watched. 6 Stories drew 657 impressions against 261, average reach 103.",
         client: {
           role: "The wider picture",
-          text: "On Instagram, a National Flossing Day reel with hygienist Katie drew 617 views and 46 interactions, and Dr. Laura Koo Min Chee’s reel on aesthetic dentistry drew the week’s highest engagement rate, 15.2%. Followers rose to 807, and the site appeared in Google results 2,234 times, up from 1,942.",
+          text: "On Instagram, a full-mouth reconstruction case by Dr. Farahani and Dr. El Chaar drew 728 views, the most of the week, and reach per day rose to 201 from 120. Followers reached 811, and Facebook views rose to 219 from 119.",
         },
       },
       {
         role: "What softened",
-        text: "Instagram after the Dr. Tamay week: reach per day 210 to 120, interactions 138 to 61, engagement rate 9.43% to 7.26%, views 2,926 to 2,474. Google clicks 33 to 27 over Thanksgiving week, click rate 1.70% to 1.21%, position 38.5 to 48.7; name searches 12.9% to 10.3%. Facebook views 191 to 119 and page visits 8 to 4. GA4 still shows the gap: 1 new visitor once a spam referral is removed, 22 of 50 sessions with no source. No email since November 5.",
+        text: "Booking links 116 to 31: Plaza District 37 to 7, Lenox Hill 25 to 7, Murray Hill 25 to 5, Upper East Side 23 to 7, all locations 6 to 5; the main website link 47 to 3. Instagram interactions 61 to 24, engagement rate 7.26% to 1.71%. Doctor-page click rate 7.0% to 5.2% on more appearances; name searches 10.9% to 9.0%; position 48.7 to 50.7. GA4 still shows the gap: 1 new visitor once a spam referral is removed, 27 of 61 sessions with no source. No email since November 5.",
         client: {
           role: "What we are monitoring",
-          text: "We are confirming the website’s visit tracking after last month’s fix, so website figures are shown without a comparison this week.",
+          text: "We are confirming the website’s visit tracking after the October 19 fix, so website figures are shown without a comparison this week.",
         },
       },
       {
         role: "Next action",
         internalOnly: true,
-        text: "Confirm the GA4 tag with Aren and Johana. Settle how the booking trend reads earlier weeks. Send the Smile Pass intro offer email with a booking link before the offer ends December 31, after removing bounced addresses. Plan the next doctor reel.",
+        text: "Find out what changed for the booking links after November 29. Confirm the GA4 tag with Aren and Johana. Send the Smile Pass intro offer email with a booking link before the offer ends December 31, after removing bounced addresses. Plan the next doctor-led case post.",
         client: {
           role: "What we are doing next",
-          text: "We will keep building on short, practical reels with the team and the doctors, like the ones that led this week.",
+          text: "We will keep building on doctor-led content, like this week’s full-mouth reconstruction case.",
         },
       },
     ] as { role: string; text: string; internalOnly?: boolean; client?: { role: string; text: string } }[],
@@ -180,103 +187,103 @@ export const REPORT = {
      the same day (Dentrix links included from the Nov 2 – 8 cycle).
      Change strings start with "+" or "−" (minus sign) to draw an arrow. */
   scoreboard: {
-    weeks: ["Oct 26", "Nov 2", "Nov 9", "Nov 16", "Nov 23"],
+    weeks: ["Nov 2", "Nov 9", "Nov 16", "Nov 23", "Nov 30"],
     cols: [
-      { label: "This week", sub: "Nov 23 – 29" },
-      { label: "Previous week", sub: "Nov 16 – 22" },
+      { label: "This week", sub: "Nov 30 – Dec 6" },
+      { label: "Previous week", sub: "Nov 23 – 29" },
     ],
     rows: [
-      { group: "Booking links", k: "Booking link clicks", note: "Plaza District 37, Lenox Hill 25, Murray Hill 25, Upper East Side 23, all locations 6. The most of the 5 weeks. Every week is read the same day, so earlier weeks can shift slightly.", cells: [{ v: "116", c: "+55%" }, { v: "75" }], trend: [60, 55, 102, 75, 116], fmt: "int" },
-      { group: "Google search", k: "Doctor page click rate", note: "All doctor pages: 10 clicks from 142 appearances. Dr. Tamay’s page led with 3.", cells: [{ v: "7.0%", c: "+3.0 points" }, { v: "4.0%" }], trend: [5.0, 2.3, 5.8, 4.0, 7.0], fmt: "pct1" },
-      { group: "Google search", k: "Times the site appeared", note: "The most of the 5 weeks shown. Part of the growth came from broad searches such as “dentist in new york”.", cells: [{ v: "2,234", c: "+15%" }, { v: "1,942" }], trend: [1499, 1365, 1535, 1942, 2234], fmt: "int" },
-      { group: "Google search", k: "Searches by name", note: "Click rate on searches for the practice or a doctor: 7 clicks from 68 appearances, against 9 from 70 the week before. “nyc dental smiles” drew 4.", cells: [{ v: "10.3%", c: "−2.6 points" }, { v: "12.9%" }], trend: [15.7, 20.0, 6.1, 12.9, 10.3], fmt: "pct1" },
-      { group: "Google search", k: "Click rate", note: "Appearances rose while clicks eased over Thanksgiving week, mostly from broad searches far down the results.", cells: [{ v: "1.21%", c: "−0.49 points" }, { v: "1.70%" }], trend: [2.74, 2.71, 2.74, 1.70, 1.21], fmt: "pct" },
-      { group: "Google search", k: "Clicks", note: "Thanksgiving week. Tuesday, November 24, led with 6.", cells: [{ v: "27", c: "−6" }, { v: "33" }], trend: [41, 37, 42, 33, 27], fmt: "int" },
-      { group: "Instagram", k: "Followers", note: "Account total at the end of each week: 5 gained, 2 lost.", cells: [{ v: "807", c: "+3" }, { v: "804" }], trend: [792, 798, 801, 804, 807], fmt: "int" },
-      { group: "Instagram", k: "Engagement rate", note: "Interactions divided by reach. Dr. Laura’s reel drew 15.2% and the flossing reel 11.8%.", cells: [{ v: "7.26%", c: "−2.17 points" }, { v: "9.43%" }], trend: [5.31, 8.72, 2.74, 9.43, 7.26], fmt: "pct" },
-      { group: "Instagram", k: "Reach per day", note: "Average accounts reached each day. The week before included Dr. Tamay’s reel, which reached 1,154 on its own.", cells: [{ v: "120", c: "−43%" }, { v: "210" }], trend: [113, 231, 141, 210, 120], fmt: "int" },
-      { group: "Instagram", k: "Interactions", note: "Likes, comments, saves and shares on posts and reels. The flossing reel drew 46, with 6 shares. The week before included Dr. Tamay’s reel, which drew 127 on its own.", cells: [{ v: "61", c: "−77" }, { v: "138" }], trend: [42, 141, 27, 138, 61], fmt: "int" },
-      { group: "Instagram", k: "Views", note: "Account total, including views of earlier posts. The flossing reel drew 617. The week before included Dr. Tamay’s reel, which drew 1,946 on its own.", cells: [{ v: "2,474", c: "−15%" }, { v: "2,926" }], trend: [2593, 3744, 2596, 2926, 2474], fmt: "int" },
-      { group: "Facebook", k: "Views", note: "Account total, Metricool; a single post swings it at this scale.", cells: [{ v: "119", c: "−38%" }, { v: "191" }], trend: [85, 194, 158, 191, 119], fmt: "int" },
-      { group: "Facebook", k: "Page visits", note: "Reported for completeness. At this scale the figures move on single posts.", cells: [{ v: "4", c: "−4" }, { v: "8" }], trend: [8, 24, 15, 8, 4], fmt: "int" },
+      { group: "Google search", k: "Clicks", note: "Tuesday, December 1, led with 9. 21 of the 35 clicks came from phones.", cells: [{ v: "35", c: "+8" }, { v: "27" }], trend: [37, 42, 33, 27, 35], fmt: "int" },
+      { group: "Google search", k: "Times the site appeared", note: "The most of the 5 weeks shown.", cells: [{ v: "2,471", c: "+11%" }, { v: "2,235" }], trend: [1365, 1535, 1942, 2235, 2471], fmt: "int" },
+      { group: "Google search", k: "Click rate", note: "Clicks rose faster than appearances. Mobile searches clicked through at 2.94%.", cells: [{ v: "1.42%", c: "+0.21 points" }, { v: "1.21%" }], trend: [2.71, 2.74, 1.70, 1.21, 1.42], fmt: "pct" },
+      { group: "Google search", k: "Doctor page click rate", note: "All doctor pages: 13 clicks from 251 appearances, up from 10 clicks from 142. Dr. Farahani’s page led with 7.", cells: [{ v: "5.2%", c: "−1.8 points" }, { v: "7.0%" }], trend: [2.3, 5.8, 4.0, 7.0, 5.2], fmt: "pct1" },
+      { group: "Google search", k: "Searches by name", note: "Click rate on searches for the practice or a doctor: 6 clicks from 67 appearances, against 7 from 64 the week before. “nyc dental smiles lenox hill” drew 3.", cells: [{ v: "9.0%", c: "−1.9 points" }, { v: "10.9%" }], trend: [20.0, 6.1, 12.9, 10.9, 9.0], fmt: "pct1" },
+      { group: "Instagram", k: "Reach per day", note: "Average accounts reached each day. The full-mouth reconstruction post reached 260 accounts.", cells: [{ v: "201", c: "+68%" }, { v: "120" }], trend: [231, 141, 210, 120, 201], fmt: "int" },
+      { group: "Instagram", k: "Views", note: "Account total, including views of earlier posts. The full-mouth reconstruction post drew 728.", cells: [{ v: "2,955", c: "+19%" }, { v: "2,480" }], trend: [3744, 2596, 2926, 2480, 2955], fmt: "int" },
+      { group: "Instagram", k: "Followers", note: "Account total at the end of each week.", cells: [{ v: "811", c: "+4" }, { v: "807" }], trend: [798, 801, 804, 807, 811], fmt: "int" },
+      { group: "Instagram", k: "Interactions", note: "Likes, comments, saves and shares on posts and reels. Dr. Kapparova’s reel drew 12. The week before included the National Flossing Day reel, which drew 46 on its own.", cells: [{ v: "24", c: "−37" }, { v: "61" }], trend: [141, 27, 138, 61, 24], fmt: "int" },
+      { group: "Instagram", k: "Engagement rate", note: "Interactions divided by reach. Reach rose while interactions fell; the “Bonding or veneers?” post drew 10.3%.", cells: [{ v: "1.71%", c: "−5.55 points" }, { v: "7.26%" }], trend: [8.72, 2.74, 9.43, 7.26, 1.71], fmt: "pct" },
+      { group: "Booking links", k: "Booking link clicks", note: "Plaza District 7, Lenox Hill 7, Upper East Side 7, Murray Hill 5, all locations 5. The lowest of the 5 weeks, with every location down; the week before was the most of the 5 weeks.", cells: [{ v: "31", c: "−73%" }, { v: "116" }], trend: [55, 102, 75, 116, 31], fmt: "int" },
+      { group: "Facebook", k: "Views", note: "Account total, Metricool; a single post swings it at this scale.", cells: [{ v: "219", c: "+84%" }, { v: "119" }], trend: [194, 158, 191, 119, 219], fmt: "int" },
+      { group: "Facebook", k: "Page visits", note: "The most of the 5 weeks. Reported for completeness; at this scale the figures move on single posts.", cells: [{ v: "28", c: "+24" }, { v: "4" }], trend: [24, 15, 8, 4, 28], fmt: "int" },
     ] as { group: string; k: string; note?: string; cells: { v: string; c?: string }[]; trend: number[]; fmt: "int" | "pct" | "pct1" }[],
     after: "Website figures are being confirmed after the October 19 tracking fix and appear in Supporting detail.",
   },
 
   /* -------------------------------------------- THE PERIOD LINE (signature) */
   periodLine: {
-    title: "Clicks from Google held at 2 to 6 a day over Thanksgiving week",
+    title: "Clicks from Google rose to 5 a day, with 9 on December 1",
     note:
       "Clicks from Google search each day across both weeks. Shown in place of new website visitors while the website’s visit tracking is confirmed.",
     noteClient:
       "Clicks from Google search each day across both weeks.",
-    /* Search Console daily clicks, both weeks read November 30. */
+    /* Search Console daily clicks, both weeks read December 7. */
     series: [
-      { d: "Nov 16", v: 4 }, { d: "Nov 17", v: 8 }, { d: "Nov 18", v: 5 },
-      { d: "Nov 19", v: 7 }, { d: "Nov 20", v: 5 }, { d: "Nov 21", v: 2 },
-      { d: "Nov 22", v: 2 }, { d: "Nov 23", v: 5 }, { d: "Nov 24", v: 6 },
-      { d: "Nov 25", v: 4 }, { d: "Nov 26", v: 3 }, { d: "Nov 27", v: 2 },
-      { d: "Nov 28", v: 3 }, { d: "Nov 29", v: 4 },
+      { d: "Nov 23", v: 5 }, { d: "Nov 24", v: 6 }, { d: "Nov 25", v: 4 },
+      { d: "Nov 26", v: 3 }, { d: "Nov 27", v: 2 }, { d: "Nov 28", v: 3 },
+      { d: "Nov 29", v: 4 }, { d: "Nov 30", v: 7 }, { d: "Dec 1", v: 9 },
+      { d: "Dec 2", v: 6 }, { d: "Dec 3", v: 6 }, { d: "Dec 4", v: 3 },
+      { d: "Dec 5", v: 2 }, { d: "Dec 6", v: 2 },
     ],
-    /* Index of the last day of the previous week (Nov 22). */
+    /* Index of the last day of the previous week (Nov 29). */
     splitAt: 6,
     shade: null as { through: number; label: string } | null,
     markers: [] as { i: number; label: string }[],
-    /* derived: 33 ÷ 7 = 4.7; 27 ÷ 7 = 3.9 */
+    /* derived: 27 ÷ 7 = 3.9; 35 ÷ 7 = 5.0 */
     bands: [
-      { label: "November 16 – 22", value: "5 a day", detail: "Previous week" },
-      { label: "November 23 – 29", value: "4 a day", detail: "This week" },
+      { label: "November 23 – 29", value: "4 a day", detail: "Previous week" },
+      { label: "November 30 – December 6", value: "5 a day", detail: "This week" },
     ],
     read: {
       title: "Reading this fairly:",
-      body: "Both weeks are 7 days. Clicks went from 33 to 27 over Thanksgiving week, while appearances in Google rose to 2,234 from 1,942. Tuesday, November 24, was the strongest day with 6. Google may still add to the last days of the week.",
+      body: "Both weeks are 7 days. Clicks rose to 35 from 27, and appearances in Google rose to 2,471 from 2,235. Tuesday, December 1, was the strongest day with 9. Google may still add to the last days of the week.",
     },
   },
 
   /* ----------------------------------------------------------- WHAT WORKED */
   worked: {
-    ledeClient: "A National Flossing Day reel with hygienist Katie was the week’s strongest piece, with 617 views and 46 interactions. Dr. Laura Koo Min Chee’s reel on aesthetic dentistry drew the week’s highest engagement rate, 15.2%.",
+    ledeClient: "A full-mouth reconstruction case by Dr. Farahani and Dr. El Chaar was the week’s most-viewed piece, with 728 views and 260 accounts reached. Dr. Kapparova’s reel on smiling with confidence drew 301 views and 12 interactions.",
     /* Internal build only. */
-    lede: "The November 27 National Flossing Day reel led: 617 views, 389 accounts reached and 46 interactions (38 likes, 6 shares, 1 comment, 1 save), 11.8%. Viewers watched 38% of the 35-second reel on average. Dr. Laura Koo Min Chee’s November 24 aesthetic dentistry reel drew 15.2% on 79 reach, with 16% of its 64 seconds watched, and the November 25 TMJ Awareness Month post 9.7% on 31. Reach per day fell to 120 from 210, against a week carrying Dr. Tamay’s 1,154-reach reel.",
+    lede: "The December 2 full-mouth reconstruction post led: 728 views, 260 accounts reached and 8 interactions (6 likes, 1 comment, 1 share), 3.1%. Dr. Kapparova’s December 4 reel drew 301 views, 194 reach and 12 interactions, 6.2%, with 38% of its 21 seconds watched on average. The December 4 “Bonding or veneers?” post drew the week’s highest rate, 10.3%, on 39 reach. Reach per day rose to 201 from 120, but interactions fell to 24 from 61.",
     lead: {
-      kind: "Reel",
-      title: "Black Friday shopping can wait. Your smile deserves a little attention, too!",
-      date: "November 27",
-      url: "https://www.instagram.com/reel/DgQPz-aTjzU/",
+      kind: "Post",
+      title: "A full-mouth reconstruction takes more than one set of hands.",
+      date: "December 2",
+      url: "https://www.instagram.com/p/DgdZeRTlkoG/",
       stats: [
-        { v: "617", l: "views" },
-        { v: "389", l: "accounts reached" },
-        { v: "46", l: "interactions" },
-        { v: "11.8%", l: "engagement rate" },
+        { v: "728", l: "views" },
+        { v: "260", l: "accounts reached" },
+        { v: "8", l: "interactions" },
+        { v: "3.1%", l: "engagement rate" },
       ],
       why:
-        "617 views and 389 accounts reached, with 46 interactions: 38 likes, 6 shares, 1 comment and 1 save. For National Flossing Day, hygienist Katie demonstrates proper flossing technique, and the reel invites patients to schedule their next hygiene appointment.",
+        "728 views and 260 accounts reached, the most of the week, with 8 interactions: 6 likes, 1 comment and 1 share. Dr. Farahani and Dr. El Chaar planned this patient’s treatment together, with upper crowns and bridges and a lower full-arch prosthesis supported by implants, coordinated with the practice’s in-house lab. The post shows the before and after.",
       repeatable:
-        "Dr. Laura Koo Min Chee’s November 24 reel on aesthetic dentistry drew the week’s highest engagement rate, 15.2%, with 3 comments. The November 25 post for TMJ Awareness Month reached 31 accounts at 9.7%.",
+        "Dr. Kapparova’s December 4 reel on smiling with confidence drew 301 views and 12 interactions, with 2 shares and a save. The December 4 “Bonding or veneers?” post drew the week’s highest engagement rate, 10.3%, on 39 accounts reached.",
     },
     gallery: [
       {
-        title: "Black Friday shopping can wait. Your smile deserves a little attention, too!", format: "Reel", date: "Nov 27",
-        url: "https://www.instagram.com/reel/DgQPz-aTjzU/",
-        views: "617", reach: "389", er: "11.8%", lead: true,
+        title: "A full-mouth reconstruction takes more than one set of hands.", format: "Post", date: "Dec 2",
+        url: "https://www.instagram.com/p/DgdZeRTlkoG/",
+        views: "728", reach: "260", er: "3.1%", lead: true,
       },
       {
-        title: "The best smile transformations are the ones you can’t quite put your finger on", format: "Reel", date: "Nov 24",
-        url: "https://www.instagram.com/reel/DgI1zg4Rnfb/",
-        views: "129", reach: "79", er: "15.2%", lead: false,
+        title: "You deserve to smile without a second thought.", format: "Reel", date: "Dec 4",
+        url: "https://www.instagram.com/reel/DgidgTPJP0h/",
+        views: "301", reach: "194", er: "6.2%", lead: false,
       },
       {
-        title: "Jaw pain, frequent headaches, or waking up with a sore jaw?", format: "Post", date: "Nov 25",
-        url: "https://www.instagram.com/p/DgLByuBlh6z/",
-        views: "80", reach: "31", er: "9.7%", lead: false,
+        title: "Bonding or veneers? The right answer depends on more than just how you want your smile to look.", format: "Post", date: "Dec 4",
+        url: "https://www.instagram.com/p/DgibGomlnC6/",
+        views: "133", reach: "39", er: "10.3%", lead: false,
       },
     ],
     galleryNote:
-      "The feed pieces from November 23 to 29, ranked by views. Engagement is interactions divided by reach.",
+      "The feed pieces from November 30 to December 6, ranked by views. Engagement is interactions divided by reach.",
     channel: {
-      title: "Booking links rose at every location, and doctor pages clicked through more often",
+      title: "Clicks from Google rose, and doctor pages drew more of them",
       body:
-        "Booking links drew 116 clicks, up from 75: Plaza District 37, Lenox Hill 25, Murray Hill 25 and Upper East Side 23, each up from the week before. Doctor pages clicked through from Google 7.0% of the time, up from 4.0%, led by Dr. Tamay’s page.",
+        "Clicks from Google rose to 35 from 27, and the site appeared 2,471 times, the most of the 5 weeks shown. Doctor pages drew 13 clicks, up from 10, led by Dr. Farahani’s page with 7 from 25 appearances.",
     },
   },
   /* ---------------------------------------------------------------- SOCIAL */
@@ -294,89 +301,89 @@ export const REPORT = {
   attention: [
     {
       tag: "issue",
+      title: "Booking links fell to 31 from 116",
+      body:
+        "Every location fell: Plaza District 37 to 7, Lenox Hill 25 to 7, Murray Hill 25 to 5, Upper East Side 23 to 7, all locations 6 to 5. The main website link fell to 3 from 47 and the link page to 7 from 9. Earlier weeks read the same as on November 30 (55, 102, 75, 116), so this is not Short.io restating them. 31 is the lowest of the 5 weeks shown.",
+      so:
+        "Check whether anything changed around November 30 where the booking links are posted (Google Business Profiles, the Instagram bio, the website) and on the Weave and Dentrix booking pages. Re-read next Monday; Short.io can still add clicks to the week.",
+    },
+    {
+      tag: "issue",
       title: "The GA4 fix still does not show in the data",
       body:
-        "1 new visitor for the week against 27 clicks from Google, once 2 sessions from a spam referral (serpcraft.online) are removed, and 22 of 50 sessions have no source (44%), against 3 and 30 of 67 the week before. The October 19 fix has not taken.",
+        "1 new visitor for the week against 35 clicks from Google, once 3 sessions from a spam referral (serpcraft.online) are removed, and 27 of 61 sessions have no source (44%), against 1 and 22 of 50 the week before. The October 19 fix has not taken.",
       so:
         "Ask Aren and Johana to confirm the GA4 tag fires on every page; GA4’s Realtime report shows a visit within a minute. The client report says the fix is being confirmed.",
     },
     {
-      tag: "limitation",
-      title: "Short.io moved October 26 again",
-      body:
-        "October 26 – November 1 reads 60 booking clicks today, against 51 on November 23 and 59 on November 16. November 2, 9 and 16 held at 55, 102 and 75. This week’s 116 is the most of the 5 weeks, with Plaza District nearly doubling to 37.",
-      so:
-        "Decide whether to keep reading every week the same day, or freeze each week once it is 2 weeks old so published figures stop changing.",
-    },
-    {
       tag: "note",
-      title: "Google appearances rose while clicks fell and position slipped",
+      title: "Instagram reach rose while interactions fell",
       body:
-        "2,234 appearances against 1,942, but 27 clicks against 33, a 1.21% click rate and an average position of 48.7 against 38.5. Broad searches such as “dentist in new york” (63 appearances) and “dentist nyc” (48, at position 68.7) added appearances far down the results; desktop appearances rose to 1,657 from 1,511 at position 54.8. It was Thanksgiving week.",
+        "Reach per day 201 against 120 and views 2,955 against 2,480, but 24 interactions against 61 and an engagement rate of 1.71%, the lowest of the 5 weeks. 3 pieces, against 3; the December 2 post drew 728 views and 8 interactions. Per-piece interactions keep growing after the week closes: last week’s 61 now reads 69.",
       so:
         "No action. Read it against next week.",
     },
     {
       tag: "note",
-      title: "3 NYC Dental Smiles short links sit outside the allowlist",
+      title: "8 sessions came from Figment’s Manhattan guide preview",
       body:
-        "/o7cvpm (the Weave appointment request page, 1 click), /hYDr9l (the November 2025 postcard QR code, 2 clicks; GA4 shows the 2 visits as directmail / qr) and /nycds-locations (the Locations page, 2 clicks) are left out, as Walter decided on November 30.",
+        "nycds-manhattan-guide-4w6siev8q.vercel.app sent 8 of the 61 sessions, kept in because NYC Dental Smiles has no own-traffic rule. The EEC report removes Figment’s own visits.",
       so:
-        "Revisit if they keep drawing clicks; /o7cvpm would count as a booking link.",
+        "Decide whether NYC Dental Smiles should remove Figment’s own visits too.",
     },
     {
-      tag: "note",
+      tag: "issue",
       title: "Smile Pass is quiet, and the $79 offer email has not gone out",
       body:
-        "13 new visitors November 23 – 29 against 8, /nycsmilepass no clicks, and no new membership leads for 3 weeks; leads hold at 10. No ads ran and no email has gone out since November 5: the Thanksgiving email passed unsent, and the Smile Pass Intro Offer ($79) email is still a draft, with the offer ending December 31. 3 Instagram posts promoted the offer, reaching 47 accounts with 3 interactions.",
+        "11 new visitors November 30 – December 6 against 13, /nycsmilepass 1 click, and no new membership leads for 4 weeks; leads hold at 10. No ads reported, and no email has gone out since November 5; the Smile Pass Intro Offer ($79) email is still a draft, with the offer ending December 31. 3 more Instagram posts promoted the offer, reaching 47 accounts with 5 interactions. Google sent 5 clicks to nycsmilepass.com, against none.",
       so:
         "Send the Smile Pass intro offer email before December 31, and wire lead capture to Meta and GA4 before any new ad runs.",
     },
   ],
   /* --------------------------------------------------------- WHAT WE LEARNED */
   learned: [
-    { f: "116", u: "booking link clicks", t: "up from 75, with all 4 locations rising." },
-    { f: "37", u: "booking link clicks for Plaza District", t: "the most of any location, up from 19." },
-    { f: "7.0%", u: "click rate on doctor pages in Google", t: "up from 4.0%. Dr. Tamay’s page drew 3 clicks from 19 appearances." },
-    { f: "2,234", u: "appearances in Google results", t: "up from 1,942, the most of the 5 weeks shown." },
-    { f: "15.2%", u: "engagement rate on Dr. Laura Koo Min Chee’s aesthetic dentistry reel", t: "the week’s highest, with 3 comments." },
-    { f: "617", u: "views on the National Flossing Day reel", t: "with 46 interactions and 6 shares." },
+    { f: "35", u: "clicks from Google", t: "up from 27, with the site appearing 2,471 times, the most of the 5 weeks shown." },
+    { f: "13", u: "clicks to doctor pages from Google", t: "up from 10. Dr. Farahani’s page drew 7 from 25 appearances." },
+    { f: "2.94%", u: "click rate on mobile searches", t: "21 of the 35 clicks came from phones." },
+    { f: "201", u: "accounts reached on Instagram each day", t: "up from 120." },
+    { f: "728", u: "views on the full-mouth reconstruction post", t: "the week’s most-viewed piece, with 260 accounts reached." },
+    { f: "657", u: "Story impressions", t: "from 6 Stories, up from 261." },
   ],
   /* ------------------------------------------------------------- NEXT MOVES */
   moves: [
     {
+      action: "Find out what changed for the booking links",
+      why: "Booking links fell to 31 from 116, with every location down and the main website link at 3 against 47.",
+      owner: "Account — Figment",
+      measure: "Booking link clicks back within the range of the 4 weeks before (55 to 116).",
+    },
+    {
       action: "Confirm the GA4 tag fires on every page",
-      why: "The October 19 fix still does not show: 1 new visitor for the week once a spam referral is removed, and 22 of 50 sessions with no source.",
+      why: "The October 19 fix still does not show: 1 new visitor for the week once a spam referral is removed, and 27 of 61 sessions with no source.",
       owner: "Web — Figment with Johana and Aren",
       measure: "GA4 visits in line with Search Console clicks.",
     },
     {
-      action: "Settle how the booking trend reads earlier weeks",
-      why: "Short.io has now read October 26 – November 1 as 59, 51 and 60 on 3 Mondays.",
-      owner: "Account — Figment",
-      measure: "A booking trend that stops changing once a week is 2 weeks old.",
-    },
-    {
       action: "Send the Smile Pass intro offer email with a booking link, after removing bounced addresses",
-      why: "No email has gone out since November 5, and the Thanksgiving email passed unsent. The $79 offer ends December 31, and 242 of the 3,768 Veterans Day sends bounced.",
+      why: "No email has gone out since November 5. The $79 offer ends December 31, and 242 of the 3,768 Veterans Day sends bounced.",
       owner: "Email — Figment",
       measure: "Membership leads and booking link clicks from the email, and bounces under 2% of sends.",
     },
     {
-      action: "Plan the next doctor reel",
-      why: "Dr. Laura Koo Min Chee’s reel drew 15.2% this week, and Dr. Tamay’s reached 1,154 accounts the week before.",
+      action: "Plan the next doctor-led case post",
+      why: "The full-mouth reconstruction case by Dr. Farahani and Dr. El Chaar drew 728 views, the most of the week, and Dr. Farahani’s page drew 7 clicks from Google.",
       owner: "Social — Figment",
-      measure: "Reach on the next doctor reel, against 1,154.",
+      measure: "Views and reach on the next case post, against 728 and 260.",
     },
     {
       action: "Wire membership-lead capture back to Meta and Google Analytics",
-      why: "No new membership leads for 3 weeks, and the fall leads ad spent $399.88 with no leads recorded in Meta while WordPress holds 10. Any new Smile Pass ad needs lead capture in place first.",
+      why: "No new membership leads for 4 weeks, and the fall leads ad spent $399.88 with no leads recorded in Meta while WordPress holds 10. Any new Smile Pass ad needs lead capture in place first.",
       owner: "Web — Figment",
       measure: "New leads attributed to the ad in Meta.",
     },
     {
       action: "Pull the October and November boost figures for the record",
-      why: "The boosted post behind most of /nycds-website’s Facebook clicks in October and early November was never pulled from Ads Manager. No ads ran this week.",
+      why: "The boosted post behind most of /nycds-website’s Facebook clicks in October and early November was never pulled from Ads Manager. No ads reported this week.",
       owner: "Account — Figment",
       measure: "Boost reach, spend and dates in the cycle ledger.",
     },
@@ -384,177 +391,182 @@ export const REPORT = {
   /* ---------------------------------------------------------------- DETAIL */
   detail: {
     subtitles: {
-      instagram: "November 23 – 29 · account totals from Metricool",
-      search: "November 23 – 29 · Google Search Console",
-      website: "November 23 – 29 · Google Analytics",
-      links: "November 23 – 29 · Short.io",
+      instagram: "November 30 – December 6 · account totals from Metricool",
+      search: "November 30 – December 6 · Google Search Console",
+      website: "November 30 – December 6 · Google Analytics",
+      links: "November 30 – December 6 · Short.io",
     },
     instagram: {
       kv: [
-        { k: "Views", v: "2,474" },
-        { k: "Reach per day", v: "120" },
-        { k: "Accounts engaged", v: "81" },
-        { k: "Followers", v: "807" },
-        { k: "Interactions", v: "61" },
+        { k: "Views", v: "2,955" },
+        { k: "Reach per day", v: "201" },
+        { k: "Accounts engaged", v: "45" },
+        { k: "Followers", v: "811" },
+        { k: "Interactions", v: "24" },
       ],
       postsChart: {
         title: "The feed pieces from this week",
         note: "Ranked by views. Engagement is interactions divided by reach.",
       },
       posts: [
-        { t: "Black Friday shopping can wait. Your smile deserves a little attention, too!", f: "Reel", d: "Nov 27", v: "617", r: "389", i: "46", e: "11.8%" },
-        { t: "The best smile transformations are the ones you can’t quite put your finger on", f: "Reel", d: "Nov 24", v: "129", r: "79", i: "12", e: "15.2%" },
-        { t: "Jaw pain, frequent headaches, or waking up with a sore jaw?", f: "Post", d: "Nov 25", v: "80", r: "31", i: "3", e: "9.7%" },
+        { t: "A full-mouth reconstruction takes more than one set of hands.", f: "Post", d: "Dec 2", v: "728", r: "260", i: "8", e: "3.1%" },
+        { t: "You deserve to smile without a second thought.", f: "Reel", d: "Dec 4", v: "301", r: "194", i: "12", e: "6.2%" },
+        { t: "Bonding or veneers? The right answer depends on more than just how you want your smile to look.", f: "Post", d: "Dec 4", v: "133", r: "39", i: "4", e: "10.3%" },
       ],
       interactionsChart: {
-        title: "The reels drew most of the interactions",
-        note: "61 interactions: 58 on the 2 reels and 3 on the post.",
+        title: "The reel drew half of the interactions",
+        note: "24 interactions: 12 on the reel and 12 on the 2 posts.",
       },
       interactions: [
-        { label: "Feed posts", value: 3 },
-        { label: "Reels", value: 58 },
+        { label: "Feed posts", value: 12 },
+        { label: "Reels", value: 12 },
       ],
       viewsChart: {
         title: "Views by format",
-        note: "From Metricool’s format summaries. Stories are shown as impressions. These are not summed; the account total of 2,474 is measured separately.",
+        note: "From Metricool’s format summaries. Stories are shown as impressions. These are not summed; the account total of 2,955 is measured separately.",
       },
       viewsByFormat: [
-        { label: "Feed posts", value: 80 },
-        { label: "Reels", value: 746 },
-        { label: "Stories", value: 261 },
+        { label: "Feed posts", value: 861 },
+        { label: "Reels", value: 301 },
+        { label: "Stories", value: 657 },
       ],
       storiesTitle: "Stories",
       stories:
-        "Stories drew 261 impressions, with an average reach of 24.",
+        "Stories drew 657 impressions, with an average reach of 103.",
       note:
-        "Account totals are Metricool’s account-level figures, both weeks read November 30; last week now reads 2,926 views and 210 reach per day, against 2,924 and 209 on November 23. Per-piece figures are each read the day after their week closed. Engagement rate is Metricool’s: interactions on posts and reels divided by 7 days of reach per day, 61 against 840 this week and 138 against 1,463 the week before (its November 23 reading). 11 Stories this week, against 5, with 261 impressions against 172. Metricool shows 5 followers acquired and 2 lost. None of the week’s Instagram pieces carried paid reach.",
+        "Account totals are Metricool’s account-level figures, both weeks read December 7; last week now reads 2,480 views, against 2,474 on November 30. Per-piece figures are each read the day after their week closed. Engagement rate is Metricool’s: interactions on posts and reels divided by 7 days of reach per day, 24 against 1,407 this week and 61 against 840 the week before (its November 30 reading). 6 Stories this week, against 11, with 657 impressions against 261. Metricool shows 5 followers acquired and none lost, while the Sunday totals differ by 4. None of the week’s Instagram pieces carried paid reach.",
       clientNote:
         "Account totals come from Metricool’s account-level figures rather than a sum of individual posts. Figures for individual posts keep growing after a week ends, so each week is read the day after it closes. Engagement rate is interactions divided by reach.",
     },
     search: {
       kv: [
-        { k: "Clicks", v: "27" },
-        { k: "Impressions", v: "2,234" },
-        { k: "Click rate", v: "1.21%" },
+        { k: "Clicks", v: "35" },
+        { k: "Impressions", v: "2,471" },
+        { k: "Click rate", v: "1.42%" },
       ],
       impressionsChart: {
         title: "Impressions per day",
         note: "Daily appearances in Google results across the week.",
       },
       impressionsSeries: [
-        { d: "Nov 23", v: 270 }, { d: "Nov 24", v: 402 }, { d: "Nov 25", v: 246 },
-        { d: "Nov 26", v: 389 }, { d: "Nov 27", v: 290 }, { d: "Nov 28", v: 277 },
-        { d: "Nov 29", v: 360 },
+        { d: "Nov 30", v: 392 }, { d: "Dec 1", v: 428 }, { d: "Dec 2", v: 371 },
+        { d: "Dec 3", v: 411 }, { d: "Dec 4", v: 293 }, { d: "Dec 5", v: 237 },
+        { d: "Dec 6", v: 339 },
       ],
       pagesChart: {
-        title: "The homepage draws most of the appearances, and doctor pages click through more often",
-        note: "Clicks, appearances, click rate and average position by page. The doctor pages together drew 10 clicks from 142 appearances.",
+        title: "The homepage draws the most appearances, and doctor pages click through more often",
+        note: "Clicks, appearances, click rate and average position by page. The doctor pages together drew 13 clicks from 251 appearances.",
       },
       pages: [
-        { p: "Homepage", c: "16", i: "1,293", r: "1.24%", pos: "48.9" },
-        { p: "Dr. Maria Tamay", c: "3", i: "19", r: "15.79%", pos: "6.8" },
-        { p: "Meet Our Dentists", c: "2", i: "413", r: "0.48%", pos: "40.1" },
-        { p: "Dr. Michael Chesner", c: "2", i: "47", r: "4.26%", pos: "6.8" },
-        { p: "Dr. Sherman Farahani", c: "2", i: "9", r: "22.22%", pos: "10.1" },
-        { p: "Dr. Dana Kapparova", c: "1", i: "28", r: "3.57%", pos: "4.4" },
-        { p: "Dr. Ben Elchami", c: "1", i: "14", r: "7.14%", pos: "6.7" },
-        { p: "Dr. Laura Koo Min Chee", c: "1", i: "6", r: "16.67%", pos: "10.0" },
-        { p: "About", c: "0", i: "120", r: "0%", pos: "44.7" },
-        { p: "Locations", c: "0", i: "110", r: "0%", pos: "43.0" },
+        { p: "Homepage", c: "19", i: "1,165", r: "1.63%", pos: "47.4" },
+        { p: "Dr. Sherman Farahani", c: "7", i: "25", r: "28.00%", pos: "5.8" },
+        { p: "Meet Our Dentists", c: "2", i: "400", r: "0.50%", pos: "49.0" },
+        { p: "Locations", c: "2", i: "153", r: "1.31%", pos: "33.9" },
+        { p: "Dr. Michael Chesner", c: "2", i: "66", r: "3.03%", pos: "8.4" },
+        { p: "Dr. Maria Tamay", c: "2", i: "37", r: "5.41%", pos: "4.4" },
+        { p: "Dr. Ben Elchami", c: "2", i: "28", r: "7.14%", pos: "6.4" },
+        { p: "Cosmetic Dentistry", c: "0", i: "178", r: "0%", pos: "61.7" },
+        { p: "Orthodontics", c: "0", i: "160", r: "0%", pos: "72.7" },
+        { p: "About", c: "0", i: "133", r: "0%", pos: "25.3" },
       ],
       devicesChart: {
         title: "Mobile clicks through at a higher rate than desktop",
-        note: "Clicks, appearances, click rate and average position by device. Mobile 1.81% against 1.03%.",
+        note: "Clicks, appearances, click rate and average position by device. Mobile 2.94% against 0.81%.",
       },
       devices: [
-        { d: "Desktop", c: "17", i: "1,657", r: "1.03%", pos: "54.8" },
-        { d: "Mobile", c: "10", i: "554", r: "1.81%", pos: "30.9" },
-        { d: "Tablet", c: "0", i: "23", r: "0%", pos: "42.4" },
+        { d: "Desktop", c: "14", i: "1,736", r: "0.81%", pos: "60.2" },
+        { d: "Mobile", c: "21", i: "714", r: "2.94%", pos: "27.4" },
+        { d: "Tablet", c: "0", i: "21", r: "0%", pos: "61.0" },
       ],
       queriesChart: {
         title: "Searches that name the practice or a doctor bring the clicks",
-        note: "From the query export, which holds 8 of the 27 clicks and 1,849 of the appearances. Useful for share; totals come from the daily export.",
+        note: "From the query export, which holds 7 of the 35 clicks and 1,931 of the appearances. Useful for share; totals come from the daily export.",
       },
       queries: [
-        { q: "nyc dental smiles", c: "4", i: "13", r: "30.77%", pos: "2.0" },
-        { q: "michael chesner", c: "2", i: "4", r: "50.00%", pos: "1.8" },
-        { q: "nyc smiles", c: "1", i: "4", r: "25.00%", pos: "4.3" },
-        { q: "new dimension dentistry nyc", c: "1", i: "3", r: "33.33%", pos: "1.0" },
-        { q: "dentist in new york", c: "0", i: "63", r: "0%", pos: "29.6" },
-        { q: "dentist nyc", c: "0", i: "48", r: "0%", pos: "68.7" },
+        { q: "nyc dental smiles lenox hill", c: "3", i: "9", r: "33.33%", pos: "1.0" },
+        { q: "nyc dental smiles", c: "2", i: "5", r: "40.00%", pos: "1.2" },
+        { q: "michael chesner", c: "1", i: "9", r: "11.11%", pos: "2.6" },
+        { q: "laser dentistry near me", c: "1", i: "1", r: "100.00%", pos: "38.0" },
+        { q: "dentist nyc", c: "0", i: "57", r: "0%", pos: "70.0" },
+        { q: "dentist in new york", c: "0", i: "35", r: "0%", pos: "52.0" },
       ],
       brandSplit: {
         title: "Named and general searches",
-        note: "Matched on the practice name, “nyc smiles”, Dr. El Chaar and doctor surnames, the same rule for every week shown. These are shares within the query sample; totals come from the daily export.",
+        note: "Matched on the practice name, “nyc smiles”, Dr. El Chaar and the surnames of the doctors listed on the site. These are shares within the query sample; totals come from the daily export.",
         rows: [
-          { k: "Names the practice or a doctor", c: "7", i: "68", r: "10.29%" },
-          { k: "General searches", c: "1", i: "1,781", r: "0.06%" },
+          { k: "Names the practice or a doctor", c: "6", i: "67", r: "8.96%" },
+          { k: "General searches", c: "1", i: "1,864", r: "0.05%" },
         ],
       },
       note:
-        "Totals come from Search Console’s daily export for November 23 to 29, read November 30. November 16 – 22 was re-read the same day: 33 clicks on 1,942 appearances. Average position is weighted by appearances, 48.7 this week against 38.5. Doctor-page click rate counts every doctor page address in both weeks.",
+        "Totals come from Search Console’s daily export for November 30 to December 6, read December 7. November 23 – 29 was re-read the same day: 27 clicks on 2,235 appearances. Average position is weighted by appearances, 50.7 this week against 48.7. Doctor-page click rate counts every doctor page address in both weeks.",
     },
     website: {
       kv: [
-        { k: "Sessions", v: "50" },
-        { k: "Desktop", v: "71%" },
-        { k: "Mobile", v: "29%" },
+        { k: "Sessions", v: "61" },
+        { k: "Desktop", v: "47%" },
+        { k: "Mobile", v: "53%" },
       ],
       sourcesChart: {
         title: "Where visitors came from",
         note: "Sessions by source. Direct means someone typed the address or used a saved link. Source not recorded means the site did not record where the visit came from.",
       },
       sources: [
-        { label: "Source not recorded", value: 22 },
-        { label: "Google — organic", value: 19 },
+        { label: "Source not recorded", value: 27 },
+        { label: "Google — organic", value: 13 },
         { label: "Direct", value: 5 },
-        { label: "Postcard QR code", value: 2 },
+        { label: "DuckDuckGo — organic", value: 4 },
+        { label: "Bing — organic", value: 1 },
+        { label: "Yahoo — organic", value: 1 },
+        { label: "Postcard QR code", value: 1 },
+        { label: "Facebook", value: 1 },
+        { label: "Other websites", value: 8 },
       ],
       deviceChart: {
-        title: "Desktop leads",
+        title: "Mobile leads",
         note: "Share of visitors by device.",
       },
       deviceSplit: [
-        { label: "Desktop", pct: 71 },
-        { label: "Mobile", pct: 29 },
+        { label: "Desktop", pct: 47 },
+        { label: "Mobile", pct: 53 },
       ] as { label: string; pct: number }[],
       landingChart: {
         title: "Where visitors landed",
         note: "Views by landing page.",
       },
       landing: [
-        { label: "Homepage", value: 26 },
-        { label: "Meet Our Dentists", value: 24 },
-        { label: "Locations", value: 7 },
-        { label: "Services", value: 4 },
-        { label: "Cosmetic Dentistry", value: 2 },
+        { label: "Homepage", value: 39 },
+        { label: "Meet Our Dentists", value: 19 },
+        { label: "About", value: 16 },
+        { label: "Locations", value: 12 },
+        { label: "Implant Dentistry", value: 7 },
       ] as { label: string; value: number }[],
       note:
-        "We are confirming the site’s visit tracking after the October 19 fix, so these figures are shown without a comparison. The week recorded 1 new visitor. 2 further sessions came from the practice’s short links.",
+        "We are confirming the site’s visit tracking after the October 19 fix, so these figures are shown without a comparison. The week recorded 1 new visitor.",
     },
     links: {
       kv: [
-        { k: "Booking · all locations", v: "116" },
-        { k: "Homepage and website", v: "56" },
-        { k: "Veterans Day nomination", v: "1" },
-        { k: "Total", v: "173" },
+        { k: "Booking · all locations", v: "31" },
+        { k: "Homepage and website", v: "10" },
+        { k: "Veterans Day nomination", v: "2" },
+        { k: "Total", v: "43" },
       ],
       destsChart: {
         title: "Clicks by link",
         note: "The practice’s short links with clicks this week.",
       },
       dests: [
-        { label: "Main website", value: 47 },
-        { label: "Plaza District — booking", value: 37 },
-        { label: "Lenox Hill — booking", value: 25 },
-        { label: "Murray Hill — booking", value: 25 },
-        { label: "Upper East Side — booking", value: 23 },
-        { label: "Homepage", value: 9 },
-        { label: "All locations — booking", value: 6 },
-        { label: "Veterans Day nomination", value: 1 },
+        { label: "Homepage", value: 7 },
+        { label: "Lenox Hill — booking", value: 7 },
+        { label: "Plaza District — booking", value: 7 },
+        { label: "Upper East Side — booking", value: 7 },
+        { label: "All locations — booking", value: 5 },
+        { label: "Murray Hill — booking", value: 5 },
+        { label: "Main website", value: 3 },
+        { label: "Veterans Day nomination", value: 2 },
       ],
       note:
-        "173 clicks this week against 168, with every week read November 30. Booking links drew 116 against 75, the website and homepage links 56 against 86, and the Veterans Day nomination links 1 against 7. Booking links include the practice’s earlier online booking links. The Smile Pass link is reported in the Smile Pass section.",
+        "43 clicks this week against 173, with every week read December 7. Booking links drew 31 against 116, the website and homepage links 10 against 56, and the Veterans Day nomination links 2 against 1. Booking links include the practice’s earlier online booking links. The Smile Pass link is reported in the Smile Pass section.",
     },
     email: null as null | {
       window: string;
@@ -564,24 +576,24 @@ export const REPORT = {
       tableChart: { title: string; note: string };
     },
     facebook: {
-      subtitle: "November 23 – 29 · account totals from Metricool",
+      subtitle: "November 30 – December 6 · account totals from Metricool",
       kv: [
-        { k: "Followers", v: "980" },
-        { k: "Views", v: "119" },
-        { k: "Page visits", v: "4" },
+        { k: "Followers", v: "983" },
+        { k: "Views", v: "219" },
+        { k: "Page visits", v: "28" },
       ],
       note:
-        "Views 119 against 191 for the week before, both read November 30. Page visits 4 against 8. Followers 980, unchanged. At this scale the figures move on single pieces of content and are reported for completeness.",
+        "Views 219 against 119 for the week before, both read December 7. Page visits 28 against 4, the most of the 5 weeks. Followers 983, from 980. At this scale the figures move on single pieces of content and are reported for completeness.",
     },
     method: [
-      { q: "What the report covers", a: "November 23 to 29, 2026, 7 full days, Monday to Sunday, compared with November 16 to 22. Both weeks are the same length, so every comparison is direct." },
+      { q: "What the report covers", a: "November 30 to December 6, 2026, 7 full days, Monday to Sunday, compared with November 23 to 29. Both weeks are the same length, so every comparison is direct." },
       { q: "Where the Instagram totals come from", a: "Metricool’s account-level figures. Per-piece figures are used only to rank content against content." },
       { q: "How engagement rate is calculated", a: "Interactions on posts and reels divided by reach, meaning the share of people who saw something and engaged with it." },
       { q: "Why each week is read the day after it closes", a: "Figures for individual posts keep growing after a week ends. Reading each week the day after it closes means both weeks have had the same time to collect views." },
-      { q: "Which reading the previous week uses", a: "Metricool account totals for November 16 to 22 were read again on November 30, so both weeks are read the same day; per-piece interactions and engagement rate keep their November 23 reading. Search figures for that week were re-read the same day, and short link figures for every week shown were read November 30.", internalOnly: true },
+      { q: "Which reading the previous week uses", a: "Metricool account totals for November 23 to 29 were read again on December 7, so both weeks are read the same day; per-piece interactions and engagement rate keep their November 30 reading. Search figures for that week were re-read the same day, and short link figures for every week shown were read December 7.", internalOnly: true },
       { q: "Why the search figures may change", a: "Google keeps processing search data for several days, so the most recent days of any week are the least settled." },
-      { q: "How the doctor page click rate is calculated", a: "Every doctor page address, counted the same way in both weeks: 10 clicks from 142 appearances this week, 9 from 224 the week before." },
-      { q: "How searches by name are counted", a: "Searches that include the practice name, “nyc smiles”, Dr. El Chaar’s name or a doctor’s surname, within Google’s query sample. The same rule is applied to every week shown, so earlier weeks can read slightly differently from past reports." },
+      { q: "How the doctor page click rate is calculated", a: "Every doctor page address, counted the same way in both weeks: 13 clicks from 251 appearances this week, 10 from 142 the week before." },
+      { q: "How searches by name are counted", a: "Searches that include the practice name, “nyc smiles”, Dr. El Chaar’s name or the surname of a doctor listed on the site, within Google’s query sample. The previous week is read again on the current list; earlier weeks keep the figures already reported." },
       { q: "How short link clicks are counted", a: "Clicks on the practice’s named short links, counted the same way in every week shown. Booking links include the practice’s earlier online booking links. Every week is read on the same day, so earlier weeks can shift slightly as Short.io finishes counting. The Smile Pass link is reported in the Smile Pass section." },
       { q: "Why website figures are not compared this week", a: "The way the site counts visits changed at the end of September. A fix was made on October 19 and is being confirmed; this week recorded 1 new visitor. Until it is confirmed, website figures are shown without a week-to-week comparison, and the daily chart shows clicks from Google instead." },
       { q: "Where the Social section is", a: "The social lead’s write-up arrives after first review. It is checked figure by figure against the Metricool export before it is added.", internalOnly: true },
@@ -590,21 +602,21 @@ export const REPORT = {
   },
   /* ------------------------------------------------------------ SMILE PASS
      A separate overview, not part of the weekly comparison. July 1 –
-     November 29, 2026. Sources: GA4 property "NYC Dental Smiles Membership",
+     December 6, 2026. Sources: GA4 property "NYC Dental Smiles Membership",
      Meta Ads (August export; fall campaigns, final export October 1 –
      November 10), Short.io,
      Metricool (organic only), Search Console, and the website's own
      membership lead list. */
   smilepass: {
     title: "NYC Smile Pass",
-    dateLine: "July 1 – November 29, 2026, since launch",
+    dateLine: "July 1 – December 6, 2026, since launch",
     lede:
-      "Smile Pass since July 1. 10 membership leads to date, none new for 3 weeks. November 23 – 29 drew 13 new visitors, against 8, with no ads running, and /nycsmilepass no clicks. 3 Instagram posts promoted the $79 introductory offer, which ends December 31; the offer email is still a draft. The October 23 Dr. Tamay reel remains the strongest Smile Pass piece, now at 3,384 views.",
+      "Smile Pass since July 1. 10 membership leads to date, none new for 4 weeks. November 30 – December 6 drew 11 new visitors, against 13, with no ads reported, and /nycsmilepass 1 click. 3 more Instagram posts promoted the $79 introductory offer, which ends December 31; the offer email is still a draft. Google sent 5 clicks to the site, against none. The October 23 Dr. Tamay reel remains the strongest Smile Pass piece, now at 3,447 views.",
     ledeClient:
-      "An overview of NYC Smile Pass since July 1. The site has recorded 10 membership leads and 3,434 new visitors since launch, and new posts this week promote the introductory membership rate, which runs through December 31. The Dr. Tamay reel remains the strongest Smile Pass post so far.",
+      "An overview of NYC Smile Pass since July 1. The site has recorded 10 membership leads and 3,445 new visitors since launch, and new posts this week promote the introductory membership rate, which runs through December 31. The Dr. Tamay reel remains the strongest Smile Pass post so far.",
     kv: [
       { k: "Membership leads", v: "10" },
-      { k: "New website visitors", v: "3,434" },
+      { k: "New website visitors", v: "3,445" },
       { k: "People reached by the August campaign", v: "62,053" },
       { k: "Profile visits from the engagement ad", v: "336" },
       { k: "Instagram followers", v: "51" },
@@ -637,13 +649,15 @@ export const REPORT = {
       { d: "Nov 13", v: 2 }, { d: "Nov 14", v: 0 }, { d: "Nov 15", v: 0 }, { d: "Nov 16", v: 7 }, { d: "Nov 17", v: 0 }, { d: "Nov 18", v: 0 },
       { d: "Nov 19", v: 0 }, { d: "Nov 20", v: 1 }, { d: "Nov 21", v: 0 }, { d: "Nov 22", v: 0 }, { d: "Nov 23", v: 7 }, { d: "Nov 24", v: 1 },
       { d: "Nov 25", v: 1 }, { d: "Nov 26", v: 0 }, { d: "Nov 27", v: 3 }, { d: "Nov 28", v: 1 }, { d: "Nov 29", v: 0 },
+      { d: "Nov 30", v: 4 }, { d: "Dec 1", v: 2 }, { d: "Dec 2", v: 0 }, { d: "Dec 3", v: 0 }, { d: "Dec 4", v: 4 }, { d: "Dec 5", v: 0 },
+      { d: "Dec 6", v: 1 },
     ],
     dailyChart: {
       title: "Visits peaked with the August campaign and continued through the fall",
       /* indices into `daily`: 41 = Aug 11, 60 = Aug 30 */
       band: { from: 41, to: 60, label: "August campaign" },
       note:
-        "New website visitors each day since July 1. 2,067 of the 3,434 arrived between August 11 and 30, during the launch campaign. November 23 – 29 drew 13, against 8 the week before, with no ads running; 7 came on November 23. The same week, /nycsmilepass drew no clicks.",
+        "New website visitors each day since July 1. 2,067 of the 3,445 arrived between August 11 and 30, during the launch campaign. November 30 – December 6 drew 11, against 13 the week before, with no ads reported. The same week, /nycsmilepass drew 1 click.",
       noteClient:
         "New website visitors each day since July 1. Most arrived during the August launch campaign and the fall campaign, which ran from October to November 9.",
     },
@@ -689,16 +703,16 @@ export const REPORT = {
       table: {
         head: ["Source", "Visits", "Share"],
         rows: [
-          ["Instagram ads", "1,698", "44.9%"],
-          ["Audience Network ads", "1,024", "27.1%"],
+          ["Instagram ads", "1,698", "44.7%"],
+          ["Audience Network ads", "1,024", "27.0%"],
           ["Facebook ads", "492", "13.0%"],
-          ["Direct", "297", "7.9%"],
-          ["Google search", "133", "3.5%"],
+          ["Direct", "308", "8.1%"],
+          ["Google search", "140", "3.7%"],
           ["Instagram and Facebook, unpaid", "73", "1.9%"],
         ],
       },
       note:
-        "July 1 – November 29, sessions by source from GA4, 3,780 in all. Paid Instagram brought 1,698, 45% of the total; Audience Network 1,024 and Facebook ads 492, none added since the ads ended November 9. Direct rose to 297 from 287, Google search to 133 from 131 and unpaid social to 73 from 70. Threads ads (34), Bing (8), the unassigned group (11), Yahoo (2) and 8 referral visits, 5 of them from figmentcreative.com, are not shown.",
+        "July 1 – December 6, sessions by source from GA4, 3,799 in all. Paid Instagram brought 1,698, 45% of the total; Audience Network 1,024 and Facebook ads 492, none added since the ads ended November 9. Direct rose to 308 from 297, Google search to 140 from 133, and unpaid social held at 73. Threads ads (34), Bing (8), the unassigned group (12), Yahoo (2) and 8 referral visits, 5 of them from figmentcreative.com, are not shown.",
       noteClient:
         "Sessions by source since July 1. Most visits came through the paid campaigns on Instagram, Audience Network and Facebook. Direct visits and Google search follow. Sources with fewer than 50 visits are not shown.",
     },
@@ -708,55 +722,55 @@ export const REPORT = {
         head: ["", "Instagram", "Facebook"],
         rows: [
           ["Followers", "51", "40"],
-          ["Average reach per post", "50", "15"],
-          ["Reels", "4,317 views · 327 average reach", "1,119 video views"],
-          ["Strongest piece", "Oct 23 reel · 3,384 views · 1,895 reach", "—"],
+          ["Average reach per post", "48", "14"],
+          ["Reels", "4,381 views · 340 average reach", "1,125 video views"],
+          ["Strongest piece", "Oct 23 reel · 3,447 views · 1,995 reach", "—"],
         ],
       },
       note:
-        "Unpaid content only, from July 10, from Metricool, read November 30. Account-level reach and views include ad delivery and are not used. Followers 51 and 40, against 50 and 40. Average reach per post 50 and 15. 3 new Instagram posts, November 25 to 27, promoted the $79 introductory offer: 47 accounts reached and 3 interactions in all. No new reels; the 8 reels have drawn 4,317 organic views, from 4,275. The strongest piece remains the October 23 reel, “No dental insurance? Dr. Tamay has some good news for you.”: 3,384 views, 1,895 reach and 169 interactions, up from 3,345, 1,880 and 167 at the November 23 reading.",
+        "Unpaid content only, from July 10, from Metricool, read December 7. Account-level reach and views include ad delivery and are not used. Followers 51 and 40, unchanged. Average reach per post 48 and 14, from 50 and 15. 3 new Instagram posts, December 2 to 4, promoted the $79 introductory offer: 47 accounts reached and 5 interactions in all; the 3 offer posts from November 25 to 27 now read 57 and 5. No new reels; the 8 reels have drawn 4,381 organic views, from 4,317. The strongest piece remains the October 23 reel, “No dental insurance? Dr. Tamay has some good news for you.”: 3,447 views, 1,995 reach and 170 interactions, up from 3,384, 1,895 and 169 at the November 30 reading.",
       noteClient:
-        "Unpaid posts only, from July 10. Instagram has grown to 51 followers and Facebook has 40. New posts promote the introductory membership rate, which runs through December 31. The strongest post remains the October 23 reel with Dr. Tamay, now at 3,384 views and 169 interactions.",
+        "Unpaid posts only, from July 10. Instagram has 51 followers and Facebook 40. New posts promote the introductory membership rate, which runs through December 31. The strongest post remains the October 23 reel with Dr. Tamay, now at 3,447 views and 170 interactions.",
     },
     search: {
       title: "Search",
       kv: [
-        { k: "Clicks from Google", v: "45" },
-        { k: "Appearances in Google", v: "592" },
+        { k: "Clicks from Google", v: "50" },
+        { k: "Appearances in Google", v: "651" },
         { k: "Most common search", v: "“nyc dental smiles”" },
       ],
       note:
-        "July 1 – November 29, from the daily export. The query list shows 169 appearances for “nyc dental smiles” and 33 for “dental membership plan nyc”. The join page drew 2 clicks from 55 appearances. November 23 – 29 drew no clicks from 40 appearances, against 1 from 48.",
+        "July 1 – December 6, from the daily export. The query list shows 172 appearances for “nyc dental smiles” and 37 for “dental membership plan nyc”. The join page drew 3 clicks from 60 appearances. November 30 – December 6 drew 5 clicks from 59 appearances, against none from 40.",
       noteClient:
-        "Search presence is still early for a new site. Most searches that showed Smile Pass were for the NYC Dental Smiles name, and the site has drawn 45 clicks from Google since July.",
+        "Search presence is still early for a new site. The search that most often showed Smile Pass was the NYC Dental Smiles name, and the site has drawn 50 clicks from Google since July, 5 of them this week.",
     },
     findings: {
       title: "What we learned",
       items: [
         {
           t: "Membership leads hold at 10",
-          b: "10 membership leads to date: the website’s lead list of 12 entries, less 2 repeat submissions. None new for 3 weeks; the most recent arrived November 6. The Meta leads ad spent $399.88 at a 14.09% link click rate but records no leads; GA4 has no lead event either, so neither can yet link a lead to an ad.",
+          b: "10 membership leads to date: the website’s lead list of 12 entries, less 2 repeat submissions. None new for 4 weeks; the most recent arrived November 6. The Meta leads ad spent $399.88 at a 14.09% link click rate but records no leads; GA4 has no lead event either, so neither can yet link a lead to an ad.",
           client: { t: "10 membership leads to date", b: "The website has recorded 10 membership leads since launch. Connecting leads to Meta and Google Analytics is the next step, so every future report can show where they come from." },
         },
         {
           t: "The engagement ad finished at 336 profile visits",
-          b: "336 profile visits for $99.93, 30 cents each, by November 9. Smile Pass followers reached 51 on Instagram, from 50, and held at 40 on Facebook.",
+          b: "336 profile visits for $99.93, 30 cents each, by November 9. Smile Pass followers hold at 51 on Instagram and 40 on Facebook.",
           client: { t: "The engagement ad brought 336 profile visits", b: "The engagement ad drew 336 visits to the Smile Pass Instagram profile at 30 cents each, and the account has grown to 51 followers." },
         },
         {
           t: "Visits have been quiet since the ads ended",
-          b: "13 new visitors from November 23 to 29 against 8, 7 of them on November 23. Paid sources have added no visits since November 9; Direct reached 297 and Google search 133. The 3 offer posts reached 47 accounts.",
+          b: "11 new visitors from November 30 to December 6 against 13, 4 of them on November 30 and 4 on December 4. Paid sources have added no visits since November 9; Direct reached 308 and Google search 140. The 3 new offer posts reached 47 accounts.",
           client: { t: "The ads reached beyond Instagram and Facebook", b: "Audience Network, Meta’s placements across other apps and sites, brought 1,024 visits during the campaigns, 27% of all visits to the site." },
         },
         {
           t: "A Dr. Tamay reel remains the strongest Smile Pass piece",
-          b: "The October 23 reel: 3,384 views, 1,895 accounts reached, 169 interactions and 16 shares, up from 3,345, 1,880 and 167 at the November 23 reading. Nothing since has surpassed it.",
-          client: { t: "A reel with Dr. Tamay is still the top post", b: "The October 23 reel with Dr. Tamay has now reached 1,895 people with 169 interactions." },
+          b: "The October 23 reel: 3,447 views, 1,995 accounts reached, 170 interactions and 17 shares, up from 3,384, 1,895 and 169 at the November 30 reading. Nothing since has surpassed it.",
+          client: { t: "A reel with Dr. Tamay is still the top post", b: "The October 23 reel with Dr. Tamay has now reached 1,995 people with 170 interactions." },
         },
         {
-          t: "Visits since launch reached 3,434",
-          b: "2,067 of the 3,434 arrived during the August campaign; the fall campaign added through October and early November.",
-          client: { t: "Visits keep building", b: "The site has drawn 3,434 new visitors since July. Most arrived during the August launch campaign and the fall campaign." },
+          t: "Visits since launch reached 3,445",
+          b: "2,067 of the 3,445 arrived during the August campaign; the fall campaign added through October and early November.",
+          client: { t: "Visits keep building", b: "The site has drawn 3,445 new visitors since July. Most arrived during the August launch campaign and the fall campaign." },
         },
       ],
     },
@@ -766,13 +780,13 @@ export const REPORT = {
         { t: "Wire membership-lead capture back to Meta and Google Analytics", b: "The website holds 10 leads the leads ad could not see. Recording each lead lets Meta find more people like them, and lets every report measure leads directly." },
         { t: "Make more doctor-led reels", b: "The Dr. Tamay reel drew the most views and reach of any Smile Pass post. More reels with the doctors will show whether the format repeats." },
         { t: "Compare leads by ad placement", b: "Audience Network brought 1,024 visits during the campaigns. Once leads are recorded, comparing them by placement will show where the budget works hardest." },
-        { t: "Keep sharing Smile Pass from NYC Dental Smiles", b: "NYC Dental Smiles has 807 Instagram followers; Smile Pass has 51." },
+        { t: "Keep sharing Smile Pass from NYC Dental Smiles", b: "NYC Dental Smiles has 811 Instagram followers; Smile Pass has 51." },
       ],
     },
     method:
-      "New visitor totals come from GA4’s daily series, July 1 – November 29, property NYC Dental Smiles Membership; visits by source cover the same dates. August campaign figures are Meta’s August export. Fall ad figures are Meta’s final campaign export for October 1 – November 10; both ads ended November 9. Short link clicks are Short.io, November 23 – 29. Social figures are organic only, from July 10, from Metricool, because account totals include ad delivery. Search covers July 1 – November 29. Membership leads are the website’s own lead list, with repeat entries removed.",
+      "New visitor totals come from GA4’s daily series, July 1 – December 6, property NYC Dental Smiles Membership; visits by source cover the same dates. August campaign figures are Meta’s August export. Fall ad figures are Meta’s final campaign export for October 1 – November 10; both ads ended November 9. Short link clicks are Short.io, November 30 – December 6. Social figures are organic only, from July 10, from Metricool, because account totals include ad delivery. Search covers July 1 – December 6. Membership leads are the website’s own lead list, with repeat entries removed.",
     methodClient:
-      "Figures cover July 1 to November 29, 2026. Website figures are from Google Analytics, ad figures from Meta for October 1 to November 9, social figures from Metricool and search figures from Google Search Console. Membership leads are from the website’s own records. Social figures cover unpaid posts only.",
+      "Figures cover July 1 to December 6, 2026. Website figures are from Google Analytics, ad figures from Meta for October 1 to November 9, social figures from Metricool and search figures from Google Search Console. Membership leads are from the website’s own records. Social figures cover unpaid posts only.",
   },
 };
 
@@ -796,10 +810,10 @@ export const numOf = (id: string) => ORDINALS[NAV.findIndex((n) => n.id === id)]
 export const has = (id: string) => NAV.some((n) => n.id === id);
 
 export const SOURCE_WINDOWS = [
-  { k: "Instagram", v: "Nov 23 – 29", p: "Account-level figures from Metricool, against Nov 16 – 22." },
-  { k: "Facebook", v: "Nov 23 – 29", p: "Account-level figures from Metricool." },
-  { k: "Search", v: "Nov 23 – 29", p: "Against Nov 16 – 22. The last days of this week may still rise." },
-  { k: "Website", v: "Nov 23 – 29", p: "Being confirmed after the October 19 fix. Shown without a comparison." },
-  { k: "Short links", v: "Nov 23 – 29", p: "All named NYC Dental Smiles links, every week read the same day." },
-  { k: "Smile Pass", v: "Jul 1 – Nov 29", p: "An overview since launch, separate from the weekly figures. Fall ads: Meta, Oct 1 – Nov 9." },
+  { k: "Instagram", v: "Nov 30 – Dec 6", p: "Account-level figures from Metricool, against Nov 23 – 29." },
+  { k: "Facebook", v: "Nov 30 – Dec 6", p: "Account-level figures from Metricool." },
+  { k: "Search", v: "Nov 30 – Dec 6", p: "Against Nov 23 – 29. The last days of this week may still rise." },
+  { k: "Website", v: "Nov 30 – Dec 6", p: "Being confirmed after the October 19 fix. Shown without a comparison." },
+  { k: "Short links", v: "Nov 30 – Dec 6", p: "All named NYC Dental Smiles links, every week read the same day." },
+  { k: "Smile Pass", v: "Jul 1 – Dec 6", p: "An overview since launch, separate from the weekly figures. Fall ads: Meta, Oct 1 – Nov 9." },
 ];

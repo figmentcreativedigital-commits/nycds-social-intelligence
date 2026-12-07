@@ -103,7 +103,15 @@
       "sessions": 50,
       "googleVisits": 19,
       "source": "ga4-pull 2026-11-30T14:12:29.474Z",
-      "note": "as reported: spam referral serpcraft.online removed (2 sessions, 2 new users; pull read 52 / 3)"
+      "note": "as reported: spam referral serpcraft.online removed (2 sessions, 2 new users; pull read 52 / 3)",
+      "restated": "ga4-pull 2026-12-07T13:40:46.452Z"
+    },
+    "2026-11-30": {
+      "newUsers": 1,
+      "sessions": 61,
+      "googleVisits": 13,
+      "source": "ga4-pull 2026-12-07T13:40:46.452Z",
+      "note": "as reported: spam referral serpcraft.online removed (3 sessions, 3 new users; pull read 64 / 4); 8 sessions from Figment’s Manhattan guide preview kept in, as NYCDS has no own-traffic rule"
     }
   }
 }
