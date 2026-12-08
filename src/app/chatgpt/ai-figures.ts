@@ -57,6 +57,46 @@ export const FIG = {
      "name": "Park View Pediatric Dentistry & Orthodontics",
      "weeks": 9
     }
+   ],
+   "citations": 582,
+   "sites": 158,
+   "practiceShare": 0.4485,
+   "topSources": [
+    {
+     "domain": "zocdoc.com",
+     "kind": "dirs",
+     "kindLabel": "Directories and review sites",
+     "weeks": 36,
+     "citations": 49
+    },
+    {
+     "domain": "dental.nyu.edu",
+     "kind": "schools",
+     "kindLabel": "Dental schools and hospitals",
+     "weeks": 35,
+     "citations": 46
+    },
+    {
+     "domain": "dental.columbia.edu",
+     "kind": "schools",
+     "kindLabel": "Dental schools and hospitals",
+     "weeks": 26,
+     "citations": 30
+    },
+    {
+     "domain": "209nycdental.com",
+     "kind": "practices",
+     "kindLabel": "Practice websites",
+     "weeks": 24,
+     "citations": 28
+    },
+    {
+     "domain": "findadentist.ada.org",
+     "kind": "dirs",
+     "kindLabel": "Directories and review sites",
+     "weeks": 18,
+     "citations": 22
+    }
    ]
   },
   {
@@ -81,6 +121,46 @@ export const FIG = {
      "name": "Park Smiles NYC",
      "weeks": 3
     }
+   ],
+   "citations": 439,
+   "sites": 122,
+   "practiceShare": 0.1868,
+   "topSources": [
+    {
+     "domain": "findadentist.ada.org",
+     "kind": "dirs",
+     "kindLabel": "Directories and review sites",
+     "weeks": 45,
+     "citations": 50
+    },
+    {
+     "domain": "agd.org",
+     "kind": "assoc",
+     "kindLabel": "Associations, licensing and government",
+     "weeks": 33,
+     "citations": 34
+    },
+    {
+     "domain": "aacd.com",
+     "kind": "assoc",
+     "kindLabel": "Associations, licensing and government",
+     "weeks": 24,
+     "citations": 26
+    },
+    {
+     "domain": "op.nysed.gov",
+     "kind": "assoc",
+     "kindLabel": "Associations, licensing and government",
+     "weeks": 19,
+     "citations": 21
+    },
+    {
+     "domain": "nysdental.org",
+     "kind": "assoc",
+     "kindLabel": "Associations, licensing and government",
+     "weeks": 19,
+     "citations": 20
+    }
    ]
   },
   {
@@ -92,7 +172,47 @@ export const FIG = {
    "sourcesPerAnswer": 3.7,
    "searched": 20,
    "searchWeeks": 43,
-   "leaders": []
+   "leaders": [],
+   "citations": 214,
+   "sites": 32,
+   "practiceShare": 0.0,
+   "topSources": [
+    {
+     "domain": "op.nysed.gov",
+     "kind": "assoc",
+     "kindLabel": "Associations, licensing and government",
+     "weeks": 38,
+     "citations": 66
+    },
+    {
+     "domain": "aacd.com",
+     "kind": "assoc",
+     "kindLabel": "Associations, licensing and government",
+     "weeks": 35,
+     "citations": 49
+    },
+    {
+     "domain": "ada.org",
+     "kind": "assoc",
+     "kindLabel": "Associations, licensing and government",
+     "weeks": 13,
+     "citations": 16
+    },
+    {
+     "domain": "findadentist.ada.org",
+     "kind": "dirs",
+     "kindLabel": "Directories and review sites",
+     "weeks": 11,
+     "citations": 12
+    },
+    {
+     "domain": "mouthhealthy.org",
+     "kind": "assoc",
+     "kindLabel": "Associations, licensing and government",
+     "weeks": 8,
+     "citations": 10
+    }
+   ]
   },
   {
    "id": "modern",
@@ -115,6 +235,46 @@ export const FIG = {
     {
      "name": "West Village Dental Studio",
      "weeks": 15
+    }
+   ],
+   "citations": 371,
+   "sites": 81,
+   "practiceShare": 0.8733,
+   "topSources": [
+    {
+     "domain": "cityspiredental.com",
+     "kind": "practices",
+     "kindLabel": "Practice websites",
+     "weeks": 22,
+     "citations": 32
+    },
+    {
+     "domain": "centredentalnyc.com",
+     "kind": "practices",
+     "kindLabel": "Practice websites",
+     "weeks": 16,
+     "citations": 25
+    },
+    {
+     "domain": "westvillagedentalstudio.com",
+     "kind": "practices",
+     "kindLabel": "Practice websites",
+     "weeks": 15,
+     "citations": 17
+    },
+    {
+     "domain": "dental.nyu.edu",
+     "kind": "schools",
+     "kindLabel": "Dental schools and hospitals",
+     "weeks": 15,
+     "citations": 15
+    },
+    {
+     "domain": "koppelmandental.com",
+     "kind": "practices",
+     "kindLabel": "Practice websites",
+     "weeks": 14,
+     "citations": 15
     }
    ]
   },
@@ -139,6 +299,46 @@ export const FIG = {
     {
      "name": "Sachar Dental NYC",
      "weeks": 10
+    }
+   ],
+   "citations": 606,
+   "sites": 137,
+   "practiceShare": 0.3317,
+   "topSources": [
+    {
+     "domain": "zocdoc.com",
+     "kind": "dirs",
+     "kindLabel": "Directories and review sites",
+     "weeks": 54,
+     "citations": 134
+    },
+    {
+     "domain": "dental.nyu.edu",
+     "kind": "schools",
+     "kindLabel": "Dental schools and hospitals",
+     "weeks": 25,
+     "citations": 34
+    },
+    {
+     "domain": "209nycdental.com",
+     "kind": "practices",
+     "kindLabel": "Practice websites",
+     "weeks": 23,
+     "citations": 32
+    },
+    {
+     "domain": "nyc.gov",
+     "kind": "assoc",
+     "kindLabel": "Associations, licensing and government",
+     "weeks": 22,
+     "citations": 24
+    },
+    {
+     "domain": "dental.columbia.edu",
+     "kind": "schools",
+     "kindLabel": "Dental schools and hospitals",
+     "weeks": 17,
+     "citations": 23
     }
    ]
   }

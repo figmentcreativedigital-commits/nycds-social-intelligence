@@ -18,7 +18,7 @@ export const SITE = {
  "customDescriptions": 70,
  "defaultDescriptions": 3,
  "noDescription": [],
- "singularBrandTitles": 5,
+ "singularBrandTitles": 0,
  "reviewCountInDescriptions": 0,
  "structuredPages": 73,
  "structuredErrors": 0,
@@ -115,8 +115,8 @@ export const SITE = {
   "/why-nycds/": 1
  },
  "noH1": 2,
- "images": 261,
- "imagesNoAlt": 67,
+ "images": 456,
+ "imagesNoAlt": 14,
  "posts": 48,
  "posts2023": 37,
  "authorArchive": false,
@@ -127,5 +127,8 @@ export const SITE = {
  "noH1Pages": [
   "/accessibility-statement/",
   "/privacy-policy-2/"
- ]
+ ],
+ "imagesDecorative": 7,
+ "imagesVideoPosters": 7,
+ "footerLocations": "/locations/"
 } as const;

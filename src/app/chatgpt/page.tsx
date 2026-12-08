@@ -215,12 +215,31 @@ a { color: inherit; }
 .qp-v b { font-size: 16px; color: var(--ink); font-weight: 800; }
 .qp-n { text-align: right; font-size: 17px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
 .qp-l { display: none; }
+/* sources per answer: hover or focus the figure for the sites behind it */
+.qp-src { position: relative; }
+.qp-pop { font: inherit; color: inherit; cursor: help; border-bottom: 2px dotted var(--plum); padding-bottom: 1px; }
+.qp-pop:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; border-radius: 2px; }
+.qp-card { display: none; position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; width: min(320px, 84vw); text-align: left; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 32px rgba(31,30,33,.16); padding: 14px 16px 12px; font-weight: 400; }
+.qp-card::before { content: ""; position: absolute; right: 22px; top: -7px; width: 12px; height: 12px; background: var(--paper); border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); transform: rotate(45deg); }
+.qp-card::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.qp-src:hover .qp-card, .qp-src:focus-within .qp-card { display: block; }
+.qp-card > b { display: block; font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.qp-card > span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+.qp-card ol { list-style: none; margin-top: 10px; }
+.qp-card li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 2px 8px; align-items: baseline; padding: 6px 0; border-top: 1px solid var(--rule-soft); }
+.qp-card li i { width: 10px; height: 10px; border-radius: 3px; background: var(--other); align-self: center; }
+.qp-card li i.pr { background: var(--plum); }
+.qp-card li b { font-size: 14px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.qp-card li em { font-style: normal; font-size: 13px; color: var(--body); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.qp-card li small { grid-column: 2 / -1; font-size: 12px; color: var(--muted); line-height: 1.3; }
+.qp-card p { font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 8px; }
 @media (max-width: 640px) {
   .qp-hd { display: none; }
   .qp-r { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
   .qp-q, .qp-b { grid-column: 1 / -1; }
   .qp-n { text-align: left; font-size: 15px; }
   .qp-l { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+  .qp-card::before { display: none; }
 }
 
 /* 2 answers, side by side */
@@ -452,6 +471,8 @@ a { color: inherit; }
 .foot img { width: 44px; height: 44px; display: block; opacity: .9; }
 
 @media print {
+  .qp-card { display: none !important; }
+  .qp-pop { border-bottom: 0; }
   .top, .links, .tv, .hero-wm, .hero-go { display: none; }
   .bk-top { background: #fff; color: var(--ink); } .bk-t, .bk-f b { color: var(--plum); } .bk-l, .bk-f small { color: var(--muted); } .bk-k { border-color: var(--plum); color: var(--plum); }
   .tl li, .sg li, .rc-p li { break-inside: avoid; }
@@ -564,13 +585,31 @@ function QuestionProfile() {
             <span className="qp-t" aria-hidden="true"><i style={{ width: `${((x.withPractices / W) * 100).toFixed(2)}%` }} /></span>
             <span className="qp-v"><b>{x.withPractices}</b> of {W}</span>
           </span>
-          <span className="qp-n"><small className="qp-l">{P.cols[1]}</small>{x.practicesPerAnswer.toFixed(1)}</span>
-          <span className="qp-n"><small className="qp-l">{P.cols[2]}</small>{x.sourcesPerAnswer.toFixed(1)}</span>
+          <span className="qp-n"><small className="qp-l">{P.cols[1]}</small>{Math.round(x.practicesPerAnswer)}</span>
+          <span className="qp-n qp-src">
+            <small className="qp-l">{P.cols[2]}</small>
+            <span className="qp-pop" tabIndex={0} aria-describedby={`src-${x.id}`}>{Math.round(x.sourcesPerAnswer)}</span>
+            <span className="qp-card" role="tooltip" id={`src-${x.id}`}>
+              <b>{P.pop.title}</b>
+              <span>{P.pop.sub(x.citations, x.sites)}</span>
+              <ol role="list">
+                {x.topSources.map((s) => (
+                  <li key={s.domain}>
+                    <i className={s.kind === "practices" ? "pr" : undefined} aria-hidden="true" />
+                    <b>{s.domain}</b>
+                    <em>{s.weeks} weeks</em>
+                    <small>{s.kindLabel}</small>
+                  </li>
+                ))}
+              </ol>
+              <p>{P.pop.foot(x.practiceShare)}</p>
+            </span>
+          </span>
         </div>
       ))}
       <p className="fn">{P.note}</p>
-      <TableView label={P.title} head={["Question", P.cols[0], P.cols[1], P.cols[2], `Weeks it searched first, since ${shortDate(FIG.totals.searchStart)}`]}
-        rows={FIG.questions.map((x) => [x.q, `${x.withPractices} of ${W}`, x.practicesPerAnswer.toFixed(1), x.sourcesPerAnswer.toFixed(1), `${x.searched} of ${x.searchWeeks}`])} />
+      <TableView label={P.title} head={["Question", P.cols[0], P.cols[1], P.cols[2], P.pop.tableCol, `Weeks it searched first, since ${shortDate(FIG.totals.searchStart)}`]}
+        rows={FIG.questions.map((x) => [x.q, `${x.withPractices} of ${W}`, x.practicesPerAnswer.toFixed(1), x.sourcesPerAnswer.toFixed(1), x.topSources.slice(0, 3).map((s) => s.domain).join(", "), `${x.searched} of ${x.searchWeeks}`])} />
     </div>
   );
 }
