@@ -114,7 +114,7 @@ export const SITE = {
   "/about/": 1,
   "/why-nycds/": 1
  },
- "noH1": 4,
+ "noH1": 2,
  "images": 261,
  "imagesNoAlt": 67,
  "posts": 48,
@@ -126,8 +126,6 @@ export const SITE = {
  "homeLinksTechnologyOrBlog": true,
  "noH1Pages": [
   "/accessibility-statement/",
-  "/privacy-policy-2/",
-  "/ourdoctors/",
-  "/doctors/"
+  "/privacy-policy-2/"
  ]
 } as const;
