@@ -819,7 +819,7 @@ export default function ReviewPage() {
             <summary>Show search by month as a table</summary>
             <div className="stb-w">
               <table className="stb">
-                <caption className="sr">Search by month, November 2025 to October 2026</caption>
+                <caption className="sr">{RV.search.tableCaption}</caption>
                 <thead><tr>{RV.search.table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
                 <tbody>{RV.search.table.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>
               </table>
@@ -905,7 +905,7 @@ export default function ReviewPage() {
 
       <footer className="foot">
         <div className="wrap foot-in">
-          <span>{RV.client}, 3, 6 and 12-month review to October 31, 2026</span>
+          <span>{RV.client}, 3, 6 and 12-month review to {RV.through}</span>
           <img src={MONO} alt="" aria-hidden="true" width={44} height={44} />
           <span>Prepared by {RV.studio}</span>
         </div>
