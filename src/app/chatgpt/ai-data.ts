@@ -1,5 +1,6 @@
 import { FIG } from "./ai-figures";
 import { SITE } from "./site-figures";
+import { CITED } from "./cited-figures";
 
 /* ==========================================================================
    CHATGPT REPORT  ·  NYC Dental Smiles  ·  /chatgpt
@@ -58,6 +59,7 @@ export const ALL_SECTIONS: SectionDef[] = [
   { id: "reasons", label: "Why" },
   { id: "nycds", label: "NYC Dental Smiles" },
   { id: "learned", label: "What gets a practice named" },
+  { id: "cited", label: "Cited sites" },
   { id: "site", label: "Site work" },
   { id: "moves", label: "Next moves", internalOnly: true },
   { id: "notes", label: "Data notes", internalOnly: true },
@@ -66,7 +68,7 @@ export const ALL_SECTIONS: SectionDef[] = [
 export const NAV = ALL_SECTIONS.filter((x) => IS_INTERNAL || !x.internalOnly);
 export const has = (id: string) => NAV.some((n) => n.id === id);
 
-export { FIG, SITE };
+export { FIG, SITE, CITED };
 
 /* ---------- formatting ---------- */
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -100,6 +102,13 @@ const YELP = term("yelp best dentists manhattan ny");
 const SEARCH_FROM = longDate(T.searchStart);
 const NYMAG = term("new york magazine best dentists manhattan");
 const practicesShare = FIG.namedMix.find((m) => m.label === "Dental practices")!.share;
+/* the practice websites ChatGPT cites (cited-figures.ts) */
+const CT = CITED.totals;
+const ptype = (id: string) => CITED.pageTypes.find((k) => k.id === id)!;
+const qshare = (q: string, k: string) => (CITED.byQuestion.find((b) => b.id === q)!.shares as Record<string, number>)[k] ?? 0;
+const lead = (d: string) => CITED.leaders.find((l) => l.domain === d)!;
+const L209 = lead("209nycdental.com"), LWV = lead("westvillagedentalstudio.com"), LKOP = lead("koppelmandental.com"), LCDN = lead("centredentalnyc.com");
+const SW = CITED.sweep;
 
 export const QUESTION_LABEL: Record<string, string> = {
   best: "Best practices",
@@ -299,7 +308,7 @@ export const AI = {
       `Yoast’s dashboard has marked NYC Dental Smiles “Found” in ${N.yoastFound} of these answers; none of them names the practice (Data notes). The client text doesn’t mention it.`,
       "The reviews row uses the 370 Google reviews on Home and About (widget added Dec 4). The homepage markup said 344 until December 8, when it was set to 370; the default description no longer gives a count.",
       `Recognition is left out of the table: training, credentials and awards come up in ${pct(reason("credentials").share)} of mentions. Dr. El Chaar’s Manhattan Magazine Top Doctor 2025 is a different list from the New York magazine list ChatGPT searched (${NYMAG} times).`,
-      "The site work is in the breakout after What gets a practice named; its internal box lists what is still open on the site.",
+      "After What gets a practice named come 2 breakouts: the practice websites ChatGPT cites, with what to build into nycdentalsmiles.com, and the site work so far, whose internal box lists what is still open.",
     ],
   },
 
@@ -312,6 +321,122 @@ export const AI = {
       { t: "Listings confirm it", v: `${zocdoc.weeks} of ${FIG.weeks}`, vl: "weeks Zocdoc was cited", b: `Before answering, ChatGPT checks the ADA’s Find-a-Dentist, Zocdoc, Yelp and “best dentist” lists, and it cites Zocdoc almost every week.` },
       { t: "Specific details travel", v: pct(reason("tech").share), vl: "of mentions name technology", b: "Counts, named tools and opening hours are what it carries into its answers, usually with a link to the practice’s own page." },
       { t: "The list keeps changing", v: String(T.practicesNamed), vl: "practices named", b: `${once} practices were named just once. Centre Dental NYC and CitySpire Dental were first named in ${monthName(centre.first)} and ${monthName(cityspire.first)} 2026 and now lead the modern-treatment answers.` },
+    ],
+  },
+
+  cited: {
+    kicker: "Breakout",
+    title: "Inside the practice websites ChatGPT cites",
+    lede: `ChatGPT cited ${CT.sites} practice websites ${fmt(CT.citations)} times in ${FIG.weeks} weeks. We read the ${CT.sites5} it cited in 5 or more weeks, which hold ${pct(CT.share5)} of those citations: the pages it picks, what those pages say, how the sites are built, their AI files and their listings. Read on ${CITED.checkedOn}.`,
+    figures: [
+      { v: String(CT.sites), l: "practice websites cited", c: `${fmt(CT.citations)} citations in ${FIG.weeks} weeks` },
+      { v: String(CT.sites10), l: "cited in 10 or more weeks", c: `${pct(CT.share10)} of those citations` },
+      { v: pct(ptype("technology").share), l: "of those citations go to a technology page", c: `${ptype("technology").citations} citations, on ${ptype("technology").sites} sites` },
+      { v: `${CITED.llms.has} of ${CITED.llms.checked}`, l: "most-cited sites have an llms.txt", c: `${CITED.llms.top5} of the 5 cited most` },
+    ],
+    pages: {
+      title: "Which pages it cites",
+      sub: `${fmt(CT.citations)} citations of practice websites, by kind of page`,
+      byq: [
+        { q: "Most modern treatments", v: pct(qshare("modern", "technology")), l: "technology pages" },
+        { q: "High-tech dentist", v: pct(qshare("tech", "technology")), l: "technology pages" },
+        { q: "Best practices", v: pct(qshare("best", "home") + qshare("best", "location")), l: "homepages and office pages" },
+        { q: "Top-rated services", v: pct(qshare("rated", "home") + qshare("rated", "service")), l: "homepages and treatment pages" },
+      ],
+      byqTitle: "What it cites for each question",
+      note: "Pages are sorted by their address and title: a page about the practice’s equipment, CEREC, lasers, 3D imaging or the lab counts as a technology page; a page about one office or neighborhood as an office page. The cosmetic question cites no practice websites.",
+    },
+    leaders: {
+      title: `The ${CT.sites10} practice websites it cites most`,
+      sub: `Cited in 10 or more of ${FIG.weeks} weeks`,
+      cols: ["Website", "Weeks cited", "The page it cites most", "What that page states", "llms.txt", "Zocdoc"],
+      note: `Centre Dental NYC runs 2 websites, and both are on the list. Zocdoc means a practice or doctor profile turned up on zocdoc.com on ${CITED.checkedOn}; “not found” means the search didn’t return one.`,
+    },
+    common: {
+      title: "What the most-cited sites have in common",
+      items: [
+        { v: pct(ptype("technology").share), vl: "of practice-site citations go to technology pages", t: "A page about the technology", b: `For the modern-treatment question, ${pct(qshare("modern", "technology"))} of the practice pages ChatGPT cites are technology pages, and for the high-tech question ${pct(qshare("tech", "technology"))}. West Village Dental Studio’s technology page earned all ${LWV.topPageCitations} of its citations, and Koppelman Dental’s earned ${LKOP.topPageCitations} of ${LKOP.citations}. These pages give each system its own heading, with the brand and model.` },
+        { v: `${LCDN.topPageCitations} of ${LCDN.citations}`, vl: "of Centre Dental NYC’s citations went to its homepage", t: "A homepage that states the facts", b: `For the best-practices and top-rated questions, the homepage is the page ChatGPT cites most. Centre Dental NYC’s homepage gives the dentist’s training and years in practice, the equipment by model, its Google rating and review count, its hours, its languages and 6 answered questions.` },
+        { v: String(L209.topPageCitations), vl: "citations of 209 NYC Dental’s Midtown East office page, its most-cited page", t: "The neighborhood, spelled out", b: `That page names the landmarks nearby, the subway lines, the hours and the dentists at that office. Tend has a page for each studio. Office pages draw ${pct(qshare("best", "location"))} of the citations for the best-practices question, and ${SW.titlePlace} of the ${SW.read} sites we read put NYC, Manhattan or a neighborhood in the homepage title.` },
+        { v: "2,266", vl: "reviews that make up 209 NYC Dental’s 4.9 rating, stated on its pages", t: "Numbers it can repeat", b: "The cited pages carry counts: reviews, dentists on staff, implants placed, years since founding, opening days. ChatGPT carries the same kind of detail into its answers." },
+        { v: `${CITED.zocdoc.weeks} of ${FIG.weeks}`, vl: "weeks Zocdoc was cited", t: "Listings that back it up", b: `ChatGPT cited Zocdoc’s list of Manhattan dentists ${CITED.zocdoc.manhattanList} times, more than any other single page. ${CITED.zocdoc.leadersWith} of the ${CITED.zocdoc.leadersChecked} leading practices we checked have a Zocdoc profile; Integrated Aesthetic Dentistry’s has 931 reviews.` },
+      ],
+    },
+    not: {
+      title: "What doesn’t set them apart",
+      items: [
+        { t: "An llms.txt file", b: `${CITED.llms.has} of the ${CITED.llms.checked} most-cited sites have one, and ${CITED.llms.top5} of the 5 cited most (209 NYC Dental). CitySpire Dental, West Village Dental Studio, Centre Dental NYC’s main site and Koppelman Dental have none. It helps AI tools read a site; it isn’t what puts a practice in the answers.` },
+        { t: "The platform", b: `${SW.wordpress} of the ${SW.read} sites we read run on WordPress, the rest on Webflow, Next.js, Squarespace and dental website services. All of them get cited. A rebuild isn’t needed.` },
+        { t: "Markup on its own", b: `${SW.anySchema} of ${SW.read} carry structured data, so having it doesn’t separate one practice from another. It is the base; what the page says on top of it makes the difference.` },
+        { t: "AI-crawler settings", b: `None of the ${SW.read} blocks OAI-SearchBot, the crawler ChatGPT search uses, and most don’t mention AI crawlers at all. ${SW.gptbotBlocked} block OpenAI’s training crawler and are still cited.` },
+      ],
+    },
+    compare: {
+      title: "How nycdentalsmiles.com compares",
+      sub: `What the cited sites have, and where nycdentalsmiles.com stands on ${CITED.checkedOn}`,
+      cols: ["What the cited sites have", "nycdentalsmiles.com", "Status"],
+      rows: [
+        { t: "Structured data for the practice, its offices and its rating", has: `Dentist markup for all ${SITE.llms.offices.length} offices and the 5.0 rating from ${SITE.homepageRating} Google reviews (December 8)`, s: "In place" },
+        { t: "An llms.txt file", has: `${SITE.llms.kb} KB, covering the services, the doctors, the offices and common questions`, s: "In place" },
+        { t: "AI crawlers allowed", has: "robots.txt lets every crawler in, AI tools included", s: "In place" },
+        { t: "Titles that name the treatment and the place", has: `15 core pages, such as Dental Implants in Manhattan (December 8)`, s: "In place" },
+        { t: "Treatment pages with answered questions", has: `${SITE.services.length} service pages of ${fmt(Math.min(...SITE.services.map((x) => x.words)))} to ${fmt(Math.max(...SITE.services.map((x) => x.words)))} words, ${SITE.faqQuestions} answered questions`, s: "In place" },
+        { t: "Google reviews in volume, shown on the site", has: `5.0 from ${SITE.homepageRating} reviews on Home and About`, s: "In place" },
+        { t: "A technology page naming each system by brand and model", has: pick(`/technology/ lists ${CITED.nycds.techPage.systems} systems in about ${CITED.nycds.techPage.words} words, without models or answered questions`, `/technology/ lists ${CITED.nycds.techPage.systems} systems; brands, models and answered questions come next`), s: "Recommended" },
+        { t: "A page for each office", has: pick(`The ${SITE.llms.offices.length} offices share one Locations page`, `The ${SITE.llms.offices.length} offices are on one Locations page today`), s: "Recommended" },
+        { t: "Profiles on Zocdoc, Yelp and Healthgrades", has: pick("None found under the NYC Dental Smiles name (Dec 8 and 9 searches)", "Not set up under the NYC Dental Smiles name yet"), s: "Recommended" },
+      ],
+      key: { "In place": "Done or live today", Recommended: "Next on the list below" },
+    },
+    build: {
+      title: "What to build into nycdentalsmiles.com",
+      lede: "Recommended, strongest evidence first. Each step copies something the most-cited sites already do.",
+      items: [
+        {
+          t: "Rebuild the technology page",
+          b: "One section per system, each with the brand and model, what it does for the patient and which office has it. Include the 35th Street lab’s milling units and 3D printers by name, 5 to 8 answered questions and about 1,000 words. Link it from the homepage and every treatment page.",
+          why: `Technology pages draw ${pct(ptype("technology").share)} of practice-site citations and ${pct(qshare("modern", "technology"))} for the modern-treatment question.`,
+          needs: "From the practice: the equipment list, with brand, model, how many and which office.",
+        },
+        {
+          t: "Give each office its own page",
+          b: `${SITE.llms.offices.join(", ")}: the neighborhood in the title and main heading, the address and cross streets, the subway lines and landmarks, the hours, the doctors and treatments at that office, photos, a booking button and 3 to 5 answered questions.`,
+          why: `209 NYC Dental’s office page is its most-cited page, and ${pct(reason("location").share)} of ChatGPT’s mentions name the neighborhood.`,
+          needs: "From the practice: hours and the doctors at each office; office photos.",
+        },
+        {
+          t: "Put the key facts in plain sentences on the homepage",
+          b: `Founded in 1999; the number of doctors and specialties; 5.0 from ${SITE.homepageRating} Google reviews; the ${SITE.llms.offices.length} neighborhoods; the hours; the in-house lab; Dr. El Chaar’s faculty title at Penn Dental Medicine. Text near the top of the page, not inside images.`,
+          why: `Homepages draw ${pct(ptype("home").share)} of practice-site citations, most of them for the best-practices and top-rated questions.`,
+          needs: "",
+        },
+        {
+          t: "List the practice on Zocdoc, Yelp and Healthgrades",
+          b: `Under NYC Dental Smiles, with all ${SITE.llms.offices.length} offices and a profile for each doctor. Update the ADA’s Find-a-Dentist entries, and correct the older listings that still read Edgard El Chaar DDS PC at 67 Park Ave.`,
+          why: `Zocdoc was cited in ${CITED.zocdoc.weeks} of ${FIG.weeks} weeks, and its Manhattan dentist list ${CITED.zocdoc.manhattanList} times.`,
+          needs: "A decision with the practice on Zocdoc, which is a paid service; logins for the existing listings.",
+        },
+        {
+          t: "Keep reviews coming in",
+          b: "Ask every patient after a visit, Google first and Zocdoc once listed, and keep the count on the site and in its markup current.",
+          why: "The cited practices show review counts in the hundreds and thousands.",
+          needs: "",
+        },
+        {
+          t: "Earn mentions on the sites ChatGPT reads",
+          b: "Dr. El Chaar’s Penn Dental Medicine faculty page and the professional directories each doctor belongs to, linking to nycdentalsmiles.com, and the “best dentist” lists ChatGPT searches.",
+          why: `Dental schools and hospitals draw ${pct(kind("schools").share)} of all citations, and ChatGPT searched New York magazine’s list ${NYMAG} times.`,
+          needs: "",
+        },
+      ],
+    },
+    internal: [
+      `Method and scope. All ${CT.sites} practice domains and their cited pages come from the 58 readings. The ${CT.sites5} sites cited in 5+ weeks were read on Dec 9: llms.txt for all ${CT.sites5} (WebFetch; a 4xx or a web page in place of a text file counts as none); HTML, schema and robots.txt through Google’s Schema Markup Validator for ${SW.read} of them (the validator stopped answering after about 140 requests, so 4 of the 40 and the ${CT.sites - CT.sites5} less-cited sites were not read). Page text for the 15 leaders via WebFetch. Scripts: analysis/cited.`,
+      "Backlinks. A real backlink count needs a link index (Ahrefs, Semrush or Moz), and none is available (Walter, Dec 9). For nycdentalsmiles.com itself, Search Console’s Links report lists the sites that link to it, at no cost. What the data does show is the third-party pages ChatGPT itself cited for a practice: 209 NYC Dental on Yelp (4), bestofnewyorkcity.com, toprateddentist.com and Birdeye; Sachar Dental and Manhattan Dental Spa on toprateddentist.com (5 each); Lowenberg, Lituchy & Kantor on smyleee.com; Tribeca Dental Studio and Smile Arts on Columbia and NYU pages. A backlink comparison for the top 5 against nycdentalsmiles.com needs one month of a paid link tool.",
+      "Robots. 209 NYC Dental and Centre Dental’s second site name the AI crawlers in robots.txt and allow them. Expert Dental blocks GPTBot, ClaudeBot, Google-Extended and CCBot and was still cited in 7 weeks; Tribeca Smiles blocks GPTBot and ChatGPT-User but allows OAI-SearchBot and was cited in 5. nycdentalsmiles.com allows all of them.",
+      "Who builds them: Balboa & Bedford (209 NYC Dental), ViziSites (CitySpire), Elevate DDS (West Village), NYMM, DentistOffices.com, Golden Proportions, TNT Dental, BK Digital Boost, Tymbrel (Tend), Einstein Industries, Tebra. Most are dental-marketing agencies; none of the builds is unusual.",
+      "Centre Dental NYC’s 2 sites (centredentalnyc.com, cited in 18 weeks, and centredent.com, 12) have the same address and dentist; the second one has 35 answered questions on its homepage, an llms.txt and the AI crawlers named in robots.txt. The practice was first named in March 2026; ChatGPT first cited centredentalnyc.com in May and centredent.com in July.",
+      "Zocdoc detail: 209 NYC Dental’s dentists have profiles (4.95 from 64 for one), CitySpire 5.00, West Village 4.92 (its lead dentist 4.99 from 250), Koppelman 4.96, Madison Dental Loft 4.77, Integrated Aesthetic 4.92 from 931, Lowenberg 5.00 from 5, Tend by studio. Not found: Centre Dental, NYC Dental Implants Center, Park View Pediatric, Prosthodontics of New York, NYC Smile Design. NYCOMS not checked.",
     ],
   },
 
@@ -431,7 +556,8 @@ export const AI = {
       { t: "Check the listings ChatGPT reads", b: `Zocdoc (cited ${zocdoc.weeks} of ${FIG.weeks} weeks), ADA Find-a-Dentist (searched ${ADA} times, cited ${FIG.topSites.find((x) => x.domain === "findadentist.ada.org")!.weeks} weeks), Yelp (searched ${YELP} times) and Healthgrades: one consistent practice name, all 4 offices, the services and the doctors. A December 8 web search found no profile under NYC Dental Smiles on Zocdoc, Yelp or Healthgrades, and older listings still read “Edgard El Chaar DDS PC” at 67 Park Ave (WebMD, Vitals, NewPatients).` },
       { t: "Get on the “best dentist” lists ChatGPT searches", b: `New York magazine’s list was searched ${NYMAG} times (it is not the Manhattan Magazine list Dr. El Chaar is on). Look at its timing and nomination route for the NYCDS doctors. Awards come up in only ${pct(reason("credentials").share)} of mentions, so this is a smaller lever than the website and listings.` },
       { t: "Ask Yoast to fix the brand match", b: `Its “Found” flag matches generic words (see Data notes). Ask for exact matching on “NYC Dental Smiles”, “New York City Dental Smiles” and the doctors’ full names. Until then, check each “Found” against the answer before reporting it.` },
-      { t: "Clear the open site items", b: "What’s left on the site: office pages, the Manhattan guide and Dr. Farahani’s case 2 images. With Johana: the cookie banner switch and the llms.txt upload. The full list is in the Site work breakout." },
+      { t: "Build the technology page and the office pages", b: "The 2 biggest gaps against the most-cited sites (Cited sites breakout). Both need input from the practice: the equipment list by brand, model and office, and the hours, doctors and photos for each office." },
+      { t: "Clear the open site items", b: "What’s left on the site: the Manhattan guide and Dr. Farahani’s case 2 images. With Johana: the cookie banner switch and the llms.txt upload. The full list is in the Site work breakout." },
       { t: "Re-run this read monthly", b: "The analysis folder delivered with this route holds the scripts (report_data.py, reasons.py, make_figures.py); the weekly answers are captured from the Yoast page in Chrome. Watch for the first verified mention and for nycdentalsmiles.com in the citations." },
     ],
   },

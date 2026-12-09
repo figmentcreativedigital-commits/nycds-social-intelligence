@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AI, FIG, SITE, IS_INTERNAL, NAV, has, fmt, pct, longDate, shortDate, QUESTION_LABEL, MODEL_LABEL } from "./ai-data";
+import { AI, FIG, SITE, CITED, IS_INTERNAL, NAV, has, fmt, pct, longDate, shortDate, QUESTION_LABEL, MODEL_LABEL } from "./ai-data";
 import { MONO } from "../review/brand";
 
 /* ==========================================================================
@@ -373,6 +373,69 @@ a { color: inherit; }
 @media (max-width: 980px) { .bk-grid { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .bk-top { padding: 44px 0 40px; } .bk-f { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px; } }
 
+/* ---------- breakout: the practice websites ChatGPT cites ---------- */
+.cb-stack { display: grid; gap: 22px; }
+.cp-q { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 20px; margin-top: 18px; }
+.cp-q h4 { grid-column: 1 / -1; font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+.cp-q div { border-top: 2px solid var(--plum); padding-top: 8px; }
+.cp-q small { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; }
+.cp-q b { display: block; font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1.15; margin-top: 4px; font-variant-numeric: proportional-nums lining-nums; }
+.cp-q span { display: block; font-size: 13.5px; color: var(--body); line-height: 1.35; }
+@media (max-width: 700px) { .cp-q { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; } }
+.cl-hd, .cl-r { display: grid; grid-template-columns: minmax(0, 1.15fr) 96px minmax(0, 1fr) minmax(0, 1.7fr) 58px 92px; gap: 16px; align-items: start; }
+.cl-hd { font-size: 13px; color: var(--muted); line-height: 1.3; padding-bottom: 10px; border-bottom: 1px solid var(--rule); align-items: end; }
+.cl-r { padding: 13px 0; border-bottom: 1px solid var(--rule-soft); }
+.cl-r:last-of-type { border-bottom: 0; }
+.cl-s b { display: block; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.cl-s small { display: block; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.cl-w { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: center; padding-top: 2px; }
+.cl-w b { font-size: 16px; font-weight: 800; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.cl-w span { height: 10px; background: var(--track); border-radius: 0 3px 3px 0; }
+.cl-w i { display: block; height: 100%; background: var(--plum); border-radius: 0 3px 3px 0; }
+.cl-p code { font-family: var(--text); font-size: 13.5px; color: var(--ink); overflow-wrap: anywhere; }
+.cl-p small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.cl-f { font-size: 13.5px; line-height: 1.5; color: var(--body); }
+.cl-y { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.cl-y.no { font-weight: 400; color: var(--muted); }
+.cl-l { display: none; font-size: 12.5px; color: var(--muted); font-weight: 400; margin-right: 6px; }
+@media (max-width: 900px) {
+  .cl-hd { display: none; }
+  .cl-r { grid-template-columns: minmax(0, 1fr) 120px; gap: 6px 14px; }
+  .cl-p, .cl-f { grid-column: 1 / -1; }
+  .cl-y { grid-column: auto; }
+  .cl-l { display: inline; }
+}
+.cm { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 4px 28px; }
+.cm li { border-top: 2px solid var(--plum); padding: 14px 0 16px; }
+.cm-v { display: block; font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1.1; font-variant-numeric: proportional-nums lining-nums; }
+.cm-vl { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+.cm h4, .cn h4 { font-size: 16px; font-weight: 800; color: var(--ink); margin-top: 10px; line-height: 1.3; }
+.cm p, .cn p { font-size: 14.5px; line-height: 1.6; margin-top: 4px; }
+.cn { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+@media (max-width: 700px) { .cn { grid-template-columns: 1fr; } }
+.cn li { border-top: 1px solid var(--rule); padding: 12px 0 14px; }
+.cn h4 { margin-top: 0; }
+.cc-r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 120px; gap: 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
+.cc-r.hd { font-size: 13px; color: var(--muted); padding-top: 0; border-bottom-color: var(--rule); }
+.cc-r:last-of-type { border-bottom: 0; }
+.cc-t { font-size: 14.5px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.cc-h { font-size: 14px; line-height: 1.5; color: var(--body); }
+.pill { display: inline-block; font-size: 12.5px; font-weight: 600; line-height: 1.2; padding: 4px 10px; border-radius: 20px; border: 1px solid var(--plum); white-space: nowrap; }
+.pill.on { background: var(--plum); color: #fff; }
+.pill.next { background: var(--paper); color: var(--plum); }
+.cc-key { display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); margin-top: 14px; align-items: center; }
+@media (max-width: 700px) { .cc-r { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .cc-r.hd { display: none; } .cc-h { grid-column: 1 / -1; grid-row: 2; } }
+.bl { list-style: none; counter-reset: bl; }
+.bl li { counter-increment: bl; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; padding: 16px 0; border-top: 1px solid var(--rule-soft); }
+.bl li:first-child { border-top: 0; padding-top: 4px; }
+.bl li::before { content: counter(bl, decimal-leading-zero); grid-row: 1 / span 4; font-size: 15px; font-weight: 600; color: var(--plum); border: 1px solid #9B7D8B; border-radius: 30px; height: 28px; display: grid; place-items: center; margin-top: 1px; }
+.bl h4 { font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.bl p { font-size: 15px; line-height: 1.6; }
+.bl .why { font-size: 14px; color: var(--muted); }
+.bl .why b, .bl .needs b { font-weight: 600; color: var(--ink); }
+.bl .needs { font-size: 14px; color: var(--body); padding: 6px 10px; border-left: 2px solid var(--plum); background: rgba(111,80,96,.06); margin-top: 4px; }
+.cb-lede { font-size: 15.5px; line-height: 1.6; color: var(--body); margin: -6px 0 10px; max-width: 70ch; }
+
 /* the record */
 .tl-m { font-family: var(--display); font-weight: 400; font-size: 20px; color: var(--plum); margin: 22px 0 4px; }
 .tl-m:first-of-type { margin-top: 0; }
@@ -475,7 +538,8 @@ a { color: inherit; }
   .qp-pop { border-bottom: 0; }
   .top, .links, .tv, .hero-wm, .hero-go { display: none; }
   .bk-top { background: #fff; color: var(--ink); } .bk-t, .bk-f b { color: var(--plum); } .bk-l, .bk-f small { color: var(--muted); } .bk-k { border-color: var(--plum); color: var(--plum); }
-  .tl li, .sg li, .rc-p li { break-inside: avoid; }
+  .tl li, .sg li, .rc-p li, .cl-r, .cm li, .cn li, .cc-r, .bl li { break-inside: avoid; }
+  .cl-w span, .cl-w i, .pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .rc-bar i, .key i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   details::details-content { content-visibility: visible; }
   [data-t]::after { display: none !important; }
@@ -906,6 +970,110 @@ function SiteReach() {
   );
 }
 
+/* ---------- breakout: the practice websites ChatGPT cites ---------- */
+const yn = (v: string) => (v === "yes" ? "Yes" : v === "not found" ? "Not found" : "Not checked");
+
+function CitedBreakout() {
+  const C = AI.cited;
+  const W = FIG.weeks;
+  const kinds = CITED.pageTypes;
+  return (
+    <section id="cited" className="bk" aria-labelledby="cited-t">
+      <div className="bk-top">
+        <img className="hero-wm" src={MONO} alt="" aria-hidden="true" />
+        <div className="wrap">
+          <span className="bk-k">{C.kicker}</span>
+          <h2 className="bk-t" id="cited-t">{C.title}</h2>
+          <p className="bk-l">{C.lede}</p>
+          <ul className="bk-f" role="list">
+            {C.figures.map((f) => <li key={f.l}><b>{f.v}</b><span>{f.l}</span><small>{f.c}</small></li>)}
+          </ul>
+        </div>
+      </div>
+      <div className="bk-body">
+        <div className="wrap cb-stack">
+          <div className="card">
+            <Head title={C.pages.title} sub={C.pages.sub} />
+            <RankBars max={kinds[0].share} wide rows={kinds.map((k) => ({ k: k.label, sub: k.example ? k.example.replace(/^www\./, "") : undefined, v: k.share, main: pct(k.share), small: fmt(k.citations) }))} />
+            <div className="cp-q">
+              <h4>{C.pages.byqTitle}</h4>
+              {C.pages.byq.map((x) => <div key={x.q}><small>{x.q}</small><b>{x.v}</b><span>{x.l}</span></div>)}
+            </div>
+            <p className="fn">{C.pages.note}</p>
+            <TableView label={C.pages.title} head={["Kind of page", "Citations", "Share", "Websites", "Example"]} rows={kinds.map((k) => [k.label, k.citations, pct(k.share, 1), k.sites, k.example])} />
+          </div>
+
+          <div className="card">
+            <Head title={C.leaders.title} sub={C.leaders.sub} />
+            <div className="cl-hd" aria-hidden="true">{C.leaders.cols.map((c) => <span key={c}>{c}</span>)}</div>
+            {CITED.leaders.map((l) => (
+              <div className="cl-r" key={l.domain}>
+                <span className="cl-s"><b>{l.practice}</b><small>{l.domain}</small></span>
+                <span className="cl-w" data-t={`Cited in ${l.weeks} of ${W} weeks, ${l.citations} citations`}><b>{l.weeks}</b><span aria-hidden="true"><i style={{ width: `${((l.weeks / W) * 100).toFixed(2)}%` }} /></span></span>
+                <span className="cl-p"><code>{l.topPage === "/" ? "Homepage" : l.topPage}</code><small>{l.topPageCitations} of its {l.citations} citations</small></span>
+                <span className="cl-f">{l.facts}</span>
+                <span className={`cl-y${l.llms ? "" : " no"}`}><span className="cl-l">{C.leaders.cols[4]}</span>{l.llms ? "Yes" : "No"}</span>
+                <span className={`cl-y${l.zocdoc === "yes" ? "" : " no"}`} title={l.zocdocNote || undefined}><span className="cl-l">{C.leaders.cols[5]}</span>{yn(l.zocdoc)}</span>
+              </div>
+            ))}
+            <p className="fn">{C.leaders.note}</p>
+            <TableView label={C.leaders.title} head={["Website", `Weeks cited, of ${W}`, "Citations", "Page cited most", "Its citations", "What that page states", "llms.txt", "Zocdoc", ...(IS_INTERNAL ? ["Built by"] : [])]}
+              rows={CITED.leaders.map((l) => [`${l.practice} (${l.domain})`, l.weeks, l.citations, l.topPage === "/" ? "Homepage" : l.topPage, l.topPageCitations, l.facts, l.llms ? "Yes" : "No", `${yn(l.zocdoc)}${l.zocdocNote ? ` (${l.zocdocNote})` : ""}`, ...(IS_INTERNAL ? [l.builtBy] : [])])} />
+          </div>
+
+          <div className="card">
+              <Head title={C.common.title} sub="" />
+              <ol className="cm" role="list">
+                {C.common.items.map((x) => <li key={x.t}><span className="cm-v">{x.v}</span><span className="cm-vl">{x.vl}</span><h4>{x.t}</h4><p>{x.b}</p></li>)}
+              </ol>
+          </div>
+          <div className="card">
+              <Head title={C.not.title} sub="" />
+              <ul className="cn" role="list">
+                {C.not.items.map((x) => <li key={x.t}><h4>{x.t}</h4><p>{x.b}</p></li>)}
+              </ul>
+          </div>
+
+          <div className="card">
+            <Head title={C.compare.title} sub={C.compare.sub} />
+            <div className="cc-r hd" aria-hidden="true">{C.compare.cols.map((c) => <span key={c}>{c}</span>)}</div>
+            {C.compare.rows.map((r) => (
+              <div className="cc-r" key={r.t}>
+                <span className="cc-t">{r.t}</span>
+                <span className="cc-h">{r.has}</span>
+                <span><span className={`pill ${r.s === "In place" ? "on" : "next"}`}>{r.s}</span></span>
+              </div>
+            ))}
+            <p className="cc-key">{Object.entries(C.compare.key).map(([k, v]) => <span key={k}><span className={`pill ${k === "In place" ? "on" : "next"}`}>{k}</span> {v}</span>)}</p>
+          </div>
+
+          <div className="card">
+            <Head title={C.build.title} sub="" />
+            <p className="cb-lede">{C.build.lede}</p>
+            <ol className="bl" role="list">
+              {C.build.items.map((x) => (
+                <li key={x.t}>
+                  <h4>{x.t}</h4>
+                  <p>{x.b}</p>
+                  <p className="why"><b>Why:</b> {x.why}</p>
+                  {IS_INTERNAL && x.needs ? <p className="needs"><b>Needs:</b> {x.needs}</p> : null}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {IS_INTERNAL ? (
+            <div className="ch-int">
+              <h4>Internal</h4>
+              {C.internal.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function SiteBreakout() {
   const S = AI.site;
   return (
@@ -1061,6 +1229,8 @@ export default function ChatGPTPage() {
             </ol>
           </div>
         </section>
+
+        <CitedBreakout />
 
         <SiteBreakout />
 
