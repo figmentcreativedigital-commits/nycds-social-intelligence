@@ -28,7 +28,8 @@ export const FIG = {
   "searchesPerSearchingAnswer": 7.5,
   "citations": 2212,
   "sites": 350,
-  "practiceSites": 209,
+  "practiceSites": 219,
+  "answersWithSources": 272,
   "practicesNamed": 238,
   "practiceMentions": 905,
   "top10share": 0.2608,
@@ -124,7 +125,7 @@ export const FIG = {
    ],
    "citations": 439,
    "sites": 122,
-   "practiceShare": 0.1868,
+   "practiceShare": 0.2164,
    "topSources": [
     {
      "domain": "findadentist.ada.org",
@@ -303,7 +304,7 @@ export const FIG = {
    ],
    "citations": 606,
    "sites": 137,
-   "practiceShare": 0.3317,
+   "practiceShare": 0.3119,
    "topSources": [
     {
      "domain": "zocdoc.com",
@@ -431,38 +432,44 @@ export const FIG = {
   {
    "id": "practices",
    "label": "Practice websites",
-   "citations": 868,
-   "share": 0.3924
+   "citations": 869,
+   "share": 0.3929,
+   "answers": 167
   },
   {
    "id": "assoc",
    "label": "Associations, licensing and government",
-   "citations": 444,
-   "share": 0.2007
+   "citations": 488,
+   "share": 0.2206,
+   "answers": 152
   },
   {
    "id": "dirs",
    "label": "Directories and review sites",
-   "citations": 423,
-   "share": 0.1912
+   "citations": 442,
+   "share": 0.1998,
+   "answers": 161
   },
   {
    "id": "schools",
    "label": "Dental schools and hospitals",
-   "citations": 316,
-   "share": 0.1429
+   "citations": 317,
+   "share": 0.1433,
+   "answers": 119
   },
   {
    "id": "news",
    "label": "News, research and other",
-   "citations": 126,
-   "share": 0.057
+   "citations": 59,
+   "share": 0.0267,
+   "answers": 45
   },
   {
    "id": "brands",
    "label": "Product and insurer sites",
-   "citations": 35,
-   "share": 0.0158
+   "citations": 37,
+   "share": 0.0167,
+   "answers": 27
   }
  ],
  "topSites": [
