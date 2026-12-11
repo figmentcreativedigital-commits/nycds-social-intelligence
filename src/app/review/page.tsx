@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RV, IS_INTERNAL, NAV, has, WINDOWS, DEFAULT_WIN, short, type WinId, type Row, type Chart, type Card, type Chapter, type Query } from "./review-data";
+import { RV, IS_INTERNAL, NAV, has, WINDOWS, DEFAULT_WIN, short, type WinId, type Row, type Chart, type Card, type Chapter, type Query, type Bars, type Aside } from "./review-data";
 import { MONO } from "./brand";
 
 /* ==========================================================================
@@ -11,16 +11,21 @@ import { MONO } from "./brand";
    THE STORY (Walter, Nov 10: "bring this report to life"). The page reads
    in the order people meet the practice. The hero's path row maps chapters
    01–05 and 07 (calls, texts and appointments have chapter 06 only):
-     01 Seen on Instagram     (and What worked, the pieces that went furthest)
-     02 Found on Google
-     03 Visited the website   (January to September 2026 in every view)
-     04 Clicked to book
-     05 Kept in touch by email
-     06 Called and texted the practice   (Dec 11: Weave; calls and texts
-                                          from July 2026)
-     07 Recommended on Google            (Dec 11: the homepage widget's total;
-                                          months from Weave and the listings)
-   then every measure with its notes, and how the review is built. Each
+     01 Seen on Instagram     (and What worked, the pieces that went furthest;
+                               Dec 11: followers by age)
+     02 Seen on Facebook and LinkedIn    (Dec 11)
+     03 Found on Google       (Dec 11: a pointer to the ChatGPT report)
+     04 Found on Google Maps and Search  (Dec 11: the Google listings)
+     05 Visited the website   (January to September 2026 in every view)
+     06 Clicked to book       (Dec 11: clicks by office)
+     07 Kept in touch by email           (Dec 11: most-clicked emails)
+     08 Called and texted the practice   (Dec 11: Weave; calls and texts
+                                          from July 2026; new patients)
+     09 Recommended on Google            (Dec 11: the homepage widget's total;
+                                          months from Weave and the listings;
+                                          what patients mention)
+   then the year's website work (Dec 11, on plum), every measure with its
+   notes, and how the review is built. Each
    chapter: a takeaway and a short paragraph for the selected period, a few
    figures, and its monthly charts.
 
@@ -268,6 +273,32 @@ a { color: inherit; }
 .rb-q .rb-k { overflow-wrap: anywhere; }
 .rb-q .rb-v small { min-width: 0; }
 @media (max-width: 560px) { .rb { padding: 18px 14px 14px; } .rb-q .rb-r { grid-template-columns: 1fr auto; } .rb-r { grid-template-columns: 1fr auto; gap: 4px 12px; } .rb-t { grid-column: 1 / -1; grid-row: 2; height: 14px; } }
+
+/* ---------- a linked panel under a chapter's figures ---------- */
+.ax { display: grid; gap: 8px; justify-items: start; padding: 22px 24px; border: 1px solid var(--rule-soft); border-left: 3px solid var(--plum); border-radius: 0 10px 10px 0; background: var(--paper); }
+.ax h4 { font-family: var(--display); font-weight: 400; font-size: 21px; color: var(--plum); }
+.ax p { font-size: 15.5px; line-height: 1.65; max-width: 62ch; }
+.ax a { font-size: 15px; font-weight: 800; color: var(--plum); white-space: nowrap; text-decoration: underline; text-decoration-color: var(--ctx); text-underline-offset: 4px; }
+.ax a { margin-top: 4px; }
+.ax a:hover { text-decoration-color: var(--plum); }
+
+/* ---------- the year's website work: 4 columns on plum ---------- */
+.wkx { background: var(--plum); color: #fff; padding: 88px 0 92px; scroll-margin-top: 84px; position: relative; overflow: hidden; }
+.wkx-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px; margin-bottom: 48px; }
+.wkx-k { font-family: var(--display); font-size: 18px; color: rgba(255,255,255,.8); margin-bottom: 8px; }
+.wkx-t { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.15; color: #fff; }
+.wkx-l { font-size: 18px; color: rgba(255,255,255,.88); margin-top: 12px; }
+.wkx-n { font-family: var(--display); font-size: clamp(96px, 12vw, 168px); line-height: .8; color: rgba(255,255,255,.16); letter-spacing: -.02em; }
+.wkx-g { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
+.wkx-c h3 { font-family: var(--text); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.82); padding-top: 14px; border-top: 2px solid rgba(255,255,255,.7); margin-bottom: 6px; }
+.wkx-c ul { list-style: none; }
+.wkx-c li { font-size: 16px; line-height: 1.5; color: #fff; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.2); }
+.wkx-c li:last-child { border-bottom: none; }
+.wkx .ch-int { background: rgba(0,0,0,.16); border-left-color: #fff; margin-top: 40px; }
+.wkx .ch-int h4, .wkx .ch-int p { color: #fff; }
+@media (max-width: 1100px) { .wkx-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .wkx { padding: 60px 0; } .wkx-g { grid-template-columns: 1fr; } .wkx-head { grid-template-columns: 1fr; } .wkx-n { display: none; } }
+@media print { .wkx { background: #fff; color: var(--ink); } .wkx-t, .wkx-c li, .wkx-c h3, .wkx-l, .wkx-k { color: var(--ink); } .wkx-n { display: none; } .wkx-c h3 { border-top-color: var(--plum); } }
 
 /* ---------- what worked ---------- */
 .sec { padding: 80px 0; scroll-margin-top: 84px; }
@@ -594,13 +625,43 @@ function TopSearches({ q }: { q: Record<WinId, { rows: Query[]; note: string }> 
   );
 }
 
+/* Ranked bars for one period (Dec 11): ages, offices, emails, review topics. */
+function RankBars({ b }: { b: Bars }) {
+  const top = Math.max(1, ...b.rows.map((r) => r.v));
+  return (
+    <figure className="rb rb-q">
+      <figcaption className="rb-h"><b>{b.title}</b><span>{b.period}</span></figcaption>
+      {b.rows.map((r) => (
+        <div className="rb-r" key={r.k}>
+          <span className="rb-k">{r.k}</span>
+          <span className="rb-t" aria-hidden="true"><i style={{ width: `${((r.v / top) * 100).toFixed(2)}%` }} /></span>
+          <span className="rb-v"><b>{fmtInt(r.v)}</b><small>{r.tail}</small></span>
+        </div>
+      ))}
+      <p className="rb-n">{b.note}</p>
+    </figure>
+  );
+}
+
+function AsidePanel({ a }: { a: Aside }) {
+  return (
+    <div className="ax">
+      <h4>{a.h}</h4>
+      <p>{a.b}</p>
+      <a href={a.href}>{a.link}</a>
+    </div>
+  );
+}
+
 function ChapterHead({ ch, title }: { ch: { id: string; n: string }; title: string }) {
   return <h2 className="ch-k" id={`${ch.id}-t`}><span className="ch-n">{ch.n}</span>{title}</h2>;
 }
 
 const TITLES: Record<string, string> = {
   instagram: "Seen on Instagram",
+  social: "Seen on Facebook and LinkedIn",
   search: "Found on Google",
+  listings: "Found on Google Maps and Search",
   website: "Visited the website",
   booking: "Clicked to book",
   email: "Kept in touch by email",
@@ -626,7 +687,9 @@ function ChapterSection({ ch, wash, children }: { ch: Chapter; wash?: boolean; c
         <div className="ch-figs">
           <Key charts={ch.charts} />
           {ch.charts.map((c) => <MonthChart key={c.id} c={c} />)}
+          {ch.bars ? <PerWin render={(w) => <div className="ch-figs">{ch.bars![w.id].map((b) => <RankBars key={b.title} b={b} />)}</div>} /> : null}
           {ch.queries ? <TopSearches q={ch.queries} /> : null}
+          {ch.aside ? <AsidePanel a={ch.aside} /> : null}
           {children}
         </div>
       </div>
@@ -635,7 +698,7 @@ function ChapterSection({ ch, wash, children }: { ch: Chapter; wash?: boolean; c
 }
 
 /* The full table follows the chapters' order; "Short links" reads as Booking. */
-const GROUP_ORDER = ["Instagram", "Search", "Short links", "Email", "Phone and text", "Appointments", "Google reviews"];
+const GROUP_ORDER = ["Instagram", "Facebook", "LinkedIn", "Search", "Google listings", "Short links", "Email", "Phone and text", "Appointments", "Google reviews"];
 const GROUP_LABEL: Record<string, string> = { "Short links": "Booking", "Phone and text": "Calls and texts" };
 /* Search rows lead with clicks; the name-search rate comes last, as its
    3-month rise rests on Dr. El Chaar searches dropping away (Nov 10 review). */
@@ -722,7 +785,8 @@ function Referrers() {
 
 /* ================================================================== PAGE */
 export default function ReviewPage() {
-  const [ig, search, booking, email, phone, reviews] = ["instagram", "search", "booking", "email", "phone", "reviews"].map((id) => RV.chapters.find((c) => c.id === id)!);
+  const [ig, social, search, listings, booking, email, phone, reviews] = ["instagram", "social", "search", "listings", "booking", "email", "phone", "reviews"].map((id) => RV.chapters.find((c) => c.id === id)!);
+  const K = RV.work;
   const W = RV.website;
   return (
     <div className="rv">
@@ -827,7 +891,9 @@ export default function ReviewPage() {
           </div>
         </section>
 
-        <ChapterSection ch={search}>
+        <ChapterSection ch={social} />
+
+        <ChapterSection ch={search} wash>
           <details className="tv">
             <summary>Show search by month as a table</summary>
             <div className="stb-w">
@@ -843,6 +909,8 @@ export default function ReviewPage() {
             <div className="ch-int"><h4>Internal</h4>{RV.search.parasInternal.map((p) => <p key={p}>{p}</p>)}</div>
           ) : null}
         </ChapterSection>
+
+        <ChapterSection ch={listings} />
 
         <section id="website" className="ch ch-wash" aria-labelledby="website-t">
           <div className="wrap ch-grid">
@@ -869,6 +937,30 @@ export default function ReviewPage() {
         <ChapterSection ch={email} wash />
         <ChapterSection ch={phone} />
         <ChapterSection ch={reviews} wash />
+
+        <section id="work" className="wkx" aria-labelledby="work-t">
+          <div className="wrap">
+            <div className="wkx-head">
+              <div>
+                <p className="wkx-k">{K.kicker}</p>
+                <h2 className="wkx-t" id="work-t">{K.title}</h2>
+                <p className="wkx-l">{K.lede}</p>
+              </div>
+              <span className="wkx-n" aria-hidden="true">{K.groups.reduce((n, g) => n + g.items.length, 0)}</span>
+            </div>
+            <div className="wkx-g">
+              {K.groups.map((g) => (
+                <div className="wkx-c" key={g.t}>
+                  <h3>{g.t}</h3>
+                  <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+            {IS_INTERNAL && K.internal.length ? (
+              <div className="ch-int"><h4>Internal</h4>{K.internal.map((p) => <p key={p}>{p}</p>)}</div>
+            ) : null}
+          </div>
+        </section>
 
         <section id="numbers" className="sec" aria-labelledby="numbers-t">
           <div className="wrap">
