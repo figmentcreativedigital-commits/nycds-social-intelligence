@@ -493,7 +493,7 @@ a { color: inherit; }
 /* ---------- the flow chart ---------- */
 .sec.fl-sec { padding-bottom: 64px; border-bottom: 1px solid var(--rule-soft); }
 .fl-fig { margin: 0; }
-.fl-svg { display: block; width: 100%; height: auto; max-width: 1120px; font-family: var(--text); }
+.fl-svg { display: block; width: 100%; height: auto; max-width: 1120px; font-family: var(--text); overflow: visible; }
 .fl-n rect, .fl-n polygon { stroke-width: 1.5; }
 .fl-ask rect { fill: var(--wash); stroke: var(--s1); }
 .fl-gpt rect { fill: var(--plum); stroke: var(--plum); }
