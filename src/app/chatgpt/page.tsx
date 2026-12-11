@@ -83,15 +83,18 @@ a { color: inherit; }
 .brand-s a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.5); text-underline-offset: 3px; }
 .brand-s a:hover { text-decoration-color: #fff; }
 .badge { font-style: normal; padding: 0 8px; border: 1px solid rgba(255,255,255,.6); border-radius: 20px; font-size: 11px; }
-.links { display: flex; align-items: center; justify-content: flex-end; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links > :first-child { margin-left: auto; }
 .links::-webkit-scrollbar { display: none; }
-.links a { color: rgba(255,255,255,.92); text-decoration: none; font-size: 15px; white-space: nowrap; padding: 8px 11px; border-radius: 6px; }
+.links a { color: rgba(255,255,255,.92); text-decoration: none; font-size: 14px; white-space: nowrap; padding: 8px 9px; border-radius: 6px; }
 .links a:hover, .links a:focus-visible { background: rgba(255,255,255,.12); color: #fff; }
 .links a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
-@media (max-width: 1220px) {
+/* the nav has 11 links: tighter up to 1440px, its own row up to 1340px, so none is cut off */
+@media (max-width: 1440px) { .links a { padding: 8px 7px; } .top-in { gap: 12px; } }
+@media (max-width: 1340px) {
   .top-in { flex-wrap: wrap; gap: 0 16px; padding-top: 10px; }
   .links { flex-basis: 100%; justify-content: flex-start; margin: 6px 0 4px; padding-bottom: 4px; }
-  .links a:first-child { padding-left: 0; }
+  .links a:first-child { padding-left: 0; margin-left: 0; }
   .links { mask-image: linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); }
 }
 @media (max-width: 560px) { .brand-a b { display: none; } }
@@ -580,6 +583,14 @@ a { color: inherit; }
 .fl-pb:has(.fl-mr:checked) { background: var(--plum); border-color: var(--plum); color: #fff; }
 .fl-pb:has(.fl-mr:checked) b { background: rgba(255,255,255,.2); color: #fff; }
 .fl-pb:has(.fl-mr:focus-visible) { outline: 2px solid var(--plum); outline-offset: 2px; }
+.fl-tip { display: none; position: absolute; left: 0; bottom: calc(100% + 10px); z-index: 25; width: 320px; pointer-events: none; text-align: left; white-space: normal; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 32px rgba(31,30,33,.16); padding: 14px 16px 12px; font-weight: 400; color: var(--body); }
+.fl-tip-r { left: auto; right: 0; }
+.fl-pb:hover .fl-tip, .fl-pb:has(.fl-mr:focus-visible) .fl-tip { display: block; }
+.fl-tip strong { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.fl-tip > span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--body); }
+.fl-tip em { display: block; margin: 10px 0 2px; font-style: normal; font-size: 12px; font-weight: 600; color: var(--plum); }
+.fl-tip i { display: block; font-style: normal; padding: 5px 0; border-top: 1px solid var(--rule-soft); font-size: 13.5px; line-height: 1.35; color: var(--ink); }
+.fl-tip small { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 .fl-caps { display: grid; margin-top: 10px; min-height: 20px; }
 .fl-cap { grid-area: 1 / 1; font-size: 14px; line-height: 1.4; color: var(--muted); opacity: 0; }
 .fl-cap b { font-weight: 600; color: var(--ink); margin-right: 4px; }
@@ -640,7 +651,7 @@ a { color: inherit; }
 .foot img { width: 44px; height: 44px; display: block; opacity: .9; }
 
 @media print {
-  .qp-card, .fl-card, .fl-bar, .fl-caps { display: none !important; }
+  .qp-card, .fl-card, .fl-bar, .fl-caps, .fl-tip { display: none !important; }
   .fl-a { animation: none !important; }
   .qp-pop { border-bottom: 0; }
   .top, .links, .tv, .hero-wm, .hero-go { display: none; }
@@ -1156,8 +1167,14 @@ function Flow() {
                 <span className="fl-ml" aria-hidden="true">{M.modesLabel}</span>
                 {M.modes.map((x, m) => (
                   <label key={m} className={`fl-pb${m ? ` fl-a fl-x-btn${m}` : ""}`}>
-                    <input type="radio" name="fl-mode" className={`fl-mr fl-m${m}`} defaultChecked={m === 0} />
+                    <input type="radio" name="fl-mode" className={`fl-mr fl-m${m}`} defaultChecked={m === 0} aria-describedby={`fl-t-${m}`} />
                     {m ? <b>{m}</b> : null}{x}
+                    <span className={`fl-tip${m >= 2 ? " fl-tip-r" : ""}`} id={`fl-t-${m}`} aria-hidden="true">
+                      <strong>{M.tips[m].t}</strong>
+                      <span>{M.tips[m].b}</span>
+                      {M.tips[m].ex ? <><em>{M.tips[m].h}</em>{M.tips[m].ex!.map((e) => <i key={e}>{e}</i>)}</> : null}
+                      {M.tips[m].f ? <small>{M.tips[m].f}</small> : null}
+                    </span>
                   </label>
                 ))}
               </div>

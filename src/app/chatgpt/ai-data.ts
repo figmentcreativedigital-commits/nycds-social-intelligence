@@ -52,7 +52,7 @@ const pick = <T,>(internal: T, client: T): T => (IS_INTERNAL ? internal : client
 
 type SectionDef = { id: string; label: string; internalOnly?: boolean };
 export const ALL_SECTIONS: SectionDef[] = [
-  { id: "flow", label: "How it answers" },
+  { id: "flow", label: "Flow" },
   { id: "questions", label: "Questions" },
   { id: "searches", label: "Searches" },
   { id: "sources", label: "Sources" },
@@ -180,10 +180,17 @@ export const AI = {
     /* the motion and the hover cards (Walter, Dec 11): the chart plays 3 paths in turn, and each step opens a card with more detail */
     motion: {
       pause: "Pause",
-      play: "Play",
+      play: "Resume",
       hint: "Hover over a step for details.",
       modesLabel: "Play",
       modes: ["All 3", "List questions", "Cosmetic and high-tech", "Skips the search"],
+      /* the flyout on each Play button (Walter, Dec 11) */
+      tips: [
+        { t: "All 3 paths", b: "Plays each path in turn, then starts over." },
+        { t: "List questions", b: `Questions that ask ChatGPT to name practices. It named practices in ${listNamed} of ${listAnswers} answers, about 5 each.`, h: "The 3 list questions", ex: [q("best").q, q("modern").q, q("rated").q] },
+        { t: "Cosmetic and high-tech", b: "Questions about what to look for in a dentist. ChatGPT usually answers with a checklist instead of names.", h: "The 2 questions", ex: [q("cosmetic").q, q("tech").q], f: `Practices named: cosmetic in ${q("cosmetic").withPractices} of ${FIG.weeks} weeks, high-tech in ${q("tech").withPractices}.` },
+        { t: "Skips the search", b: `In ${T.searchBase - T.searched} of ${T.searchBase} answers (${share(T.searchBase - T.searched, T.searchBase)}), ChatGPT answered from what it already knows, without searching the web.`, f: `Most were the cosmetic question: it skipped the search in ${q("cosmetic").searchWeeks - q("cosmetic").searched} of ${q("cosmetic").searchWeeks} weeks.` },
+      ] as { t: string; b: string; h?: string; ex?: string[]; f?: string }[],
       runs: [
         { n: "1 of 3", t: "The 3 list questions: it searches, reads, then names about 5 practices with reasons." },
         { n: "2 of 3", t: "The cosmetic and high-tech questions: it usually gives a checklist instead of a list." },
