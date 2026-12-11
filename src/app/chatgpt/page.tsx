@@ -139,6 +139,9 @@ a { color: inherit; }
 .ch-n { font-size: 15px; font-family: var(--text); font-weight: 600; color: var(--plum); border: 1px solid #9B7D8B; border-radius: 30px; padding: 1px 10px; position: relative; top: -2px; }
 .ch-t { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 2.5vw, 34px); line-height: 1.24; color: var(--ink); max-width: 22ch; }
 .ch-b { font-size: 17px; line-height: 1.7; margin-top: 16px; max-width: 54ch; }
+.ch-pts { list-style: none; display: grid; gap: 8px; margin-top: 16px; max-width: 54ch; }
+.ch-pts li { position: relative; padding-left: 20px; font-size: 16px; line-height: 1.55; color: var(--body); }
+.ch-pts li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--plum); }
 .ch-int { padding: 18px 20px; border-left: 3px solid var(--plum); background: rgba(111,80,96,.06); }
 .ch-int h4 { font-family: var(--display); font-weight: 400; font-size: 18px; color: var(--plum); margin-bottom: 6px; }
 .ch-int p { font-size: 14.5px; line-height: 1.65; padding: 5px 0; }
@@ -717,7 +720,7 @@ function RankBars({ rows, max, wide }: { rows: Bar[]; max: number; wide?: boolea
   );
 }
 
-function Chapter({ id, n, title, h, b, cards, wash, figs, wide }: { id: string; n: string; title: string; h: string; b: string; cards: readonly Card[]; wash?: boolean; figs: React.ReactNode; wide?: React.ReactNode }) {
+function Chapter({ id, n, title, h, b, pts, cards, wash, figs, wide }: { id: string; n: string; title: string; h: string; b: string; pts?: readonly string[]; cards: readonly Card[]; wash?: boolean; figs: React.ReactNode; wide?: React.ReactNode }) {
   return (
     <section id={id} className={`ch${wash ? " ch-wash" : ""}`} aria-labelledby={`${id}-t`}>
       <div className="wrap ch-grid">
@@ -725,6 +728,7 @@ function Chapter({ id, n, title, h, b, cards, wash, figs, wide }: { id: string; 
           <h2 className="ch-k" id={`${id}-t`}><span className="ch-n">{n}</span> {title}</h2>
           <h3 className="ch-t">{h}</h3>
           <p className="ch-b">{b}</p>
+          {pts ? <ul className="ch-pts" role="list">{pts.map((x, i) => <li key={i}>{x}</li>)}</ul> : null}
           <Figures cards={cards} />
         </div>
         <div className="ch-figs">{figs}</div>

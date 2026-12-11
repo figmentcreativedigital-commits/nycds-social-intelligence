@@ -126,13 +126,13 @@ export const AI = {
   client: "NYC Dental Smiles",
   studio: "Figment Creative",
   reader: "Dr. Edgard El Chaar",
-  period: `${longDate(FIG.first)} – ${longDate(FIG.last)}`,
+  period: `${longDate(FIG.first)} to ${longDate(FIG.last)}`,
 
   hero: {
-    kicker: `ChatGPT, ${FIG.weeks} weekly readings: ${longDate(FIG.first)} – ${longDate(FIG.last)}`,
+    kicker: `${FIG.weeks} weekly ChatGPT readings, ${longDate(FIG.first)} to ${longDate(FIG.last)}`,
     headline: "How ChatGPT chooses the Manhattan dentists it recommends",
-    deck: `Every week, ChatGPT is asked the same 5 questions a patient might ask about finding a dentist in Manhattan. We read all ${T.answers} answers: what it looked up, which sites it read, which practices it named and what it said about them.`,
-    meta: `Prepared for Dr. Edgard El Chaar. Read ${FIG.readOn}. Each week holds 1 answer per question; ChatGPT’s web searches are on record from ${SEARCH_FROM}.`,
+    deck: `Each week, ChatGPT gets the same 5 questions a patient might ask about finding a dentist in Manhattan. We read all ${T.answers} answers: what it searched, what it read, who it named and what it said about them.`,
+    meta: `Prepared for Dr. Edgard El Chaar. Read ${FIG.readOn}. 1 answer per question each week. ChatGPT’s searches are on record from ${SEARCH_FROM}.`,
     go: "Where NYC Dental Smiles stands",
     go2: "The work on the site",
     internalNote: `Internal build. Yoast’s dashboard marks NYC Dental Smiles as found in ${N.yoastFound} of these ${T.answers} answers; none of them names the practice (Data notes). The client build says “not named yet” and leaves the tracking-tool detail out, apart from one neutral FAQ.`,
@@ -144,7 +144,7 @@ export const AI = {
      sites NYC Dental Smiles can act on. Every figure is read from FIG. */
   flow: {
     title: "From question to answer",
-    lede: `What ChatGPT does with each question, and how often each path was taken across the ${T.answers} answers. Color shows who acts at each step.`,
+    lede: `What ChatGPT does with each question, and how often it takes each path across ${T.answers} answers. Color shows who acts at each step.`,
     legendTitle: "Who acts at each step",
     legend: [
       { role: "ask", label: "The question" },
@@ -181,7 +181,7 @@ export const AI = {
     motion: {
       pause: "Pause",
       play: "Play",
-      hint: "Hover any step for more detail.",
+      hint: "Hover over a step for details.",
       runs: [
         { n: "1 of 3", t: "The 3 list questions: it searches, reads, then names about 5 practices with reasons." },
         { n: "2 of 3", t: "The cosmetic and high-tech questions: it usually gives a checklist instead of a list." },
@@ -267,7 +267,7 @@ export const AI = {
       { role: "ask", tag: "The question", t: "A question a patient might ask", b: `The same 5 questions every week: ${T.answers} answers.` },
       { role: "dec", tag: "ChatGPT decides", t: "Search the web first?", b: `Yes in ${share(T.searched, T.searchBase)} of answers (${T.searched} of ${T.searchBase} since ${shortDate(T.searchStart)}): it runs about ${T.searchesPerSearchingAnswer} searches each time, for review sites, “best dentist” lists, faculty practices and directories. No in ${share(T.searchBase - T.searched, T.searchBase)}: it answers from what it already knows.` },
       { role: "web", tag: "The websites it reads", t: `${fmt(T.citations)} sources from ${T.sites} websites`, b: `Practice websites ${pct(kind("practices").share)}, associations, licensing and government ${pct(kind("assoc").share)}, directories and review sites ${pct(kind("dirs").share)}, dental schools and hospitals ${pct(kind("schools").share)}, news, products and other ${pct(kind("news").share + kind("brands").share)}. NYC Dental Smiles can act on 2 of these: its own website and its listings.` },
-      { role: "dec", tag: "ChatGPT decides", t: "Does the question ask for practices?", b: `Yes for the best practices, the most modern treatments and top-rated services: it names about 5 practices, with reasons, in ${listNamed} of ${listAnswers} answers. It describes each practice from that practice’s own website; the reasons are location (${pct(reason("location").share)} of mentions), treatments (${pct(reason("services").share)}) and technology (${pct(reason("tech").share)}). No for the cosmetic and high-tech questions: it gives a checklist instead (cosmetic: no practice named in ${FIG.weeks} weeks; high-tech: practices named in ${q("tech").withPractices} of ${FIG.weeks}).` },
+      { role: "dec", tag: "ChatGPT decides", t: "Does the question ask for practices?", b: `Yes for best practices, modern treatments and top-rated services: it names about 5 practices, with reasons, in ${listNamed} of ${listAnswers} answers. It describes each one from the practice’s own website. The reasons: location (${pct(reason("location").share)} of mentions), treatments (${pct(reason("services").share)}) and technology (${pct(reason("tech").share)}). No for the cosmetic and high-tech questions: it gives a checklist (cosmetic: no practice named in ${FIG.weeks} weeks; high-tech: practices named in ${q("tech").withPractices} of ${FIG.weeks}).` },
       { role: "out", tag: "The answer", t: "The answer a patient reads", b: `${T.practicesNamed} practices named in ${FIG.weeks} weeks, ${once} of them only once.` },
     ],
   },
@@ -284,8 +284,13 @@ export const AI = {
   questions: {
     n: "01",
     title: "The questions",
-    h: "3 of the 5 questions bring back a list of practices. The other 2 mostly bring back advice.",
-    b: `The questions about the best practices, the most modern treatments and top-rated services named practices in ${listNamed} of their ${listAnswers} answers, about 5 at a time. The cosmetic question has not named a practice in ${FIG.weeks} weeks: ChatGPT answers it with a checklist. The technology question names one now and then, in ${q("tech").withPractices} of ${FIG.weeks} weeks. Recommendations happen in the list answers; the checklists describe what patients are told to look for.`,
+    h: "3 of the 5 questions get a list of practices. The other 2 mostly get advice.",
+    b: "The list answers are where ChatGPT recommends practices. The checklists tell patients what to look for.",
+    pts: [
+      `Best practices, modern treatments and top-rated services: practices named in ${listNamed} of ${listAnswers} answers, about 5 each`,
+      `Cosmetic: a checklist, with no practice named in ${FIG.weeks} weeks`,
+      `High-tech: a practice named in ${q("tech").withPractices} of ${FIG.weeks} weeks`,
+    ],
     cards: [
       { k: "Answers read", v: fmt(T.answers), c: `5 questions a week for ${FIG.weeks} weeks` },
       { k: "Answers that named practices", v: share(listNamed, listAnswers), c: `${listNamed} of ${listAnswers} answers to the 3 list questions` },
@@ -296,7 +301,7 @@ export const AI = {
       title: "What each question brings back",
       sub: `${FIG.weeks} weekly answers to each question`,
       cols: ["Weeks it named practices", "Practices per answer", "Sources per answer"],
-      note: "Practices per answer and sources per answer are averages over every week, including weeks with none, rounded to whole numbers (the table view has 1 decimal). Hover or tap a sources figure to see the sites ChatGPT cited most for that question.",
+      note: "Both averages count every week, including weeks with none, rounded to whole numbers. The table view has 1 decimal. Hover or tap a sources figure to see the sites ChatGPT cited most for that question.",
       pop: {
         title: "The sites it cited most for this question",
         sub: (citations: number, sites: number) => `${fmt(citations)} citations from ${sites} websites in ${FIG.weeks} weeks. Weeks each site was cited:`,
@@ -314,23 +319,37 @@ export const AI = {
   searches: {
     n: "02",
     title: "What it looks up",
-    h: "Before it answers, ChatGPT checks the places a careful patient would.",
-    b: `ChatGPT’s web searches are on record from ${SEARCH_FROM}. Since then it searched first in ${T.searched} of ${T.searchBase} answers (${share(T.searched, T.searchBase)}), running ${T.searchesPerSearchingAnswer} searches each time on average. It looked for review sites, technology, “best dentist” lists and the NYU and Columbia faculty practices about equally often, then for dentist directories and license checks. The searches it repeated most were Yelp’s best dentists in Manhattan and the American Dental Association’s Find-a-Dentist directory, ${YELP} times each.`,
+    h: "ChatGPT searches before most answers: review sites, “best dentist” lists and directories.",
+    b: "It looks where a patient would, and it runs many of the same searches week after week.",
+    pts: [
+      `Searched first in ${T.searched} of ${T.searchBase} answers (${share(T.searched, T.searchBase)}) since ${SEARCH_FROM}`,
+      `${T.searchesPerSearchingAnswer} searches per answer on average`,
+      `Review sites, technology, “best dentist” lists and the NYU and Columbia faculty practices: each in ${pct(search("schools").share)} to ${pct(search("reviews").share)} of the answers that searched`,
+      `Then dentist directories (${pct(search("directories").share)}) and license checks (${pct(search("license").share)})`,
+      `Repeated most: Yelp’s best dentists in Manhattan and the ADA’s Find-a-Dentist directory, ${YELP} times each`,
+    ],
     cards: [
       { k: "Answers that searched first", v: share(T.searched, T.searchBase), c: `${T.searched} of ${T.searchBase}, since ${shortDate(T.searchStart)}` },
       { k: "Searches in each of those answers", v: String(T.searchesPerSearchingAnswer), c: "on average" },
       { k: "Most repeated searches", v: String(Math.max(YELP, ADA)), c: "each: Yelp’s best dentists and the ADA’s Find-a-Dentist" },
       { k: "Searches for New York magazine’s list", v: String(NYMAG), c: "of the best dentists in Manhattan" },
     ],
-    kinds: { title: "What it searched for", sub: `Share of the ${T.searched} answers that searched; one answer can search for several things` },
+    kinds: { title: "What it searched for", sub: `Share of the ${T.searched} answers that searched. An answer can search for several things.` },
     terms: { title: "The searches ChatGPT ran most often", sub: "Its own web searches while writing its answers, as it typed them, and how many times it ran each" },
   },
 
   sources: {
     n: "03",
     title: "What it reads",
-    h: "Practices’ own websites are what it cites most.",
-    b: `The answers cite ${fmt(T.citations)} sources from ${T.sites} websites. ${fmt(kind("practices").citations)} of those citations (${pct(kind("practices").share)}) link to practice websites, ${T.practiceSites} different sites, more than any other kind. Associations, licensing and government sites come next (${pct(kind("assoc").share)}), then directories and review sites (${pct(kind("dirs").share)}) and dental schools and hospitals (${pct(kind("schools").share)}). Counted by answer instead of by link, directories come close: practice websites appear in ${kind("practices").answers} of the ${T.answersWithSources} answers that cite a source, and directories and review sites in ${kind("dirs").answers}. A few sites appear almost every week: Zocdoc in ${zocdoc.weeks} of ${FIG.weeks} weeks, the ADA’s Find-a-Dentist in ${adaDir.weeks} and New York State’s license lookup in ${license.weeks}. When ChatGPT describes a practice, it is usually reading that practice’s own website.`,
+    h: "ChatGPT cites practice websites more than any other source.",
+    b: "When it describes a practice, it is usually reading that practice’s own website.",
+    pts: [
+      `${fmt(T.citations)} sources from ${T.sites} websites`,
+      `Practice websites: ${fmt(kind("practices").citations)} citations (${pct(kind("practices").share)}) from ${T.practiceSites} sites`,
+      `Next: associations, licensing and government (${pct(kind("assoc").share)}), directories and review sites (${pct(kind("dirs").share)}), dental schools and hospitals (${pct(kind("schools").share)})`,
+      `Counted by answer, directories come close: practice websites appear in ${kind("practices").answers} of the ${T.answersWithSources} answers that cite a source, directories and review sites in ${kind("dirs").answers}`,
+      `Cited almost every week: Zocdoc (${zocdoc.weeks} of ${FIG.weeks} weeks), the ADA’s Find-a-Dentist (${adaDir.weeks}), New York State’s license lookup (${license.weeks})`,
+    ],
     cards: [
       { k: "Sources cited", v: fmt(T.citations), c: `from ${T.sites} websites` },
       { k: "Practice websites cited", v: String(T.practiceSites), c: `${fmt(kind("practices").citations)} citations` },
@@ -344,8 +363,14 @@ export const AI = {
   names: {
     n: "04",
     title: "Who it names",
-    h: `${T.practicesNamed} practices have been named, and the list is spread wide.`,
-    b: `The 10 most-named practices hold ${pct(T.top10share)} of all mentions, and ${once} practices were named just once. Each question has its own leaders: 209 NYC Dental for the best practices and top-rated services, Centre Dental NYC and CitySpire Dental for modern treatments. Those 2 were first named in ${monthName(centre.first)} and ${monthName(cityspire.first)} ${cityspire.first.slice(0, 4)}, and they are the 2 most-named practices of the last ${FIG.recent.weeks} weeks.`,
+    h: `${T.practicesNamed} practices have been named, ${once} of them only once.`,
+    b: `Each question has its own leaders, and 2 newer practices lead the last ${FIG.recent.weeks} weeks.`,
+    pts: [
+      `The 10 most-named hold ${pct(T.top10share)} of all mentions`,
+      "Best practices and top-rated services: 209 NYC Dental leads",
+      "Modern treatments: Centre Dental NYC and CitySpire Dental lead",
+      `Centre Dental NYC and CitySpire Dental: first named in ${monthName(centre.first)} and ${monthName(cityspire.first)} ${cityspire.first.slice(0, 4)}, now the 2 most named of the last ${FIG.recent.weeks} weeks`,
+    ],
     cards: [
       { k: "Practices named", v: String(T.practicesNamed), c: `${fmt(T.practiceMentions)} mentions in all` },
       { k: "Named just once", v: String(once), c: `of ${T.practicesNamed}` },
@@ -375,13 +400,20 @@ export const AI = {
   reasons: {
     n: "05",
     title: "Why",
-    h: "It says where a practice is, what it does and what it uses.",
-    b: `Each time ChatGPT names a practice, it adds a line or two about it. Across those ${fmt(FIG.reasons.mentions)} mentions, ${pct(reason("location").share)} give the neighborhood, ${pct(reason("services").share)} name treatments the practice offers and ${pct(reason("tech").share)} name its technology. Hours and same-day care, reviews, and specialists come next, each in about 1 in 4. The details are specific and usually come from the practice’s own pages: counts, named tools and opening hours.`,
+    h: "The reasons it gives most often: the neighborhood, the treatments and the technology.",
+    b: "It adds a line or two about each practice it names. Most of the detail comes from the practice’s own pages: counts, named tools and opening hours.",
+    pts: [
+      `${fmt(FIG.reasons.mentions)} mentions read`,
+      `${pct(reason("location").share)} give the neighborhood`,
+      `${pct(reason("services").share)} name treatments the practice offers`,
+      `${pct(reason("tech").share)} name its technology`,
+      "About 1 in 4 each: hours and same-day care, reviews, specialists",
+    ],
     cards: [
       { k: "Mentions read", v: fmt(FIG.reasons.mentions), c: "each line written next to a practice’s name" },
       { k: "Mentions that name technology", v: pct(reason("tech").share), c: `${reason("tech").mentions} of ${fmt(FIG.reasons.mentions)}` },
     ],
-    chart: { title: "What it says about the practices it names", sub: `Share of ${fmt(FIG.reasons.mentions)} mentions giving each kind of reason; a mention can give several` },
+    chart: { title: "What it says about the practices it names", sub: `Share of ${fmt(FIG.reasons.mentions)} mentions giving each kind of reason. A mention can give several.` },
     quotes: {
       title: `In its words, ${longDate(FIG.excerpt.week)}`,
       note: "Short phrases from ChatGPT’s answers, as written.",
@@ -395,8 +427,12 @@ export const AI = {
   nycds: {
     n: "06",
     title: "NYC Dental Smiles",
-    h: "NYC Dental Smiles hasn’t been named yet. Its website already describes much of what ChatGPT looks for.",
-    b: `In ${FIG.weeks} weeks, ChatGPT has not named NYC Dental Smiles in an answer or cited nycdentalsmiles.com. The details it gives for the practices it does name (the neighborhood, the treatments, the technology, specialists, an in-house lab) are all described on nycdentalsmiles.com. The answers show where ChatGPT finds those details: practice websites that state them plainly, and the listings it checks.`,
+    h: "nycdentalsmiles.com covers much of what ChatGPT looks for. The practice hasn’t been named yet.",
+    b: "ChatGPT finds the details it repeats on practice websites that state them plainly, and in the listings it checks.",
+    pts: [
+      "On the site: the neighborhood, treatments, technology, specialists and an in-house lab",
+      `Named in an answer or cited: not yet, in ${FIG.weeks} weeks`,
+    ],
     cards: [
       { k: "Answers naming NYC Dental Smiles", v: String(N.named), c: `of ${T.answers}` },
       { k: "Citations of nycdentalsmiles.com", v: String(N.siteCited), c: `of ${fmt(T.citations)}` },
@@ -406,7 +442,7 @@ export const AI = {
       cols: ["In the answers", "On nycdentalsmiles.com"],
       rows: [
         {
-          t: "A neighborhood patients know",
+          t: "The neighborhood",
           seen: `${pct(reason("location").share)} of mentions say where the practice is.`,
           has: `The site lists 4 offices: ${SITE.llms.offices.slice(0, 3).join(", ")} and the ${SITE.llms.offices[3]}.`,
         },
@@ -416,12 +452,12 @@ export const AI = {
           has: "The site lists comprehensive care, cosmetic and restorative dentistry, prosthodontics, Invisalign and implant dentistry.",
         },
         {
-          t: "Technology, named specifically",
+          t: "Technology, by name",
           seen: `${pct(reason("tech").share)} of mentions name a practice’s technology: 3D imaging, digital scans, same-day crowns, lasers.`,
           has: "The site describes digital smile previews with a trial smile, full-mouth digital scans and 3D planning for Invisalign.",
         },
         {
-          t: "Specialists under one roof",
+          t: "Specialists on staff",
           seen: `${pct(reason("specialists").share)} of mentions name specialists or a full team. 209 NYC Dental, first on the ${longDate(FIG.excerpt.week)} list: “Best all-around convenience and specialist access”.`,
           has: "The site describes general, cosmetic and specialist care, in a practice founded in 1999 by Dr. Edgard El Chaar, Clinical Professor of Periodontics at Penn Dental Medicine.",
         },
@@ -450,10 +486,10 @@ export const AI = {
     title: "What gets a practice named",
     lede: `5 patterns from ${FIG.weeks} weeks of answers.`,
     items: [
-      { t: "Be an answer to the list questions", v: share(listNamed, listAnswers), vl: "of list answers name practices", b: `Practices are named in answers about the best practices, modern treatments and top-rated services: ${listNamed} of those ${listAnswers} answers named at least 1. The cosmetic and technology questions mostly get checklists.` },
-      { t: "A clear website is the main evidence", v: pct(kind("practices").share), vl: "of citations are practice websites, the largest group", b: "ChatGPT repeats what a practice says about itself when the page says it plainly: the treatments, the tools, the neighborhood, the hours." },
+      { t: "Show up in the list answers", v: share(listNamed, listAnswers), vl: "of list answers name practices", b: `Practices get named in the answers to the best-practices, modern-treatment and top-rated questions: ${listNamed} of ${listAnswers} named at least 1. The cosmetic and technology questions mostly get checklists.` },
+      { t: "The website is the main source", v: pct(kind("practices").share), vl: "of citations are practice websites, the largest group", b: "ChatGPT repeats what a practice says about itself when the page says it plainly: the treatments, the tools, the neighborhood, the hours." },
       { t: "Listings confirm it", v: `${zocdoc.weeks} of ${FIG.weeks}`, vl: "weeks Zocdoc was cited", b: `Before answering, ChatGPT checks the ADA’s Find-a-Dentist, Zocdoc, Yelp and “best dentist” lists, and it cites Zocdoc almost every week.` },
-      { t: "Specific details travel", v: pct(reason("tech").share), vl: "of mentions name technology", b: "Counts, named tools and opening hours are what it carries into its answers, usually with a link to the practice’s own page." },
+      { t: "Details get repeated", v: pct(reason("tech").share), vl: "of mentions name technology", b: "It repeats counts, named tools and opening hours, usually with a link to the practice’s own page." },
       { t: "The list keeps changing", v: String(T.practicesNamed), vl: "practices named", b: `${once} practices were named just once. Centre Dental NYC and CitySpire Dental were first named in ${monthName(centre.first)} and ${monthName(cityspire.first)} 2026 and now lead the modern-treatment answers.` },
     ],
   },
@@ -461,7 +497,7 @@ export const AI = {
   cited: {
     kicker: "Breakout",
     title: "Inside the practice websites ChatGPT cites",
-    lede: `ChatGPT cited ${CT.sites} practice websites ${fmt(CT.citations)} times in ${FIG.weeks} weeks. We read the ${CT.sites5} it cited in 5 or more weeks, which hold ${pct(CT.share5)} of those citations: the pages it picks, what those pages say, how the sites are built, their AI files and their listings. Read on ${CITED.checkedOn}.`,
+    lede: `ChatGPT cited ${CT.sites} practice websites ${fmt(CT.citations)} times in ${FIG.weeks} weeks. We read the ${CT.sites5} it cited in 5 or more weeks (${pct(CT.share5)} of those citations): the pages it picks, what they say, how the sites are built, their AI files and their listings. Read ${CITED.checkedOn}.`,
     figures: [
       { v: String(CT.sites), l: "practice websites cited", c: `${fmt(CT.citations)} citations in ${FIG.weeks} weeks` },
       { v: String(CT.sites10), l: "cited in 10 or more weeks", c: `${pct(CT.share10)} of those citations` },
@@ -499,9 +535,9 @@ export const AI = {
     not: {
       title: "What doesn’t set them apart",
       items: [
-        { t: "An llms.txt file", b: `${CITED.llms.has} of the ${CITED.llms.checked} most-cited sites have one, and ${CITED.llms.top5} of the 5 cited most (209 NYC Dental). CitySpire Dental, West Village Dental Studio, Centre Dental NYC’s main site and Koppelman Dental have none. It helps AI tools read a site; it isn’t what puts a practice in the answers.` },
+        { t: "An llms.txt file", b: `${CITED.llms.has} of the ${CITED.llms.checked} most-cited sites have one, and ${CITED.llms.top5} of the 5 cited most (209 NYC Dental). CitySpire Dental, West Village Dental Studio, Centre Dental NYC’s main site and Koppelman Dental have none. It helps AI tools read a site. It isn’t what puts a practice in the answers.` },
         { t: "The platform", b: `${SW.wordpress} of the ${SW.read} sites we read run on WordPress, the rest on Webflow, Next.js, Squarespace and dental website services. All of them get cited. A rebuild isn’t needed.` },
-        { t: "Markup on its own", b: `${SW.anySchema} of ${SW.read} carry structured data, so having it doesn’t separate one practice from another. It is the base; what the page says on top of it makes the difference.` },
+        { t: "Markup on its own", b: `${SW.anySchema} of ${SW.read} carry structured data, so having it doesn’t separate one practice from another. It’s the base. What the page says makes the difference.` },
         { t: "AI-crawler settings", b: `None of the ${SW.read} blocks OAI-SearchBot, the crawler ChatGPT search uses, and most don’t mention AI crawlers at all. ${SW.gptbotBlocked} block OpenAI’s training crawler and are still cited.` },
       ],
     },
@@ -524,7 +560,7 @@ export const AI = {
     },
     build: {
       title: "What to build into nycdentalsmiles.com",
-      lede: "Recommended, strongest evidence first. Each step copies something the most-cited sites already do.",
+      lede: "In order of evidence, strongest first. Each step copies something the most-cited sites do.",
       items: [
         {
           t: "Rebuild the technology page",
@@ -587,15 +623,15 @@ export const AI = {
     reach: {
       title: "What the site can do, and what it can’t",
       sub: `The ${fmt(T.citations)} citations in ${FIG.weeks} weeks of answers, by kind of site`,
-      lede: "The site work makes sure that when ChatGPT or Google reads nycdentalsmiles.com, it finds clear, correct facts. It doesn’t decide which practices ChatGPT names. The answers show why.",
+      lede: "The site work makes sure ChatGPT and Google find correct facts when they read nycdentalsmiles.com. It doesn’t decide which practices ChatGPT names. The answers show why.",
       own: { label: "Practice websites", note: "What a practice’s own site supplies" },
       rest: { label: "Every other kind of site", note: "Listings, associations, review sites, dental schools and news" },
       points: [
-        { v: pct(kind("practices").share), vl: "of citations go to practice websites", b: "This is the part the site work covers. When ChatGPT describes a practice, it mostly repeats what that practice’s own pages say, so clear, complete pages are the base." },
+        { v: pct(kind("practices").share), vl: "of citations go to practice websites", b: "This is the part the site work covers. ChatGPT mostly repeats what a practice’s own pages say, so those pages are the base." },
         { v: pct(1 - kind("practices").share), vl: "come from other sites", b: `Zocdoc was cited in ${zocdoc.weeks} of ${FIG.weeks} weeks, the ADA’s Find-a-Dentist in ${adaDir.weeks} and New York State’s license lookup in ${license.weeks}. What those sites say about a practice shapes the answer as well.` },
-        { v: `${once} of ${T.practicesNamed}`, vl: "practices were named only once", b: "The answers change from week to week, and no setting or service can promise a place in them. A complete site improves the odds; it can’t guarantee a mention." },
+        { v: `${once} of ${T.practicesNamed}`, vl: "practices were named only once", b: "The answers change week to week, and no setting or service can promise a place in them. A complete site improves the odds. It can’t guarantee a mention." },
       ],
-      close: "The site work is necessary, and it isn’t enough on its own. Being named depends on the site and on the other places ChatGPT reads: complete listings, a steady flow of reviews, and mentions on lists and in the press. That builds over months, not weeks.",
+      close: "The site work is needed, but it isn’t enough on its own. Being named depends on the site and on the other places ChatGPT reads: listings, reviews, and mentions on lists and in the press. That builds over months, not weeks.",
     },
     timeline: {
       title: "The record",
@@ -616,7 +652,7 @@ export const AI = {
         { m: "October 2026", items: [
           { d: "Oct", t: "New service and doctor pages go live", b: `A services hub, 6 service pages and ${SITE.doctors} doctor profiles. Each service page now runs more than 1,000 words, with 6 or 7 answered questions.`, tag: "Pages" },
           { d: "Oct 14", t: "Search descriptions for the 15 new pages", b: "Written page by page, with every page confirmed open to search engines.", tag: "Access" },
-          { d: "Oct 14", t: "New robots.txt and llms.txt", b: `robots.txt points Google to the sitemap and welcomes AI tools. llms.txt, rewritten at ${SITE.llms.kb} KB, describes the services, doctors, 4 offices and common questions. The sitemap was submitted to Google.`, tag: "Access" },
+          { d: "Oct 14", t: "New robots.txt and llms.txt", b: `robots.txt points Google to the sitemap and lets AI tools in. llms.txt, rewritten at ${SITE.llms.kb} KB, describes the services, doctors, 4 offices and common questions. The sitemap was submitted to Google.`, tag: "Access" },
           { d: "Oct", t: "Old doctor addresses forwarded", b: "8 former doctor page addresses, and a second doctor index, now land on the new pages.", tag: "Access" },
           { d: "Oct", t: "Structured data on all 15 new pages", b: "Each service page carries its questions and answers, each doctor page a profile, and both point to the practice and its offices.", tag: "Structure" },
           { d: "Oct 14", t: "Site-wide noindex found and removed", b: "A staging setting had told search engines to skip every page after the launch. Fixed the same day.", tag: "Access", internal: true },
@@ -724,7 +760,7 @@ export const AI = {
         title: "Where the answers come from",
         rows: [
           ["Source", "Yoast AI Brand Insights, which asks ChatGPT the same 5 questions every week and keeps each full answer, the searches ChatGPT ran and the sources it cited."],
-          ["Period", `${longDate(FIG.first)} – ${longDate(FIG.last)}: ${FIG.weeks} weekly readings. There is no reading for October 28, 2025.`],
+          ["Period", `${longDate(FIG.first)} to ${longDate(FIG.last)}: ${FIG.weeks} weekly readings. No reading on October 28, 2025.`],
           ["The questions", FIG.questions.map((x) => x.q).join(" ")],
           ["Read", `${FIG.readOn}, by Figment Creative. All ${T.answers} answers were read in full.`],
           ["Site read", `nycdentalsmiles.com read page by page on ${SITE.checkedOn}: all ${SITE.sitemapPages} pages in its sitemap, robots.txt and llms.txt.`],
@@ -744,7 +780,7 @@ export const AI = {
         faq: [
           { q: "Why these 5 questions?", a: "They’re the questions set up for NYC Dental Smiles in the tracking tool: what a patient might ask when choosing a dentist in Manhattan. They stay the same every week, so the weeks can be compared." },
           { q: "Does ChatGPT give everyone the same answer?", a: `No. Answers vary from one run to the next, and with the person asking and where they are. Each reading here is 1 answer per question per week, so the report looks at patterns across ${FIG.weeks} weeks rather than at any single week.` },
-          { q: "Will the site work get NYC Dental Smiles named?", a: "It makes the site easy for ChatGPT to read and quote, which raises the odds. Which practices ChatGPT names also depends on listings, reviews and other sites, and every answer is a fresh run, so no one can promise a mention." },
+          { q: "Will the site work get NYC Dental Smiles named?", a: "It makes the site easy for ChatGPT to read and quote, which raises the odds. Who ChatGPT names also depends on listings, reviews and other sites, and every answer is a new run, so no one can promise a mention." },
           { q: "Why might a tracking tool show NYC Dental Smiles as mentioned?", a: "Some tools match parts of a name, such as “NYC” or “dental”, and count that as a mention. This report counts a practice only when its name appears in the answer." },
         ],
       },
@@ -763,5 +799,5 @@ export const AI = {
     ),
   },
 
-  footer: `NYC Dental Smiles in ChatGPT, ${longDate(FIG.first)} – ${longDate(FIG.last)}`,
+  footer: `NYC Dental Smiles in ChatGPT, ${longDate(FIG.first)} to ${longDate(FIG.last)}`,
 };
