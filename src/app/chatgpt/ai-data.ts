@@ -440,7 +440,6 @@ export const AI = {
     b: "ChatGPT finds the details it repeats on practice websites that state them plainly, and in the listings it checks.",
     pts: [
       "nycdentalsmiles.com describes the neighborhood, treatments, technology, specialists and the in-house lab",
-      `Not yet named in an answer or cited, in ${FIG.weeks} weeks`,
     ],
     cards: [] as { k: string; v: string; c: string }[],
     table: {
