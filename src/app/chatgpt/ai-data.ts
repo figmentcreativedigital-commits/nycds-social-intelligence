@@ -298,7 +298,7 @@ export const AI = {
     pts: [
       `Best practices, modern treatments and top-rated services: practices named in ${listNamed} of ${listAnswers} answers, about 5 each`,
       `Cosmetic: a checklist, with no practice named in ${FIG.weeks} weeks`,
-      `High-tech: a practice named in ${q("tech").withPractices} of ${FIG.weeks} weeks`,
+      `High-tech: practices named in ${q("tech").withPractices} of ${FIG.weeks} weeks`,
     ],
     cards: [
       { k: "Answers read", v: fmt(T.answers), c: `5 questions a week for ${FIG.weeks} weeks` },
@@ -439,8 +439,8 @@ export const AI = {
     h: "nycdentalsmiles.com covers much of what ChatGPT looks for. The practice hasn’t been named yet.",
     b: "ChatGPT finds the details it repeats on practice websites that state them plainly, and in the listings it checks.",
     pts: [
-      "On the site: the neighborhood, treatments, technology, specialists and an in-house lab",
-      `Named in an answer or cited: not yet, in ${FIG.weeks} weeks`,
+      "nycdentalsmiles.com describes the neighborhood, treatments, technology, specialists and the in-house lab",
+      `Not yet named in an answer or cited, in ${FIG.weeks} weeks`,
     ],
     cards: [
       { k: "Answers naming NYC Dental Smiles", v: String(N.named), c: `of ${T.answers}` },
@@ -495,11 +495,11 @@ export const AI = {
     title: "What gets a practice named",
     lede: `5 patterns from ${FIG.weeks} weeks of answers.`,
     items: [
-      { t: "Show up in the list answers", v: share(listNamed, listAnswers), vl: "of list answers name practices", b: `Practices get named in the answers to the best-practices, modern-treatment and top-rated questions: ${listNamed} of ${listAnswers} named at least 1. The cosmetic and technology questions mostly get checklists.` },
-      { t: "The website is the main source", v: pct(kind("practices").share), vl: "of citations are practice websites, the largest group", b: "ChatGPT repeats what a practice says about itself when the page says it plainly: the treatments, the tools, the neighborhood, the hours." },
-      { t: "Listings confirm it", v: `${zocdoc.weeks} of ${FIG.weeks}`, vl: "weeks Zocdoc was cited", b: `Before answering, ChatGPT checks the ADA’s Find-a-Dentist, Zocdoc, Yelp and “best dentist” lists, and it cites Zocdoc almost every week.` },
-      { t: "Details get repeated", v: pct(reason("tech").share), vl: "of mentions name technology", b: "It repeats counts, named tools and opening hours, usually with a link to the practice’s own page." },
-      { t: "The list keeps changing", v: String(T.practicesNamed), vl: "practices named", b: `${once} practices were named just once. Centre Dental NYC and CitySpire Dental were first named in ${monthName(centre.first)} and ${monthName(cityspire.first)} 2026 and now lead the modern-treatment answers.` },
+      { t: "Show up in the list answers", v: share(listNamed, listAnswers), vl: "of list answers name practices", pts: [`The 3 list questions (best practices, modern treatments, top-rated services) named a practice in ${listNamed} of ${listAnswers} answers`, "The cosmetic and high-tech questions mostly get a checklist, not names"] },
+      { t: "The website is the main source", v: pct(kind("practices").share), vl: "of citations are practice websites, the largest group", pts: ["ChatGPT repeats what a practice’s own website says about it", "It picks up what the page states plainly: the treatments, the tools, the neighborhood, the hours"] },
+      { t: "Listings confirm it", v: `${zocdoc.weeks} of ${FIG.weeks}`, vl: "weeks Zocdoc was cited", pts: ["Before answering, ChatGPT checks the ADA’s Find-a-Dentist, Zocdoc, Yelp and “best dentist” lists", "Zocdoc is cited in more weeks than any other site"] },
+      { t: "Details get repeated", v: pct(reason("tech").share), vl: "of mentions name technology", pts: ["ChatGPT repeats specific details: counts, named tools, opening hours", "It usually links to the practice’s own page for them"] },
+      { t: "The list keeps changing", v: String(T.practicesNamed), vl: "practices named", pts: [`${once} of the ${T.practicesNamed} were named only once`, `Centre Dental NYC and CitySpire Dental were first named in ${monthName(centre.first)} and ${monthName(cityspire.first)} 2026`, "Both now lead the answers on modern treatments"] },
     ],
   },
 

@@ -616,7 +616,10 @@ a { color: inherit; }
 .lr-t { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.25; color: var(--ink); margin-top: 10px; }
 .lr-v { font-size: 30px; font-weight: 800; line-height: 1.1; color: var(--ink); margin-top: 16px; font-variant-numeric: proportional-nums lining-nums; letter-spacing: -.01em; }
 .lr-vl { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
-.lr-b { font-size: 15px; line-height: 1.65; margin-top: 12px; }
+.lr-pts { list-style: none; display: grid; gap: 7px; margin-top: 14px; }
+.lr .lr-pts li { border-top: 0; padding: 0 0 0 16px; position: relative; font-size: 15px; line-height: 1.5; }
+.lr-pts li::before { content: ""; position: absolute; left: 1px; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--plum); }
+@media (min-width: 901px) { .lr-t { min-height: 2.5em; } .lr-vl { min-height: 2.8em; } }
 
 /* notes lists */
 .att { max-width: 80ch; }
@@ -1784,7 +1787,7 @@ export default function ChatGPTPage() {
                   <h3 className="lr-t">{x.t}</h3>
                   <p className="lr-v">{x.v}</p>
                   <p className="lr-vl">{x.vl}</p>
-                  <p className="lr-b">{x.b}</p>
+                  <ul className="lr-pts" role="list">{x.pts.map((y) => <li key={y}>{y}</li>)}</ul>
                 </li>
               ))}
             </ol>
