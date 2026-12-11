@@ -485,7 +485,7 @@ export const AI = {
     },
     internal: [
       `Yoast’s dashboard has marked NYC Dental Smiles “Found” in ${N.yoastFound} of these answers; none of them names the practice (Data notes). The client text doesn’t mention it.`,
-      `The reviews row uses the widget’s ${GREV} Google reviews (${GREV_ON}: Plaza District 307, Lenox Hill 60, Murray Hill 7). The static line on Home still reads Rated 5.0 Stars on Google (370), and the homepage markup’s reviewCount is still 370 (set December 8, up from 344); both need updating, or the line could drop the count. The default description no longer gives a count.`,
+      `The reviews row uses the widget’s ${GREV} Google reviews (${GREV_ON}: Plaza District 307, Lenox Hill 60, Murray Hill 7). On December 11 Walter took the count off the site: the line on Home and About reads Rated 5.0 Stars on Google, and the homepage markup’s aggregateRating (reviewCount 370) was removed. llms.txt still says 370 (Johana). The default description no longer gives a count.`,
       `Recognition is left out of the table: training, credentials and awards come up in ${pct(reason("credentials").share)} of mentions. Dr. El Chaar’s Manhattan Magazine Top Doctor 2025 is a different list from the New York magazine list ChatGPT searched (${NYMAG} times).`,
       "After What gets a practice named come 2 breakouts: the practice websites ChatGPT cites, with what to build into nycdentalsmiles.com, and the site work so far, whose internal box lists what is still open.",
     ],
@@ -555,7 +555,7 @@ export const AI = {
       sub: `What the cited sites have, and where nycdentalsmiles.com stands on ${CITED.checkedOn}`,
       cols: ["What the cited sites have", "nycdentalsmiles.com", "Status"],
       rows: [
-        { t: "Structured data for the practice, its offices and its rating", has: `Dentist markup for all ${SITE.llms.offices.length} offices and the 5.0 Google rating (December 8)`, s: "In place" },
+        { t: "Structured data for the practice and its offices", has: `Dentist markup for all ${SITE.llms.offices.length} offices (December 8)`, s: "In place" },
         { t: "An llms.txt file", has: `${SITE.llms.kb} KB, covering the services, the doctors, the offices and common questions (updated ${SITE.llms.updated})`, s: "In place" },
         { t: "AI crawlers allowed", has: "robots.txt lets every crawler in, AI tools included", s: "In place" },
         { t: "Titles that name the treatment and the place", has: `15 core pages, such as Dental Implants in Manhattan (December 8)`, s: "In place" },
@@ -681,6 +681,7 @@ export const AI = {
           { d: "Dec 8", t: "An updated guide for AI tools", b: "The new llms.txt went live, with the 5.0 Google rating and the date it was updated.", tag: "Access" },
           { d: "Dec 8", t: "Cookie banner switched", b: "Johana replaced CookieAdmin with WPConsent, so GA4 can count visits fully again (undercounting since Sep 30). Checked live on Dec 9.", tag: "Measurement", internal: true },
           { d: "Dec 8", t: "Image descriptions", b: "42 photos and illustrations now carry written descriptions that search engines, AI tools and screen readers can read: the 4 office illustrations with their addresses, the technology photos, the doctor videos and Dr. Farahani’s before-and-after cases. The footer’s Locations link now goes to the Locations page.", tag: "Access" },
+          { d: "Dec 11", t: "A rating line that stays current", b: "The rating line on Home and About now reads Rated 5.0 Stars on Google, and the homepage markup no longer carries a review count, so neither goes out of date. The reviews widget below the line shows the latest reviews.", tag: "Reviews" },
         ] },
       ],
     },
@@ -712,6 +713,7 @@ export const AI = {
         { t: "Headings", b: `Fixed December 8: Home, About, Why NYCDS, Our Doctors and every post now have 1 H1, with the design unchanged (2 classes in the global styles CSS, nycds-h1-look and nycds-h2-look, keep the old sizes). Our Doctors’ H1 is “Our Dentists in Manhattan” (it was the H2 “Trusted Team”). Only the ${SITE.noH1} legal pages have none: ${SITE.noH1Pages.join(", ")}.` },
         { t: "Archives and leftover pages", b: `/author/walter/ and /murray-hill-booking/ are set to noindex and out of the sitemap (Dec 8), which now lists ${SITE.sitemapPages} pages. /category/services/ forwards to /blog/. /patient-stories/ is still published but redirected to Home.` },
         { t: "Older content and images", b: `${SITE.posts2023} of ${SITE.posts} posts were last updated in 2023. Alt text was added to 42 image files on December 8; of the ${SITE.images} images on the ${SITE.sitemapPages} pages (header and footer counted on every page), ${SITE.imagesNoAlt} have empty alt text: ${SITE.imagesDecorative} decorative (2 monograms and the quote marks, correctly empty) and ${SITE.imagesVideoPosters} doctor video posters, where the player template writes alt="" and the player’s own label names the doctor. The footer links to Doctors, Technology, Blog and Locations (${SITE.footerLocations}).` },
+        { t: "Review count in llms.txt", b: "The rating line and the homepage markup dropped the review count on December 11. llms.txt still says 5.0 from 370 Google reviews; a new file with the count taken out goes to Johana." },
         { t: "Dr. Farahani’s case 2 looks swapped", b: "On his page, case 2 (Veneers) shows the file named After-9.1.26 under Before and Before-9.1.26 under After, and the photos agree: the Before side shows the finished smile. Swap the 2 images in the doctor post’s Cases field once the practice confirms." },
         { t: "Measurement and listings", b: `${(SITE.consentPlugin as string) === "cookieadmin" ? "CookieAdmin is still on every page, so GA4 still undercounts (since Sep 30)." : `Done ${SITE.consentSwitched}: Johana switched the cookie banner to WPConsent and uploaded the new llms.txt (checked live Dec 9: WPConsent on the homepage, CookieAdmin gone, GA4 tag loading; llms.txt identical to the delivered file, ${SITE.llms.kb} KB, 370 reviews). GA4 should count fully again from Dec 8; GA4 Realtime, Site Kit and Meta Pixel consent are still ours to check.`} The 5th Avenue Business Profile still needs verification. Off the site: a December 8 web search found no Zocdoc, Yelp or Healthgrades page under NYC Dental Smiles, while WebMD, Vitals and NewPatients still list “Edgard El Chaar DDS PC” at 67 Park Ave.` },
       ],
