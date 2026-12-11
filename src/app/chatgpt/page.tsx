@@ -1707,7 +1707,7 @@ export default function ChatGPTPage() {
               <img src={MONO} alt="" width={40} height={40} />
               <b>{C.client}</b>
             </a>
-            <small className="brand-s"><span>ChatGPT report</span>{IS_INTERNAL ? <i className="badge">Internal</i> : null}<a href="/">Weekly report</a><a href="/review">Review</a></small>
+            <small className="brand-s"><span>ChatGPT report</span>{IS_INTERNAL ? <i className="badge">Internal</i> : null}<a href="/">Weekly report</a></small>
           </div>
           <nav className="links" aria-label="Report sections">
             {NAV.map((n) => <a key={n.id} href={`#${n.id}`}>{n.label}</a>)}
