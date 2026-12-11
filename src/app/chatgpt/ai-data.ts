@@ -130,7 +130,7 @@ export const AI = {
   hero: {
     kicker: `ChatGPT, ${FIG.weeks} weekly readings: ${longDate(FIG.first)} – ${longDate(FIG.last)}`,
     headline: "How ChatGPT chooses the Manhattan dentists it recommends",
-    deck: `Every week, ChatGPT is asked the same 5 questions a patient might ask about finding a dentist in Manhattan. We read all ${T.answers} answers: what it looked up, which sites it read, which practices it named and what it said about them. NYC Dental Smiles has not been named yet, and the answers show what earns a place.`,
+    deck: `Every week, ChatGPT is asked the same 5 questions a patient might ask about finding a dentist in Manhattan. We read all ${T.answers} answers: what it looked up, which sites it read, which practices it named and what it said about them.`,
     meta: `Prepared for Dr. Edgard El Chaar. Read ${FIG.readOn}. Each week holds 1 answer per question; ChatGPT’s web searches are on record from ${SEARCH_FROM}.`,
     go: "Where NYC Dental Smiles stands",
     go2: "The work on the site",
