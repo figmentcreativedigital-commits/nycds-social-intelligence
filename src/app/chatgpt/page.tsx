@@ -108,7 +108,8 @@ a { color: inherit; }
 .hero-go:hover { text-decoration-color: #fff; }
 .hero-gos { display: flex; gap: 8px 28px; flex-wrap: wrap; }
 .hero-note { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.92); margin-top: 18px; padding: 12px 14px; border-left: 2px solid rgba(255,255,255,.5); background: rgba(0,0,0,.14); max-width: 76ch; }
-.path { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 56px; }
+.path-t { font-size: 16px; font-weight: 600; color: rgba(255,255,255,.88); margin-top: 52px; }
+.path { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 20px; }
 .path::before { content: ""; position: absolute; left: 7px; right: 0; top: 7px; border-top: 1px solid rgba(255,255,255,.42); }
 .path li { position: relative; padding: 32px 24px 0 0; }
 .path li::before { content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--plum); border: 2px solid #fff; }
@@ -121,7 +122,8 @@ a { color: inherit; }
 .p-s { display: block; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.82); margin-top: 4px; max-width: 24ch; }
 @media (max-width: 900px) {
   .hero { padding: 36px 0 40px; }
-  .path { grid-template-columns: 1fr; gap: 22px; margin-top: 36px; }
+  .path-t { margin-top: 34px; }
+  .path { grid-template-columns: 1fr; gap: 22px; margin-top: 18px; }
   .path::before { left: 7px; top: 8px; bottom: 8px; right: auto; border-top: none; border-left: 1px solid rgba(255,255,255,.42); }
   .path li { padding: 0 0 0 34px; }
   .path li::before { top: 4px; }
@@ -545,7 +547,7 @@ a { color: inherit; }
   [data-t]::after { display: none !important; }
   .hero, .foot { background: #fff; color: var(--ink); }
   .hero-h, .p-step, .p-v, .p-l { color: var(--plum); }
-  .hero-k, .hero-d, .hero-m, .p-s, .foot { color: var(--muted); }
+  .hero-k, .hero-d, .hero-m, .path-t, .p-s, .foot { color: var(--muted); }
   .path::before, .path li::before { border-color: var(--plum); }
   .ch-text { position: static; }
   .rb-t i, .qp-t, .qp-t i, .hm td, .ps-c i, .cc-c b, .key i, .sq i { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1180,7 +1182,8 @@ export default function ChatGPTPage() {
           <p className="hero-m">{C.hero.meta}</p>
           <p className="hero-gos"><a className="hero-go" href="#nycds">{C.hero.go} <span aria-hidden="true">&rarr;</span></a><a className="hero-go" href="#site">{C.hero.go2} <span aria-hidden="true">&rarr;</span></a></p>
           {IS_INTERNAL ? <p className="hero-note">{C.hero.internalNote}</p> : null}
-          <ol className="path" role="list" aria-label="How ChatGPT builds an answer">
+          <p className="path-t" id="path-t">{C.pathTitle}</p>
+          <ol className="path" role="list" aria-labelledby="path-t">
             {C.path.map((s) => (
               <li key={s.href}>
                 <a href={s.href}>

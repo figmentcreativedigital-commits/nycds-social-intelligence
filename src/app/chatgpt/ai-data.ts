@@ -139,9 +139,10 @@ export const AI = {
 
   howTo: "Each chapter opens with what the answers show. Hover a bar, cell or square for its exact figure; every chart has a table view.",
 
+  pathTitle: "How ChatGPT builds an answer",
   path: [
     { step: "Asked", v: fmt(T.answers), label: "answers read", sub: `5 questions a week for ${FIG.weeks} weeks`, href: "#questions" },
-    { step: "Looked up", v: share(T.searched, T.searchBase), label: "searched the web first", sub: `${T.searched} of ${T.searchBase} answers since ${shortDate(T.searchStart)}`, href: "#searches" },
+    { step: "Looked up", v: share(T.searched, T.searchBase), label: "of its answers started with a web search", sub: `${T.searched} of ${T.searchBase} answers since ${shortDate(T.searchStart)}`, href: "#searches" },
     { step: "Read", v: pct(kind("practices").share), label: "of its sources were practice websites", sub: `The largest group: ${fmt(kind("practices").citations)} of ${fmt(T.citations)} citations`, href: "#sources" },
     { step: "Named", v: fmt(T.practicesNamed), label: "practices named", sub: `${once} of them only once`, href: "#names" },
     { step: "Explained", v: pct(reason("location").share), label: "of mentions say where the practice is", sub: `Then its treatments (${pct(reason("services").share)}) and technology (${pct(reason("tech").share)})`, href: "#reasons" },
@@ -154,7 +155,7 @@ export const AI = {
     b: `The questions about the best practices, the most modern treatments and top-rated services named practices in ${listNamed} of their ${listAnswers} answers, about 5 at a time. The cosmetic question has not named a practice in ${FIG.weeks} weeks: ChatGPT answers it with a checklist. The technology question names one now and then, in ${q("tech").withPractices} of ${FIG.weeks} weeks. Recommendations happen in the list answers; the checklists describe what patients are told to look for.`,
     cards: [
       { k: "Answers read", v: fmt(T.answers), c: `5 questions a week for ${FIG.weeks} weeks` },
-      { k: "List answers that named practices", v: share(listNamed, listAnswers), c: `${listNamed} of ${listAnswers}` },
+      { k: "Answers that named practices", v: share(listNamed, listAnswers), c: `${listNamed} of ${listAnswers} answers to the 3 list questions` },
       { k: "Practices in a list answer", v: String(Math.round(Number(listPer))), c: "on average" },
       { k: "Cosmetic answers that named a practice", v: "0", c: "It gives a checklist instead" },
     ],
