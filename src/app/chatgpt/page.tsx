@@ -486,6 +486,61 @@ a { color: inherit; }
 .sw-key { display: flex; gap: 10px; align-items: center; font-size: 13.5px; color: var(--muted); margin-top: 12px; line-height: 1.4; }
 .sw-key i { flex: none; width: 0; height: 16px; border-left: 2px dashed var(--ink); }
 
+/* ---------- the flow chart ---------- */
+.sec.fl-sec { padding-bottom: 64px; border-bottom: 1px solid var(--rule-soft); }
+.fl-fig { margin: 0; }
+.fl-svg { display: block; width: 100%; height: auto; max-width: 1120px; font-family: var(--text); }
+.fl-n rect, .fl-n polygon { stroke-width: 1.5; }
+.fl-ask rect { fill: var(--wash); stroke: var(--s1); }
+.fl-gpt rect { fill: var(--plum); stroke: var(--plum); }
+.fl-dec polygon { fill: var(--plum-deep); stroke: var(--plum-deep); }
+.fl-out rect { fill: var(--ink); stroke: var(--ink); }
+.fl-tx { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 4px; font-size: 13px; line-height: 1.35; color: #fff; }
+.fl-tx b { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.fl-tx span { color: rgba(255,255,255,.86); }
+.fl-ask .fl-tx { color: var(--ink); text-align: center; }
+.fl-ask .fl-tx span { color: var(--muted); }
+.fl-out .fl-tx { text-align: center; }
+.fl-dtx { text-align: center; align-items: center; }
+.fl-dtx b { font-size: 14px; }
+.fl-web > rect:first-child { fill: var(--paper); stroke: var(--rule); stroke-width: 1; }
+.fl-wt { font-size: 13.5px; font-weight: 600; fill: var(--ink); }
+.fl-at { font-size: 12.5px; font-weight: 600; fill: var(--plum); }
+.fl-act { fill: none; stroke: var(--plum); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.fl-site rect { fill: var(--paper); stroke: var(--other); stroke-width: 1.5; }
+.fl-pr rect { stroke: var(--plum); stroke-width: 2.5; }
+.fl-stx { height: 100%; display: flex; flex-direction: column; justify-content: space-between; font-size: 12.5px; line-height: 1.3; color: var(--body); }
+.fl-stx b { font-size: 20px; font-weight: 800; color: var(--ink); }
+.fl-pr .fl-stx b { color: var(--plum); }
+.fl-e path { fill: none; stroke: #8E8A90; stroke-width: 1.5; }
+.fl-ah { fill: #8E8A90; }
+.fl-el text { font-size: 12.5px; fill: var(--muted); }
+.fl-el .fl-b { font-weight: 600; fill: var(--ink); }
+.fl-lt { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.fl-k text { font-size: 12.5px; fill: var(--body); }
+.fl-r-ask rect { fill: var(--wash); stroke: var(--s1); stroke-width: 1.5; }
+.fl-r-gpt rect { fill: var(--plum); }
+.fl-r-dec polygon { fill: var(--plum-deep); }
+.fl-r-web rect { fill: var(--paper); stroke: var(--other); stroke-width: 1.5; }
+.fl-r-out rect { fill: var(--ink); }
+.fl-r-act rect { fill: none; stroke: var(--plum); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.fl-tv { margin-top: 18px; }
+.fl-l { list-style: none; display: grid; gap: 10px; margin-top: 12px; max-width: 72ch; }
+.fl-li { display: grid; gap: 4px; padding: 12px 14px 13px 16px; border-left: 5px solid var(--other); background: var(--paper); border-radius: 0 8px 8px 0; font-size: 15px; line-height: 1.55; color: var(--body); box-shadow: inset 0 0 0 1px var(--rule-soft); }
+.fl-li b { color: var(--ink); font-weight: 600; font-size: 16px; }
+.fl-tag { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+.fl-li.fl-r-ask { border-left-color: var(--s1); background: var(--wash); }
+.fl-li.fl-r-gpt { border-left-color: var(--plum); }
+.fl-li.fl-r-dec { border-left-color: var(--plum-deep); }
+.fl-li.fl-r-out { border-left-color: var(--ink); }
+.fl-li.fl-r-web { border-left-color: var(--other); }
+.fl-m { display: none; }
+@media (max-width: 900px) {
+  .fl-svg, .fl-tv { display: none; }
+  .fl-m { display: block; }
+  .fl-l { margin-top: 0; }
+}
+
 /* ---------- full-width sections ---------- */
 .sec { padding: 80px 0; scroll-margin-top: 84px; }
 .sec-wash { background: var(--wash); }
@@ -632,6 +687,139 @@ function Chapter({ id, n, title, h, b, cards, wash, figs, wide }: { id: string; 
         <div className="ch-figs">{figs}</div>
       </div>
       {wide ? <div className="wrap ch-wide">{wide}</div> : null}
+    </section>
+  );
+}
+
+/* ---------- the flow chart under the hero ---------- */
+/* A CRM-style flow chart (Walter, Dec 11): boxes colored by who acts, diamonds for ChatGPT's
+   decisions, labeled arrows with how often each path was taken. SVG on wide screens, with the
+   text in foreignObject so it wraps; an HTML list of the same steps on phones and as the
+   "Show as a list" view. Words and figures come from AI.flow. */
+const FW = 1120, FH = 600;
+function FlowBox({ x, y, w, h, role, t, s, pill }: { x: number; y: number; w: number; h: number; role: string; t: string; s?: string; pill?: boolean }) {
+  return (
+    <g className={`fl-n fl-${role}`}>
+      <rect x={x} y={y} width={w} height={h} rx={pill ? h / 2 : 8} />
+      <foreignObject x={x + (pill ? 18 : 10)} y={y + 6} width={w - (pill ? 36 : 20)} height={h - 12}>
+        <div className="fl-tx"><b>{t}</b>{s ? <span>{s}</span> : null}</div>
+      </foreignObject>
+    </g>
+  );
+}
+function FlowDiamond({ cx, cy, hw, hh, t }: { cx: number; cy: number; hw: number; hh: number; t: string }) {
+  return (
+    <g className="fl-n fl-dec">
+      <polygon points={`${cx},${cy - hh} ${cx + hw},${cy} ${cx},${cy + hh} ${cx - hw},${cy}`} />
+      <foreignObject x={cx - hw / 2 - 6} y={cy - hh / 2 - 4} width={hw + 12} height={hh + 8}>
+        <div className="fl-tx fl-dtx"><b>{t}</b></div>
+      </foreignObject>
+    </g>
+  );
+}
+function FlowList() {
+  const F = AI.flow;
+  return (
+    <ol className="fl-l" role="list">
+      {F.steps.map((x, i) => (
+        <li key={i} className={`fl-li fl-r-${x.role}`}>
+          <span className="fl-tag">{x.tag}</span>
+          <b>{x.t}</b>
+          <span>{x.b}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+function Flow() {
+  const F = AI.flow;
+  /* layout */
+  const d1 = { cx: 300, cy: 330, hw: 88, hh: 62 }, d2 = { cx: 780, cy: 330, hw: 88, hh: 62 };
+  const ask = { x: 0, y: 285, w: 200, h: 90 }, srch = { x: 470, y: 280, w: 180, h: 100 };
+  const nm = { x: 940, y: 236, w: 180, h: 188 }, chk = { x: 690, y: 472, w: 180, h: 120 }, ans = { x: 940, y: 480, w: 180, h: 104 };
+  const web = { x: 440, y: 16, w: 680, h: 134 };
+  const bw = (web.w - 24 - 4 * 8) / 5, by = web.y + 30, bh = web.h - 38;
+  const bx = (i: number) => web.x + 12 + i * (bw + 8);
+  const actX = bx(3) - 5, actW = web.x + web.w - 7 - actX;
+  return (
+    <section id="flow" className="sec fl-sec" aria-labelledby="flow-t">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 className="sec-t" id="flow-t">{F.title}</h2>
+          <p className="sec-lede">{F.lede}</p>
+        </div>
+        <figure className="fl-fig">
+          <svg className="fl-svg" viewBox={`0 0 ${FW} ${FH}`} role="img" aria-labelledby="flow-t">
+            <defs>
+              <marker id="fl-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" className="fl-ah" />
+              </marker>
+            </defs>
+            {/* the websites it reads */}
+            <g className="fl-web">
+              <rect x={web.x} y={web.y} width={web.w} height={web.h} rx={10} />
+              <text x={web.x + 12} y={web.y + 21} className="fl-wt">{F.web.t}</text>
+              <rect className="fl-act" x={actX} y={by - 5} width={actW} height={bh + 10} rx={10} />
+              <text x={web.x + web.w - 12} y={web.y + 21} className="fl-at" textAnchor="end">{F.web.act}</text>
+              {F.sites.map((x, i) => (
+                <g key={x.id} className={`fl-site${x.id === "practices" ? " fl-pr" : ""}`}>
+                  <rect x={bx(i)} y={by} width={bw} height={bh} rx={7} />
+                  <foreignObject x={bx(i) + 8} y={by + 6} width={bw - 16} height={bh - 12}>
+                    <div className="fl-stx"><span>{x.label}</span><b>{x.v}</b></div>
+                  </foreignObject>
+                </g>
+              ))}
+            </g>
+            {/* edges */}
+            <g className="fl-e">
+              <path d={`M${ask.x + ask.w},330 H${d1.cx - d1.hw}`} markerEnd="url(#fl-arr)" />
+              <path d={`M${d1.cx + d1.hw},330 H${srch.x}`} markerEnd="url(#fl-arr)" />
+              <path d={`M${d1.cx},${d1.cy + d1.hh} V440 H671 V330`} />
+              <path d={`M${srch.x + srch.w},330 H${d2.cx - d2.hw}`} markerEnd="url(#fl-arr)" />
+              <path d={`M560,${srch.y} V${web.y + web.h}`} markerEnd="url(#fl-arr)" />
+              <path d={`M1030,${web.y + web.h} V${nm.y}`} markerEnd="url(#fl-arr)" />
+              <path d={`M${d2.cx + d2.hw},330 H${nm.x}`} markerEnd="url(#fl-arr)" />
+              <path d={`M${d2.cx},${d2.cy + d2.hh} V${chk.y}`} markerEnd="url(#fl-arr)" />
+              <path d={`M1030,${nm.y + nm.h} V${ans.y}`} markerEnd="url(#fl-arr)" />
+              <path d={`M${chk.x + chk.w},532 H${ans.x}`} markerEnd="url(#fl-arr)" />
+            </g>
+            <g className="fl-el">
+              <text x={429} y={320} textAnchor="middle" className="fl-b">{F.yes1}</text>
+              <text x={318} y={432}>{F.no1}</text>
+              <text x={572} y={218}>{F.reads}</text>
+              <text x={1020} y={186} textAnchor="end">{F.describes[0]}</text>
+              <text x={1020} y={204} textAnchor="end">{F.describes[1]}</text>
+              <text x={904} y={320} textAnchor="middle" className="fl-b">{F.yes2}</text>
+              <text x={792} y={452} className="fl-b">{F.no2}</text>
+              <text x={1020} y={458} textAnchor="end">{F.toList}</text>
+              <text x={905} y={550} textAnchor="middle">{F.toCheck}</text>
+            </g>
+            {/* nodes */}
+            <FlowBox {...ask} role="ask" t={F.ask.t} s={F.ask.s} pill />
+            <FlowDiamond {...d1} t={F.d1} />
+            <FlowBox {...srch} role="gpt" t={F.search.t} s={F.search.s} />
+            <FlowDiamond {...d2} t={F.d2} />
+            <FlowBox {...nm} role="gpt" t={F.names.t} s={F.names.s} />
+            <FlowBox {...chk} role="gpt" t={F.checklist.t} s={F.checklist.s} />
+            <FlowBox {...ans} role="out" t={F.answer.t} s={F.answer.s} pill />
+            {/* legend */}
+            <g className="fl-lg">
+              <text x={0} y={30} className="fl-lt">{F.legendTitle}</text>
+              {F.legend.map((x, i) => (
+                <g key={x.role} className={`fl-k fl-r-${x.role}`} transform={`translate(0 ${44 + i * 23})`}>
+                  {x.role === "dec" ? <polygon points="9,0 18,8 9,16 0,8" /> : <rect width={18} height={16} rx={x.role === "ask" || x.role === "out" ? 8 : 3} />}
+                  <text x={28} y={12.5}>{x.label}</text>
+                </g>
+              ))}
+            </g>
+          </svg>
+          <details className="tv fl-tv">
+            <summary>{F.listLabel}</summary>
+            <FlowList />
+          </details>
+          <div className="fl-m"><FlowList /></div>
+        </figure>
+      </div>
     </section>
   );
 }
@@ -1201,6 +1389,7 @@ export default function ChatGPTPage() {
       <div className="how"><p className="wrap">{C.howTo}</p></div>
 
       <main>
+        <Flow />
         <Chapter id="questions" {...C.questions} figs={<><QuestionProfile /><Excerpts /></>} />
         <Chapter id="searches" {...C.searches} wash figs={<><SearchKinds /><SearchTerms /></>} />
         <Chapter id="sources" {...C.sources} figs={<><SourceKinds /><TopSites /></>} />

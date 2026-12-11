@@ -52,6 +52,7 @@ const pick = <T,>(internal: T, client: T): T => (IS_INTERNAL ? internal : client
 
 type SectionDef = { id: string; label: string; internalOnly?: boolean };
 export const ALL_SECTIONS: SectionDef[] = [
+  { id: "flow", label: "How it answers" },
   { id: "questions", label: "Questions" },
   { id: "searches", label: "Searches" },
   { id: "sources", label: "Sources" },
@@ -138,6 +139,54 @@ export const AI = {
   },
 
   howTo: "Each chapter opens with what the answers show. Hover a bar, cell or square for its exact figure; every chart has a table view.",
+
+  /* The flow chart under the hero (Walter, Dec 11: "draw a visual of this whole exchange in the
+     style of a CRM flow chart"). Color shows who acts at each step; the dashed outline marks the
+     sites NYC Dental Smiles can act on. Every figure is read from FIG. */
+  flow: {
+    title: "From question to answer",
+    lede: `What ChatGPT does with each question, and how often each path was taken across the ${T.answers} answers. Color shows who acts at each step.`,
+    legendTitle: "Who acts at each step",
+    legend: [
+      { role: "ask", label: "The question" },
+      { role: "gpt", label: "ChatGPT" },
+      { role: "dec", label: "A decision ChatGPT makes" },
+      { role: "web", label: "The websites it reads" },
+      { role: "out", label: "The answer" },
+      { role: "act", label: "Where NYC Dental Smiles can act" },
+    ],
+    ask: { t: "A question a patient might ask", s: `The same 5 every week: ${T.answers} answers` },
+    d1: "Search the web first?",
+    yes1: `Yes · ${share(T.searched, T.searchBase)}`,
+    no1: `No · ${share(T.searchBase - T.searched, T.searchBase)}: answers from what it already knows`,
+    search: { t: "Searches the web", s: `About ${T.searchesPerSearchingAnswer} searches each time: review sites, “best dentist” lists, faculty practices, directories` },
+    reads: "Reads what it finds",
+    web: { t: `The websites it reads: ${fmt(T.citations)} sources from ${T.sites} websites`, act: "Where NYC Dental Smiles can act" },
+    sites: [
+      { id: "other", label: "News, products and other", v: pct(kind("news").share + kind("brands").share) },
+      { id: "schools", label: "Dental schools and hospitals", v: pct(kind("schools").share) },
+      { id: "assoc", label: "Associations, licensing and government", v: pct(kind("assoc").share) },
+      { id: "dirs", label: "Directories and review sites", v: pct(kind("dirs").share), act: true },
+      { id: "practices", label: "Practice websites", v: pct(kind("practices").share), act: true },
+    ],
+    describes: ["Describes each practice", "from its own website"],
+    d2: "Does the question ask for practices?",
+    yes2: "Yes",
+    no2: "No",
+    names: { t: "Names about 5 practices, with reasons", s: `${listNamed} of ${listAnswers} answers to the 3 list questions. Reasons: location ${pct(reason("location").share)}, treatments ${pct(reason("services").share)}, technology ${pct(reason("tech").share)} of mentions` },
+    checklist: { t: "Gives a checklist instead", s: `Cosmetic: no practice named in ${FIG.weeks} weeks. High-tech: practices named in ${q("tech").withPractices} of ${FIG.weeks}` },
+    toList: "A list with reasons",
+    toCheck: "A checklist",
+    answer: { t: "The answer a patient reads", s: `${T.practicesNamed} practices named in ${FIG.weeks} weeks, ${once} of them only once` },
+    listLabel: "Show as a list",
+    steps: [
+      { role: "ask", tag: "The question", t: "A question a patient might ask", b: `The same 5 questions every week: ${T.answers} answers.` },
+      { role: "dec", tag: "ChatGPT decides", t: "Search the web first?", b: `Yes in ${share(T.searched, T.searchBase)} of answers (${T.searched} of ${T.searchBase} since ${shortDate(T.searchStart)}): it runs about ${T.searchesPerSearchingAnswer} searches each time, for review sites, “best dentist” lists, faculty practices and directories. No in ${share(T.searchBase - T.searched, T.searchBase)}: it answers from what it already knows.` },
+      { role: "web", tag: "The websites it reads", t: `${fmt(T.citations)} sources from ${T.sites} websites`, b: `Practice websites ${pct(kind("practices").share)}, associations, licensing and government ${pct(kind("assoc").share)}, directories and review sites ${pct(kind("dirs").share)}, dental schools and hospitals ${pct(kind("schools").share)}, news, products and other ${pct(kind("news").share + kind("brands").share)}. NYC Dental Smiles can act on 2 of these: its own website and its listings.` },
+      { role: "dec", tag: "ChatGPT decides", t: "Does the question ask for practices?", b: `Yes for the best practices, the most modern treatments and top-rated services: it names about 5 practices, with reasons, in ${listNamed} of ${listAnswers} answers. It describes each practice from that practice’s own website; the reasons are location (${pct(reason("location").share)} of mentions), treatments (${pct(reason("services").share)}) and technology (${pct(reason("tech").share)}). No for the cosmetic and high-tech questions: it gives a checklist instead (cosmetic: no practice named in ${FIG.weeks} weeks; high-tech: practices named in ${q("tech").withPractices} of ${FIG.weeks}).` },
+      { role: "out", tag: "The answer", t: "The answer a patient reads", b: `${T.practicesNamed} practices named in ${FIG.weeks} weeks, ${once} of them only once.` },
+    ],
+  },
 
   pathTitle: "How ChatGPT builds an answer",
   path: [
