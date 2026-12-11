@@ -55,7 +55,9 @@
 
    SMILE PASS — out of the review (Walter, Nov 9: "The focus is NYCDS"),
      including the July 15, 2026 NYC Smile Pass announcement email and the
-     November 30, 2026 Smile Pass Intro Offer (sent as NYC Smile Pass).
+     November 30, 2026 Smile Pass Intro Offer (sent as NYC Smile Pass). One
+     exception (Walter, Dec 11): its Facebook and Instagram ad campaigns, named
+     plainly, in the ads section beside NYC Dental Smiles' own (ADS).
 
    FACEBOOK (Walter, Dec 11: "Leave that stretch out") — June 22 – July 31,
      2026 carries 20,051 of the year's 29,134 Facebook views, and GA4 shows
@@ -85,6 +87,9 @@
      Website      the 2026 site work, from the Canva deck's slide 8 (its
      work         speaker notes hold the dates)
      AI search    a pointer to /chatgpt
+     Ads          the 2026 Facebook and Instagram campaigns for NYC Dental
+                  Smiles and NYC Smile Pass, from the Ads Manager exports
+                  (Jan 1 – Dec 11), the same in every view (ADS)
      Left out (could not be answered): Murray Hill booking form requests
      (they exist only as emails in the practice's appointments inbox).
 
@@ -158,6 +163,7 @@ export const ALL_SECTIONS: SectionDef[] = [
   { id: "email", label: "Email" },
   { id: "phone", label: "Calls" },
   { id: "reviews", label: "Reviews" },
+  { id: "ads", label: "Ads" },
   { id: "work", label: "Website work" },
   { id: "numbers", label: "All numbers" },
   { id: "notes", label: "Data notes", internalOnly: true },
@@ -502,7 +508,21 @@ const NUMBERS: Record<WinId, Row[]> = {
    one month; `band` shades a stretch of months behind the bars. */
 export type Ann = { m: string; text: string };
 export type Band = { from: string; to: string; text: string };
-export type Chart = { id: string; title: string; unit: string; note: string; priorIn: WinId[]; points: { m: string; v: number }[]; ann?: Ann[]; band?: Band };
+export type Mark = { d: string; text: string };
+export type Chart = { id: string; title: string; unit: string; note: string; priorIn: WinId[]; points: { m: string; v: number }[]; ann?: Ann[]; band?: Band; marks?: Mark[] };
+
+/* Walter, Dec 11: mark when the Weave booking links went live and when the new
+   doctor and service pages went live, on the booking and search charts. Sep 8:
+   the 5 new booking links (4 open Weave online booking for Lenox Hill, Plaza
+   District, Upper East Side and all locations; Murray Hill's opens the site's
+   own booking page). October: the 6 service posts are dated October 1 in
+   WordPress; the 7 doctor pages (built August 28) went live in October. The
+   NYCDS deck's booking-by-month slide carries the same 2 markers. */
+const SITE_MARKS: Mark[] = [
+  { d: "2026-09-08", text: "Sep 8 · Booking moves to Weave" },
+  { d: "2026-10-01", text: "October · New doctor and service pages" },
+];
+const MARKS_NOTE = "Marked: September 8, when booking at Lenox Hill, Plaza District and the Upper East Side moved to Weave online booking (Murray Hill has its own booking page), and October, when the new doctor and service pages went live.";
 
 const months = (start: string, values: number[]) => {
   const [y0, m0] = start.split("-").map(Number);
@@ -522,15 +542,17 @@ const CHARTS_ALL: (Chart & { internalOnly?: boolean })[] = [
     note: "Likes, comments, saves and shares, by the month a piece was published, from September 2025." },
   { id: "c-search", title: "Clicks from Google", unit: "clicks", priorIn: ["3m", "6m"],
     points: months("2025-11", [40, 161, 214, 256, 235, 277, 280, 297, 312, 227, 203, 201, 135]),
-    note: "From November 2025, the first full month on record." },
+    marks: SITE_MARKS,
+    note: `From November 2025, the first full month on record. ${MARKS_NOTE}` },
   { id: "c-appear", title: "Appearances in Google results", unit: "appearances", priorIn: ["3m", "6m"],
     points: months("2025-11", [1018, 4036, 3307, 4514, 9163, 10100, 12651, 29605, 21634, 11064, 5454, 5947, 7026]),
     band: { from: "2026-03", to: "2026-07", text: "General searches" },
-    note: "Shaded: March to July, when the homepage also appeared, well down the results, for general searches such as “dentist nyc”." },
+    marks: SITE_MARKS,
+    note: `Shaded: March to July, when the homepage also appeared, well down the results, for general searches such as “dentist nyc”. ${MARKS_NOTE}` },
   { id: "c-book", title: "Booking link clicks", unit: "clicks", priorIn: ["3m", "6m"],
     points: months("2025-09", [60, 115, 113, 86, 123, 164, 131, 132, 228, 155, 221, 190, 362, 310, 353]),
-    ann: [{ m: "2026-09", text: "New links from September 8" }],
-    note: "From September 2025. Clicks on each location’s new and earlier booking links both count." },
+    marks: SITE_MARKS,
+    note: `From September 2025. Clicks on each location’s new and earlier booking links both count. ${MARKS_NOTE}` },
   { id: "c-mail", title: "Email clicks", unit: "clicks", priorIn: ["3m", "6m"],
     points: months("2025-11", [52, 18, 20, 20, 0, 5, 3, 16, 50, 52, 19, 73, 33]),
     band: { from: "2026-07", to: "2026-08", text: "Promotions" },
@@ -1031,6 +1053,86 @@ const WORK = {
   ],
 };
 
+/* --------------------------------------------------------------------- ADS */
+/* Walter, Dec 11: the year's Facebook and Instagram ad campaigns for NYC
+   Dental Smiles and NYC Smile Pass, from the 2 Ads Manager campaign exports he
+   shared (reporting January 1 – December 11, 2026). His choices: show spend and
+   cost per result; say it plainly ("ads", "Facebook and Instagram", NYC Smile
+   Pass by name) in this section; keep the Facebook June 22 – July 31 stretch
+   and the 181 ad-tagged website visits left out elsewhere for now.
+   The same in every view: the exports have no start dates, so a campaign cannot
+   be placed in the windows. Each figure below is the export's own; link clicks
+   are link click-through rate × impressions (a whole number for every
+   campaign), and reach is per campaign, never added. Files:
+   claude/nycds/ads-dec11.md in the project. */
+type AdRaw = { name: string; when: string; spent: number; budget?: number; impressions: number; reach: number; ctr: number;
+  result?: { n: number; cost: number; k: string }; running?: boolean };
+type AdBrandRaw = { brand: string; period: string; lede: string; campaigns: AdRaw[] };
+
+const ADS_RAW: AdBrandRaw[] = [
+  { brand: "NYC Dental Smiles", period: "Summer 2026", lede: "link clicks from 2 summer campaigns",
+    campaigns: [
+      // "July Whitening Promo 2026": lifetime budget $312.50; landing page views.
+      { name: "July Whitening Promo", when: "Ended July 31. The same offer went out by email on July 6.", spent: 312.5, impressions: 35238, reach: 21990, ctr: 2.114195,
+        result: { n: 596, cost: 0.52432886, k: "offer page visits" } },
+      // "Summer Campaign 2026": ad set budget; no result recorded.
+      { name: "Summer Campaign", when: "Ended July 1", spent: 245.05, impressions: 12014, reach: 7899, ctr: 1.548194 },
+    ] },
+  { brand: "NYC Smile Pass", period: "August – December 2026", lede: "link clicks from 4 campaigns",
+    campaigns: [
+      { name: "First Month Free", when: "August, ended August 30", spent: 749.9, budget: 750, impressions: 86990, reach: 62053, ctr: 2.576158,
+        result: { n: 1604, cost: 0.4675187, k: "offer page visits" } },
+      // "Reel Leads Fall 2026": no result recorded.
+      { name: "Reel campaign", when: "Fall, ended November 9", spent: 399.88, budget: 400, impressions: 12198, reach: 7884, ctr: 14.092474 },
+      // "Reel Engagement/Follows Fall 2026": profile visits.
+      { name: "Reel for follows", when: "Fall, ended November 9", spent: 99.93, budget: 100, impressions: 4216, reach: 2666, ctr: 6.214421,
+        result: { n: 336, cost: 0.29741071, k: "Instagram profile visits" } },
+      // "Smile Pass December 2026 - $79 Offer": active, ends December 31.
+      { name: "$79 Offer", when: "December, running through December 31", spent: 1.77, budget: 350, impressions: 317, reach: 309, ctr: 0.315457, running: true },
+    ] },
+];
+
+/* Money as the cards show it: under $1 in cents, otherwise dollars and cents. */
+const money = (v: number): string => (v < 1 ? `${Math.round(v * 100)}¢` : Number.isInteger(v) ? `$${v.toLocaleString("en-US")}` : `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
+const linkClicks = (c: AdRaw) => Math.round((c.impressions * c.ctr) / 100);
+export const ADS_CHECK = ADS_RAW; // read by the render check against the exports
+
+const ADS = {
+  kicker: "Facebook and Instagram",
+  title: "Ads in 2026",
+  lede: "6 campaigns this year: 2 for NYC Dental Smiles in the summer, and 4 for NYC Smile Pass from August on. Read December 11, 2026, so the December offer is included. The same in every view.",
+  top: Math.max(...ADS_RAW.flatMap((b) => b.campaigns.map(linkClicks))),
+  brands: ADS_RAW.map((b) => {
+    const clicks = b.campaigns.reduce((s, c) => s + linkClicks(c), 0);
+    const spent = b.campaigns.reduce((s, c) => s + c.spent, 0);
+    const shown = b.campaigns.reduce((s, c) => s + c.impressions, 0);
+    return {
+      brand: b.brand, period: b.period, lede: b.lede,
+      clicks: clicks.toLocaleString("en-US"),
+      stats: [
+        { v: money(spent), k: "spent" },
+        { v: money(spent / clicks), k: "a link click" },
+        { v: short(shown), k: "times shown" },
+      ],
+      campaigns: b.campaigns.map((c) => {
+        const n = linkClicks(c);
+        const parts = c.running
+          ? [`${money(c.spent)} of ${money(c.budget ?? 0)} spent by December 11`, `${short(c.reach)} reached so far`]
+          : [`${money(c.spent)} spent`, `${short(c.reach)} reached`, c.result ? `${c.result.n.toLocaleString("en-US")} ${c.result.k}, ${money(c.result.cost)} each` : `${money(c.spent / n)} a link click`];
+        return { name: c.name, when: c.when, clicks: n, clicksText: n.toLocaleString("en-US"), unit: n === 1 ? "link click" : "link clicks", running: !!c.running, detail: parts.join("  ·  ") };
+      }),
+    };
+  }),
+  note: "Link clicks are clicks on an ad’s link. Offer page visits count the clicks where the offer page finished loading. Reach is the number of people who saw a campaign, so it is not added across campaigns.",
+};
+
+const ADS_INTERNAL = [
+  "Source: Ads Manager campaign exports for the NYCDS and Smile Pass ad accounts, reporting January 1 – December 11, 2026, shared by Walter December 11. Link clicks = link click-through rate × impressions (745, 186, 2,241, 1,719, 262 and 1 come out whole). Totals: NYCDS $557.55, 47,252 impressions, 931 link clicks, 59.9¢ each; Smile Pass $1,251.48, 103,721 impressions, 4,223 link clicks, 29.6¢ each. Attribution: Summer Campaign and Reel Leads 7-day click, 1-day view or 1-day engaged-view; July Whitening Promo, First Month Free and the $79 Offer 7-day click or 1-day view; Reel Engagement/Follows 1-day click. No start dates in the exports, so the section is the same in every view and runs to December 11.",
+  "Results: offer page visits are Ads Manager landing page views (July Whitening Promo 596 at $0.524, First Month Free 1,604 at $0.468); Reel Engagement/Follows counts Instagram profile visits (336 at $0.297). Summer Campaign 2026 and Reel Leads Fall 2026 record no result, so their rows give the cost a link click. A leads campaign with 1,719 link clicks and no leads recorded is worth checking in Ads Manager (lead form or pixel event) before this goes out. Export names shown as: Reel Leads Fall 2026 → Reel campaign, Reel Engagement/Follows Fall 2026 → Reel for follows, Smile Pass December 2026 - $79 Offer → $79 Offer.",
+  "Overlap with what is left out: both NYCDS campaigns end inside the Facebook stretch of June 22 – July 31 (Summer Campaign July 1, July Whitening Promo July 31), so they are the likely source of its views and of GA4’s 181 ad-tagged visits (ig / paid 116, fb / paid 47, an / paid 18). Ads Manager counts 596 offer page visits for the promo alone, far more than 181, so its landing page is probably outside the GA4-tracked site or its links were not tagged; not checked. Walter, December 11: keep the stretch and the 181 visits left out for now. The client FAQ still says we are confirming the stretch.",
+  "Smile Pass is otherwise out of the review (Walter, Nov 9); its 2 emails and short links stay out. Its Instagram reels of October 1 and September 17 show boosted reach (7,929 and 3,063), close to the 2 reel campaigns’ reach (7,884 and 2,666), so they are most likely the promoted posts; not confirmed. EEC (DDS PC) ran its own July 2026 Whitening Promo ($312.05, 696 link clicks, 404 landing page views); it belongs to the EEC review.",
+];
+
 /* ------------------------------------------------------------ DATA NOTES */
 const NOTES = [
   { title: "Search clicks eased to 135 in November", body: "US clicks ran 45 to 54 a week from September 7 to October 18, 41 and 42 in the last 2 October weeks, then 32, 38, 30 and 26 in the November weeks (all countries 148 for the month, against 208 in October). Appearances rose (7,026 against 5,947), so this is fewer clicks per appearance. Of the 66 fewer clicks, the searches Google lists account for 15 (59 to 44), and the listed name searches for 17 (54 to 37; general listed searches rose 2): the top search, “nyc dental smiles”, drew 18 clicks from 53 appearances in November against 34 from 62 in October, at average position 1.5 against 1.3. The other 51 are in searches Google does not list, so the pull cannot say which. The doctor pages also moved to /doctors/ addresses in October and November (the old /dr- addresses redirect; Dr. Eisdorfer’s and Dr. Giraldo’s go to /ourdoctors/): listed doctor-page clicks were 6 in November, all on the new addresses, against 6 to 10 a month from August. The Google listings (read December 11) show no shift that would explain it: November brought 40 calls from the listings against 47 in October, 170 direction requests against 135 and 48 website clicks against 41, on 3,010 listing views against 3,511. The client text gives the November figure without a cause." },
@@ -1079,18 +1181,20 @@ const DETAIL_PANELS: Panel[] = [
       ["Google listings", "July 2026 onward, for Lenox Hill, Plaza District and Murray Hill"],
       ["What patients mention", "New Google reviews with a written comment"],
       ["New-patient appointments", "Lenox Hill, Plaza District and Upper East Side, every month shown; not compared"],
+      ["Facebook and Instagram ads", "Every NYC Dental Smiles and NYC Smile Pass campaign in 2026, read December 11, 2026; the same in every view"],
     ],
     note: "From the December 7 pull, the December 9 email read and the December 11 Weave, LinkedIn, Google listing and review reads. Google listings: Business Profile Manager’s Performance view, which offers the latest 6 months (July 2026 on); the 5th Avenue listing is unverified and has no figures. LinkedIn: Metricool, from March 20, 2026. Facebook: the December 7 pull without June 22 – July 31 (Walter, December 11). A measure appears in a view only when its source covers every month of it, and is compared only when the earlier window is covered as well. Search Console starts October 7, 2025. GA4 starts October 10, 2025 and its new visitors stop on September 30, 2026, so website measures are out of the 3 windows; the 2026 sources chart covers January to September. Constant Contact has every NYCDS email since November 2024; the review shows November 2025 on (Walter, Nov 10). Weave: phones and texts from July 7–9, 2026 at the 3 Weave locations (Murray Hill is not on Weave), so their rows are 3-month only and the 6 and 12-month cards give July to November; appointments synced from the practice system back to June 2024 but not compared. Google reviews: the total and rating from the homepage reviews widget’s Google sources (Plaza District, Lenox Hill, Murray Hill; December 11), the monthly counts from Weave for Lenox Hill and Plaza District on Google’s dates plus the Murray Hill listing.",
     noteClient: "A measure appears in a view only when its record covers every month, and is compared only when the earlier period is covered too. The website section is the exception: it covers January to September 2026 in every view. Calls, texts and review invitations are recorded from July 2026, when the practice’s phone and texting system began, and Google listing figures go back to July 2026, so the 6 and 12-month views give July to November for them. LinkedIn is recorded from March 20, 2026." },
   { id: "method", title: "How the figures are measured",
     rows: [],
-    note: "Instagram and Facebook: Metricool account timelines summed by day in New York time; responses are interactions (likes, comments, saves, shares) on feed posts and reels on their publish date; engagement rate is interactions ÷ summed daily reach. Short links: Short.io path view, unfiltered (Human clicks), nycdentalsmileteam.short.gy; booking = the 4 Dentrix links and the 5 links of September 8, 2026, by location; website links held out; Smile Pass, DDS-PC and unlisted paths left out. Email: Constant Contact per-send results, rates on delivered, both Smile Pass emails left out. Search: Search Console daily rows filtered to the US, position impression-weighted; searches by name on rule v1-nov3 over the US monthly query lists. Calls, texts, appointments and review invitations: Weave analytics for the 3 Weave locations (Lenox Hill, Plaza District, Upper East Side), read December 11 as monthly aggregates in New York time (no patient details). Google reviews: the total and rating from the homepage reviews widget’s Google sources (Lenox Hill, Plaza District, Murray Hill); the months from Weave for Lenox Hill and Plaza District on Google’s dates, and from the Murray Hill listing; Weave’s Upper East Side listing is not in the widget. Facebook: Metricool page media views by day, June 22 – July 31 left out, compared a day. LinkedIn: Metricool, each post’s impressions and interactions by publish date; followers from the daily timeline. Google listings: Business Profile Performance by listing and month (views on Search and Maps; calls, directions and website clicks). Review topics: the widget feed’s reviews with text, coded by hand. New patients: Weave contact type New Patient, completed.",
-    noteClient: "Instagram figures are summed by day. Responses are likes, comments, saves and shares on pieces published in the period; engagement rate is responses divided by each day’s reach, summed. Facebook views are compared a day, as the period before leaves out June 22 to July 31. LinkedIn views and interactions count each post by the day it was posted. Short links count clicks on each location’s booking links. Email clicks count each person once per email; email rates use delivered emails. Search figures and Google listing figures come from Google. Website visits are sessions, grouped by where each visit came from. Calls, texts and appointments come from the practice’s phone and texting system. Google reviews come from the practice’s Google listings, and what patients mention is read from each new review with a written comment.",
+    note: "Instagram and Facebook: Metricool account timelines summed by day in New York time; responses are interactions (likes, comments, saves, shares) on feed posts and reels on their publish date; engagement rate is interactions ÷ summed daily reach. Short links: Short.io path view, unfiltered (Human clicks), nycdentalsmileteam.short.gy; booking = the 4 Dentrix links and the 5 links of September 8, 2026, by location; website links held out; Smile Pass, DDS-PC and unlisted paths left out. Email: Constant Contact per-send results, rates on delivered, both Smile Pass emails left out. Search: Search Console daily rows filtered to the US, position impression-weighted; searches by name on rule v1-nov3 over the US monthly query lists. Calls, texts, appointments and review invitations: Weave analytics for the 3 Weave locations (Lenox Hill, Plaza District, Upper East Side), read December 11 as monthly aggregates in New York time (no patient details). Google reviews: the total and rating from the homepage reviews widget’s Google sources (Lenox Hill, Plaza District, Murray Hill); the months from Weave for Lenox Hill and Plaza District on Google’s dates, and from the Murray Hill listing; Weave’s Upper East Side listing is not in the widget. Facebook: Metricool page media views by day, June 22 – July 31 left out, compared a day. LinkedIn: Metricool, each post’s impressions and interactions by publish date; followers from the daily timeline. Ads: the Ads Manager campaign exports (NYCDS and Smile Pass ad accounts, January 1 – December 11, 2026); link clicks = link click-through rate × impressions; results and cost per result as Ads Manager reports them. Google listings: Business Profile Performance by listing and month (views on Search and Maps; calls, directions and website clicks). Review topics: the widget feed’s reviews with text, coded by hand. New patients: Weave contact type New Patient, completed.",
+    noteClient: "Instagram figures are summed by day. Responses are likes, comments, saves and shares on pieces published in the period; engagement rate is responses divided by each day’s reach, summed. Facebook views are compared a day, as the period before leaves out June 22 to July 31. LinkedIn views and interactions count each post by the day it was posted. Short links count clicks on each location’s booking links. Email clicks count each person once per email; email rates use delivered emails. Search figures and Google listing figures come from Google. Website visits are sessions, grouped by where each visit came from. Calls, texts and appointments come from the practice’s phone and texting system. Google reviews come from the practice’s Google listings, and what patients mention is read from each new review with a written comment. Ad figures come from Facebook and Instagram’s own reporting for each campaign.",
     faq: [
       { q: "Why do some figures have no comparison?", a: "A figure is compared only when the earlier period is fully covered. Otherwise it shows the date it is recorded or shown from." },
       { q: "Why are appointments not compared?", a: "The practice’s appointment records changed when its phone and texting system began in July 2026, so earlier months do not compare directly. Completed appointments are shown for each period on their own." },
       { q: "Why is Murray Hill not under calls and texts?", a: "Murray Hill is not on the practice’s phone and texting system, which records the calls, texts and appointments shown here. Its Google reviews are included." },
       { q: "Why do Facebook figures leave out June 22 to July 31?", a: "Facebook views in that stretch ran far above any other part of the year, and we are confirming it. So every Facebook figure leaves it out, and the comparison is made a day, as the period before then has fewer days. For the same reason, the website section leaves out 181 visits from June and July." },
+      { q: "What do the ad figures count?", a: "Each campaign’s figures come from Facebook and Instagram’s own reporting. Link clicks are clicks on the ad’s link, and offer page visits count the clicks where the offer page finished loading. Reach is the number of people who saw a campaign, so it is not added across campaigns. The ads section covers every campaign this year and is the same in every view." },
       { q: "What are the Google listings?", a: "The entries Google shows for each office in Search and Maps, with the address, hours, phone number and reviews. They cover Lenox Hill, Plaza District and Murray Hill, and Google’s figures for them go back to July 2026." },
       { q: "How are the topics in reviews counted?", a: "We read each new Google review with a written comment and noted what it mentions, such as the team, a doctor by name or feeling at ease. A review can mention several things. Only the counts are shown." },
       { q: "What counts as a new patient?", a: "A patient the practice’s system marks as new to the practice. The figure counts their completed appointments at Lenox Hill, Plaza District and Upper East Side." },
@@ -1105,6 +1209,28 @@ const DETAIL_PANELS: Panel[] = [
     ] },
 ];
 
+/* --------------------------------------------------------------- SOURCES */
+/* Walter, Dec 11: a source label on every section, so it is clear where each
+   one's figures come from ("it is not clear that this section is Weave"). He
+   chose to name the tools in both builds, which lifts the earlier client-copy
+   ban on Weave, Metricool, Short.io and Search Console for these labels.
+   Website says Google Analytics (GA4 stays out of client copy); ads say
+   Facebook and Instagram Ads Manager (Meta stays out). */
+const SOURCES: Record<string, string> = {
+  instagram: "Metricool, which reads the practice’s Instagram account. Read December 7, 2026.",
+  worked: "Metricool, read December 7, 2026. Each post is shown from Instagram.",
+  social: "Metricool, which reads the Facebook and LinkedIn pages. Read December 7 and 11, 2026.",
+  search: "Google Search Console. Read December 7, 2026.",
+  listings: "Google Business Profile, each office’s listing. Read December 11, 2026.",
+  website: "Google Analytics. Read December 7, 2026.",
+  booking: "Short.io, which counts clicks on each office’s booking link. Since September 8, the links for Lenox Hill, Plaza District and the Upper East Side open Weave online booking. Read December 7, 2026.",
+  email: "Constant Contact. Read December 9, 2026.",
+  phone: "Weave, the practice’s phone, texting and scheduling system. Read December 11, 2026.",
+  reviews: "Google, through the homepage reviews widget (Elfsight) and Weave. Read December 11, 2026.",
+  ads: "Facebook and Instagram Ads Manager, each campaign’s results. Read December 11, 2026.",
+  work: "Figment Creative’s project records.",
+};
+
 /* --------------------------------------------------------------- EXPORT */
 export const RV = {
   client: "NYC Dental Smiles",
@@ -1118,6 +1244,8 @@ export const RV = {
   website: { ...WEBSITE, internal: IS_INTERNAL ? REF_INTERNAL : [] },
   booking: { internal: IS_INTERNAL ? BOOKING_INTERNAL : [] },
   work: { ...WORK, internal: IS_INTERNAL ? WORK.internal : [] },
+  ads: { ...ADS, internal: IS_INTERNAL ? ADS_INTERNAL : [] },
+  sources: SOURCES,
   numbers: {
     lede: "Each measure here with its notes, compared with the equal period before it where that period is covered. Other figures show the date they are recorded or shown from.",
     rows: Object.fromEntries(

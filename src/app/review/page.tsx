@@ -24,7 +24,8 @@ import { MONO } from "./brand";
      09 Recommended on Google            (Dec 11: the homepage widget's total;
                                           months from Weave and the listings;
                                           what patients mention)
-   then the year's website work (Dec 11, on plum), every measure with its
+   then the year's ads (Dec 11: NYC Dental Smiles and NYC Smile Pass, the same
+   in every view), the year's website work (Dec 11, on plum), every measure with its
    notes, and how the review is built. Each
    chapter: a takeaway and a short paragraph for the selected period, a few
    figures, and its monthly charts.
@@ -232,6 +233,12 @@ a { color: inherit; }
 .vc-a.r::after { left: auto; right: 12px; }
 .vc-a.l { transform: translateX(-12px); text-align: left; }
 .vc-a.l::after { left: 12px; }
+/* Event markers (Dec 11): a dashed plum line at the day an event happened, its
+   label stacked one row per marker so neighbors never collide. */
+.vc-m { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1.5px dashed var(--plum); pointer-events: none; }
+.vc-m span { position: absolute; top: var(--y); right: 5px; z-index: 2; white-space: nowrap; font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--plum); background: var(--paper); padding: 1px 5px; border-radius: 3px; }
+.vc-m.lft span { right: auto; left: 5px; }
+.vc-p:has(.vc-c:hover) .vc-m span { opacity: .15; }
 .vc-x { margin-top: 8px; }
 .vc-x span { text-align: center; font-size: 12px; color: var(--muted); line-height: 1.25; white-space: nowrap; }
 .vc-x small { display: block; font-size: 11px; color: var(--muted); }
@@ -301,6 +308,46 @@ a { color: inherit; }
 @media print { .wkx { background: #fff; color: var(--ink); } .wkx-t, .wkx-c li, .wkx-c h3, .wkx-l, .wkx-k { color: var(--ink); } .wkx-n { display: none; } .wkx-c h3 { border-top-color: var(--plum); } }
 
 /* ---------- what worked ---------- */
+/* ---------- source label (Dec 11): which tool each section's figures come from ---------- */
+.src { display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.55; color: var(--muted); margin: -4px 0 20px; max-width: 56ch; }
+.src b { flex: none; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--plum); border: 1px solid var(--cmp); border-radius: 20px; padding: 1px 9px 0; position: relative; top: -1px; }
+.sec-head .src { margin: 16px 0 0; }
+.wkx .src { color: rgba(255,255,255,.85); margin: 14px 0 0; }
+.wkx .src b { color: #fff; border-color: rgba(255,255,255,.55); }
+
+/* ---------- ads: 2 brands side by side; every campaign's link clicks on one scale ---------- */
+.adx-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+.adx-b { padding: 36px 48px 0 0; min-width: 0; }
+.adx-b + .adx-b { padding: 36px 0 0 48px; border-left: 1px solid var(--rule); }
+.adx-h { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
+.adx-h h3 { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--plum); }
+.adx-h span { font-size: 14px; color: var(--muted); }
+.adx-big { display: block; font-size: clamp(56px, 6vw, 84px); font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--ink); margin-top: 28px; font-variant-numeric: proportional-nums lining-nums; }
+.adx-l { display: block; font-size: 17px; color: var(--body); margin-top: 10px; }
+.adx-s { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 26px 0 8px; padding: 16px 0; border-top: 1px solid var(--rule-soft); border-bottom: 1px solid var(--rule-soft); }
+.adx-s b { display: block; font-size: 22px; font-weight: 800; line-height: 1.2; color: var(--ink); font-variant-numeric: tabular-nums; }
+.adx-s span { font-size: 14px; color: var(--muted); }
+.adx-c { list-style: none; }
+.adx-r { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: end; padding: 20px 0; border-bottom: 1px solid var(--rule-soft); }
+.adx-r:last-child { border-bottom: none; }
+.adx-n b { display: flex; align-items: baseline; gap: 10px; font-size: 17px; font-weight: 800; color: var(--ink); }
+.adx-n span { display: block; font-size: 14px; line-height: 1.5; color: var(--muted); margin-top: 2px; }
+.adx-p { font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--plum); border: 1px solid var(--cmp); border-radius: 20px; padding: 0 8px; }
+.adx-v { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.adx-v b { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; color: var(--ink); }
+.adx-v small { font-size: 13px; color: var(--muted); }
+.adx-t { grid-column: 1 / -1; display: block; height: 10px; }
+.adx-t i { display: block; height: 100%; min-width: 3px; background: var(--sel); border-radius: 0 4px 4px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.adx-r.run .adx-t i { background: var(--ctx); }
+.adx-d { grid-column: 1 / -1; font-size: 14.5px; line-height: 1.55; color: var(--body); }
+.adx-note { font-size: 14px; line-height: 1.6; color: var(--muted); margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); max-width: 86ch; }
+@media (max-width: 900px) {
+  .adx-g { grid-template-columns: 1fr; }
+  .adx-b, .adx-b + .adx-b { padding: 32px 0 0; border-left: none; }
+  .adx-b + .adx-b { margin-top: 28px; border-top: 1px solid var(--rule); }
+}
+@media print { .adx-b { break-inside: avoid; } }
+
 .sec { padding: 80px 0; scroll-margin-top: 84px; }
 .sec-wash { background: var(--wash); }
 .sec-head { max-width: 62ch; margin-bottom: 36px; }
@@ -510,7 +557,7 @@ function Key({ charts }: { charts: Chart[] }) {
    points, so the brackets always add up to the bars. */
 function MonthChart({ c }: { c: Chart }) {
   const n = c.points.length;
-  const top = Math.max(1, ...c.points.map((p) => p.v)) * (c.ann || c.band ? 1.18 : 1);
+  const top = Math.max(1, ...c.points.map((p) => p.v)) * (c.marks ? 1.42 : c.ann || c.band ? 1.18 : 1);
   const { max, step } = niceMax(top);
   const h = (v: number) => `${((v / max) * 100).toFixed(2)}%`;
   const ticks: number[] = [];
@@ -555,6 +602,17 @@ function MonthChart({ c }: { c: Chart }) {
           {band && band.a >= 0 && band.b >= 0 ? (
             <div className={`vc-band${(band.a + band.b) / 2 > n / 2 ? " r" : ""}`} style={{ left: `${(band.a / n) * 100}%`, width: `${((band.b - band.a + 1) / n) * 100}%` }}><span>{c.band!.text}</span></div>
           ) : null}
+          {(c.marks ?? []).map((mk, k) => {
+            const i = at(mk.d.slice(0, 7));
+            if (i < 0) return null;
+            const [y, mo, dd] = mk.d.split("-").map(Number);
+            const x = (i + (dd - 1) / new Date(y, mo, 0).getDate()) / n;
+            return (
+              <div key={mk.d} className={`vc-m${x < 0.5 ? " lft" : ""}`} style={{ left: `${(x * 100).toFixed(2)}%`, "--y": `${(c.band ? 24 : 0) + k * 22}px` } as React.CSSProperties}>
+                <span>{mk.text}</span>
+              </div>
+            );
+          })}
           <div className="vc-row vc-cols" style={{ "--n": n } as React.CSSProperties}>
             {c.points.map((p, i) => (
               <div key={p.m} className={`vc-c ${cls(p.m)}${p.v === 0 ? " z" : ""}${edge(i)}`} style={{ "--h": h(p.v) } as React.CSSProperties}>
@@ -657,6 +715,12 @@ function ChapterHead({ ch, title }: { ch: { id: string; n: string }; title: stri
   return <h2 className="ch-k" id={`${ch.id}-t`}><span className="ch-n">{ch.n}</span>{title}</h2>;
 }
 
+/* Where a section's figures come from (Walter, Dec 11). */
+function Src({ id }: { id: string }) {
+  const s = RV.sources[id];
+  return s ? <p className="src"><b>Source</b><span>{s}</span></p> : null;
+}
+
 const TITLES: Record<string, string> = {
   instagram: "Seen on Instagram",
   social: "Seen on Facebook and LinkedIn",
@@ -675,6 +739,7 @@ function ChapterSection({ ch, wash, children }: { ch: Chapter; wash?: boolean; c
       <div className="wrap ch-grid">
         <div className="ch-text">
           <ChapterHead ch={ch} title={TITLES[ch.id]} />
+          <Src id={ch.id} />
           <PerWin render={(w) => (
             <>
               <h3 className="ch-t">{ch.text[w.id].h}</h3>
@@ -787,6 +852,7 @@ function Referrers() {
 export default function ReviewPage() {
   const [ig, social, search, listings, booking, email, phone, reviews] = ["instagram", "social", "search", "listings", "booking", "email", "phone", "reviews"].map((id) => RV.chapters.find((c) => c.id === id)!);
   const K = RV.work;
+  const A = RV.ads;
   const W = RV.website;
   return (
     <div className="rv">
@@ -859,6 +925,7 @@ export default function ReviewPage() {
               <p className="sec-k">Seen on Instagram</p>
               <h2 className="sec-t" id="worked-t">What worked</h2>
               <p className="sec-lede">{RV.worked.lede}</p>
+              <Src id="worked" />
             </div>
             <div className="wk">
               <IgFrame url={RV.worked.hero.url} title={RV.worked.hero.title} />
@@ -916,6 +983,7 @@ export default function ReviewPage() {
           <div className="wrap ch-grid">
             <div className="ch-text">
               <ChapterHead ch={W} title={TITLES.website} />
+              <Src id="website" />
               <h3 className="ch-t">{W.h}</h3>
               <p className="ch-b">{W.b}</p>
               <Figures cards={W.cards} />
@@ -938,6 +1006,42 @@ export default function ReviewPage() {
         <ChapterSection ch={phone} />
         <ChapterSection ch={reviews} wash />
 
+        <section id="ads" className="sec adx" aria-labelledby="ads-t">
+          <div className="wrap">
+            <div className="sec-head">
+              <p className="sec-k">{A.kicker}</p>
+              <h2 className="sec-t" id="ads-t">{A.title}</h2>
+              <p className="sec-lede">{A.lede}</p>
+              <Src id="ads" />
+            </div>
+            <div className="adx-g">
+              {A.brands.map((b) => (
+                <div className="adx-b" key={b.brand}>
+                  <div className="adx-h"><h3>{b.brand}</h3><span>{b.period}</span></div>
+                  <p><span className="adx-big">{b.clicks}</span><span className="adx-l">{b.lede}</span></p>
+                  <div className="adx-s">
+                    {b.stats.map((s) => <div key={s.k}><b>{s.v}</b><span>{s.k}</span></div>)}
+                  </div>
+                  <ul className="adx-c" aria-label={`${b.brand} campaigns`}>
+                    {b.campaigns.map((c) => (
+                      <li className={`adx-r${c.running ? " run" : ""}`} key={c.name}>
+                        <div className="adx-n"><b>{c.name}{c.running ? <i className="adx-p">Running</i> : null}</b><span>{c.when}</span></div>
+                        <div className="adx-v"><b>{c.clicksText}</b><small>{c.unit}</small></div>
+                        <span className="adx-t" aria-hidden="true"><i style={{ width: `${((c.clicks / A.top) * 100).toFixed(2)}%` }} /></span>
+                        <p className="adx-d">{c.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="adx-note">{A.note}</p>
+            {IS_INTERNAL && A.internal.length ? (
+              <div className="ch-int"><h4>Internal</h4>{A.internal.map((p) => <p key={p}>{p}</p>)}</div>
+            ) : null}
+          </div>
+        </section>
+
         <section id="work" className="wkx" aria-labelledby="work-t">
           <div className="wrap">
             <div className="wkx-head">
@@ -945,6 +1049,7 @@ export default function ReviewPage() {
                 <p className="wkx-k">{K.kicker}</p>
                 <h2 className="wkx-t" id="work-t">{K.title}</h2>
                 <p className="wkx-l">{K.lede}</p>
+                <Src id="work" />
               </div>
               <span className="wkx-n" aria-hidden="true">{K.groups.reduce((n, g) => n + g.items.length, 0)}</span>
             </div>
