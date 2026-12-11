@@ -62,7 +62,33 @@
      comparison in every window (3 months included). What ran then is with
      Walter; Facebook returns once that is settled. The figures are in NOTES.
 
-   SOURCES — read Dec 7 and Dec 9, 2026:
+   WEAVE (Walter, Dec 11: "add all of the key data from weave") — the
+     practice's phone, texting and scheduling system, read Dec 11, 2026 in
+     the logged-in app as monthly aggregates (no patient details). It covers
+     Lenox Hill, Plaza District and Upper East Side; Murray Hill is not on it.
+     Calls and texts start July 7–9, 2026, so their table rows are in the
+     3-month view only; the 6 and 12-month chapter cards give July to
+     November, labeled. Appointments (synced from the practice system) cover
+     every month but are not compared: statuses changed at go-live and 2
+     doctors retired in 2026 (see NOTES). The client text never names Weave ("the
+     practice's phone and texting system"). Missed calls, no-shows and
+     booking-request outcomes stay internal. Murray Hill's booking form keeps
+     no record of its own (emails only); its count for the year is pending.
+     Files: claude/nycds/weave-2026-12-11/ in the project.
+
+   GOOGLE REVIEWS (Walter, Dec 11: "the widget on the NYCDS homepage is the
+     authoritative place to get the total number of reviews") — the total and
+     rating are the homepage Elfsight widget's Google sources, read Dec 11:
+     Plaza District 307 (5.0), Lenox Hill 60 (5.0), Murray Hill 7 (3.9) = 374,
+     weighted 4.98, shown as 5.0. New reviews by month cover the same 3
+     listings: Weave for Lenox Hill and Plaza District (it also counts reviews
+     with no text, which the widget feed leaves out), on Google's dates (1
+     Plaza District review is July 30 on Google and August in Weave), plus
+     Murray Hill's 3 from July 2026 (its other 4 are about 3 years old).
+     Weave's Upper East Side listing is not in the widget (5 reviews, March to
+     May 2025, none in the year). Compared at 3 and 6 months.
+
+   SOURCES — read Dec 7, Dec 9 and Dec 11, 2026:
      scripts/review-pull.mjs --client nycds → pulls/review/nycds/2026-11.json
        (md5 05b67a52…, read Dec 7, 219 requests, self-check 13 of 14 against
        the ledgers, the 14th GA4 new visitors 3 against 1; Search and GA4 US
@@ -102,6 +128,8 @@ export const ALL_SECTIONS: SectionDef[] = [
   { id: "website", label: "Website" },
   { id: "booking", label: "Booking" },
   { id: "email", label: "Email" },
+  { id: "phone", label: "Calls" },
+  { id: "reviews", label: "Reviews" },
   { id: "numbers", label: "All numbers" },
   { id: "notes", label: "Data notes", internalOnly: true },
   { id: "detail", label: "About" },
@@ -178,6 +206,7 @@ const JOURNEY: Record<WinId, Step[]> = {
     WEB_STEP,
     { href: "#booking", step: "Clicked to book", label: "Booking link clicks", v: "1,025", sub: "619 of them on the new links" },
     { href: "#email", step: "Kept in touch", label: "Email clicks", v: "125", sub: "Against 118, on 58% more deliveries" },
+    { href: "#reviews", step: "Recommended", label: "New Google reviews", v: "15", sub: "Against 13" },
   ],
   "6m": [
     { href: "#instagram", step: "Seen", label: "Instagram views", v: short(86516), sub: `Against ${short(55399)}` },
@@ -185,6 +214,7 @@ const JOURNEY: Record<WinId, Step[]> = {
     WEB_STEP,
     { href: "#booking", step: "Clicked to book", label: "Booking link clicks", v: "1,591", sub: "619 of them on the new links" },
     { href: "#email", step: "Kept in touch", label: "Email clicks", v: "243", sub: "Against 66, on more than twice the deliveries" },
+    { href: "#reviews", step: "Recommended", label: "New Google reviews", v: "28", sub: "After none from December to May" },
   ],
   "12m": [
     { href: "#instagram", step: "Seen", label: "Instagram views", v: short(141915), sub: "With 2,911 responses" },
@@ -192,14 +222,15 @@ const JOURNEY: Record<WinId, Step[]> = {
     WEB_STEP,
     { href: "#booking", step: "Clicked to book", label: "Booking link clicks", v: "2,455", sub: "619 of them on the new links" },
     { href: "#email", step: "Kept in touch", label: "Email clicks", v: "309", sub: `From ${short(32560)} deliveries` },
+    { href: "#reviews", step: "Recommended", label: "New Google reviews", v: "28", sub: "374 by December 11, rated 5.0" },
   ],
 };
 
 /* --------------------------------------------------------------- THE BRIEF */
 const BRIEF = [
   { role: "The windows", text: "Each view ends November 30, 2026. 3 months is September to November, 6 months is June to November, and 12 months is December 2025 to November 2026. The review moves forward each month." },
-  { role: "The comparison", text: "Each figure is compared with the equal period before it. Where that period has no full record, the figure stands alone with its start date. Email is shown from November 2025, so it is compared at 3 and 6 months only." },
-  { role: "What is left out", text: "Website visits are shown for January to September 2026 while visit tracking from October on is confirmed. Facebook page figures, and 181 website visits from June and July, are left out while we confirm a stretch from June 22 to July 31, 2026." },
+  { role: "The comparison", text: "Each figure is compared with the equal period before it. Where that period has no full record, the figure stands alone with its start date. Email is shown from November 2025, so it is compared at 3 and 6 months only. The 12-month view gives each figure on its own. Calls, texts and review invitations are recorded from July 2026, and appointments are not compared, as the practice’s appointment records changed that month." },
+  { role: "What is left out", text: "Website visits are shown for January to September 2026 while visit tracking from October on is confirmed. Facebook page figures, and 181 website visits from June and July, are left out while we confirm a stretch from June 22 to July 31, 2026. Calls, texts and appointments cover Lenox Hill, Plaza District and Upper East Side; Murray Hill is not on the practice’s phone and texting system. Google reviews cover the practice’s listings for Lenox Hill, Plaza District and Murray Hill." },
 ];
 
 /* -------------------------------------------------------------- THE NUMBERS */
@@ -219,6 +250,19 @@ const SHORTIO_INT = "Short.io unfiltered path view (Human clicks), as the weekly
 const EMAIL_FROM = "Shown from November 2025";
 const EMAIL_12M_INT = "Not compared: the email view starts November 2025 (Walter, Nov 10), and the year before would reach into 2024. December 2024 – November 2025 read 22,939 delivered and 464 clicks, 353 of them on the October 14, 2025 new-website email.";
 const SMILE_OUT = "Both Smile Pass emails are left out: the July 15 announcement (729 delivered, 7 clicks) and the November 30 intro offer (12 delivered).";
+/* Weave (Dec 11). The client text says "the practice's phone and texting system". */
+const LOC3 = "Lenox Hill, Plaza District and Upper East Side";
+const WEAVE_FROM = "Recorded from July 2026";
+const WEAVE_INT = "Weave analytics, read December 11 in the logged-in app (monthly aggregates).";
+const CALLS_DEF = `Calls to ${LOC3} answered by the practice’s team. Murray Hill is not on the practice’s phone and texting system.`;
+const APPT_DEF = `Appointments completed at ${LOC3}, from the practice’s schedule.`;
+const APPT_NOT = "Not compared with earlier periods, as the practice’s appointment records changed in July 2026.";
+const APPT_INT = "Weave appointment analytics (past appointments, synced from the practice system), read December 11.";
+const REV_LOC = "Lenox Hill, Plaza District and Murray Hill";
+const REV_DEF = `Reviews posted on the practice’s Google listings for ${REV_LOC}.`;
+const INV_FROM = "Sent from July 2026";
+const INV_DEF = "Texts inviting patients to leave a review, sent by the practice’s texting system for Lenox Hill, Plaza District and Upper East Side.";
+const INV_INT_JN = "July 144, August 286, September 262, October 270, November 338; 66 clicked.";
 
 const NUMBERS: Record<WinId, Row[]> = {
   "3m": [
@@ -261,6 +305,24 @@ const NUMBERS: Record<WinId, Row[]> = {
     { group: "Email", k: "Confirmed open rate", v: "10.33%", prior: "11.04%", c: "−0.71 points",
       note: `${CONF_DEF}: 1,381 against 935. June to August included the July whitening promotion, at 11.5%. All opens, including mail apps that load images on their own: 7,271, 54.4%.`,
       noteInternal: "5,890 of the 7,271 all opens are proxy." },
+    { group: "Phone and text", k: "Calls answered", v: "2,684", na: WEAVE_FROM,
+      note: `${CALLS_DEF} September 874, October 903, November 907.`,
+      noteInternal: `${WEAVE_INT} 3,621 incoming: 516 missed and 421 abandoned (the caller hung up first), so 74.1% answered; by month 76.5%, 74.1%, 72.0% (July 63.7%, August 74.0%). Lenox Hill 1,616 of 2,105, Plaza District 718 of 1,059, Upper East Side 350 of 457. Outgoing calls 2,982. Not compared: phones started July 7–9, 2026, so June to August is not covered.` },
+    { group: "Phone and text", k: "Texts from patients", v: "4,263", na: WEAVE_FROM,
+      note: "Texts received by the 3 locations: September 1,315, October 1,308, November 1,640.",
+      noteInternal: "Weave messaging analytics. Texts sent 13,247: staff messages 4,605, appointment reminders 3,571, bulk texts 2,523 (119 in September, 2,404 in November), confirmations 1,011, review invitations 881, missed-call texts 442, messaging preferences 126, recall 86, schedule quick-fill 2. November’s 1,640 texts received came in the month of the 2,404-text bulk send (messaging-preference texts 93, against 13 in October), so some are replies to it." },
+    { group: "Phone and text", k: "Appointment reminders sent", v: "3,571", na: WEAVE_FROM,
+      note: "Reminder texts sent automatically before appointments.",
+      noteInternal: "Weave category appointments-reminders: September 1,228, October 1,202, November 1,141. Weave attributes 1,817 completed appointments to reminders (vendor-defined, from the December 9 read; not quoted)." },
+    { group: "Appointments", k: "Appointments completed", v: "1,645", na: "Not compared: records changed in July 2026",
+      note: `${APPT_DEF} September 553, October 564, November 528. ${APPT_NOT}`,
+      noteInternal: `${APPT_INT} 1,645 against 1,665 for June to August (−1.2%); no-shows 109 against 88, cancellations 363 against 234. Kept uncompared: statuses changed when Weave went live in July (no-shows ran 6 to 22 a month before July and 30 to 44 after), and Dr. Eisdorfer and Dr. Giraldo retired in 2026. Lenox Hill 872, Plaza District 453, Upper East Side 320.` },
+    { group: "Google reviews", k: "New Google reviews", v: "15", prior: "13", c: "+15.4%",
+      note: `${REV_DEF} Lenox Hill received 11 and Plaza District 4.`,
+      noteInternal: "By month, on Google’s dates (Weave for Lenox Hill and Plaza District, the Murray Hill listing for Murray Hill; read December 11): June 1 (Plaza District), July 6 (Murray Hill 3), August 6, September 3, October 6, November 6. Weave files 1 Plaza District review in August that Google dates July 30. Upper East Side recorded 11 private feedback responses and no Google reviews in these 3 months. December 1–9 on the homepage widget: 8 more (Lenox Hill 5, Plaza District 3)." },
+    { group: "Google reviews", k: "Review invitations sent", v: "870", na: INV_FROM,
+      note: INV_DEF,
+      noteInternal: `Weave reviews analytics: Lenox Hill 453, Plaza District 249, Upper East Side 168; 43 clicked (4.9%). Messaging analytics counts 881 review-request texts. Recorded from July 2026 like calls and texts, so the 6 and 12-month views give July to November on the chapter card: ${INV_INT_JN}` },
   ],
   "6m": [
     { group: "Instagram", k: "Views", v: short(86516), prior: short(55399), c: "+56.2%",
@@ -296,6 +358,12 @@ const NUMBERS: Record<WinId, Row[]> = {
     { group: "Search", k: "Search click rate", v: "1.70%", prior: "3.25%", c: "−1.55 points",
       note: "Clicks as a share of appearances. The general searches from March to July added many appearances with few clicks.",
       noteInternal: "Average position 43.57 against 29.52." },
+    { group: "Appointments", k: "Appointments completed", v: "3,310", na: "Not compared: records changed in July 2026",
+      note: `${APPT_DEF} ${APPT_NOT}`,
+      noteInternal: `${APPT_INT} 3,310 against 3,560 for December to May (−7.0%); no-shows 197 against 88, cancellations 597 against 371. Kept uncompared for the reasons in the 3-month note.` },
+    { group: "Google reviews", k: "New Google reviews", v: "28", prior: "0", c: "+28 reviews",
+      note: `${REV_DEF} Lenox Hill received 19, Plaza District 6 and Murray Hill 3. None came in from December 2025 to May 2026.`,
+      noteInternal: "Weave’s review history accounts for Lenox Hill 60 of 60 and Plaza District 305 of 308; the homepage widget’s feed (5-star reviews with text) has none from July 2025 to May 2026 either, and Murray Hill’s listing has 3 from July 2026 and 4 from about 3 years ago, so the December to May zero holds. The year before had a run at Lenox Hill: 35 from March to June 2025." },
   ],
   "12m": [
     { group: "Short links", k: "Booking link clicks", v: "2,455", na: "Recorded from September 2025",
@@ -323,6 +391,12 @@ const NUMBERS: Record<WinId, Row[]> = {
       note: `${CLICKS_DEF} October brought 73, the most of any month in the year. The August 1 summer promotion drew 52, and the July whitening promotion 50.` },
     { group: "Email", k: "Email click rate", v: "0.95%", na: EMAIL_FROM,
       note: "Clicks as a share of delivered emails." },
+    { group: "Appointments", k: "Appointments completed", v: "6,870", na: "Not compared: records changed in July 2026",
+      note: `${APPT_DEF} ${APPT_NOT}`,
+      noteInternal: `${APPT_INT} December 2024 – November 2025 read 7,956 on December 9 (−13.7%); kept uncompared for the reasons in the 3-month note.` },
+    { group: "Google reviews", k: "New Google reviews", v: "28", na: "The 12-month view is not compared",
+      note: `${REV_DEF} All 28 came in from June on.`,
+      noteInternal: "The year before (December 2024 – November 2025) had 42 on these 3 listings: Lenox Hill 35 from March to June 2025, Plaza District 7, Murray Hill none (Weave’s Upper East Side listing, which the homepage widget does not show, had 5 more). Not compared, as the 12-month view compares nothing this edition; the client view gives the year on its own." },
   ],
 };
 
@@ -375,6 +449,16 @@ const CHARTS_ALL: (Chart & { internalOnly?: boolean })[] = [
     points: months("2024-12", [40, 62, 79, 30, 29, 26, 75, 69, 32, 450, 722, 126, 477, 305, 571, 781, 1518, 1068, 10929, 9722, 1370, 696, 992, 705]),
     band: { from: "2026-06", to: "2026-07", text: "June 22 – July 31" },
     note: "Every month since December 2024. June and July 2026 include the stretch from June 22 to July 31." },
+  { id: "c-calls", title: "Calls answered", unit: "calls", priorIn: [],
+    points: months("2026-07", [423, 821, 874, 903, 907]),
+    note: "By month, from July 2026, when the practice’s phone and texting system began. July is a partial month." },
+  { id: "c-texts", title: "Texts from patients", unit: "texts", priorIn: [],
+    points: months("2026-07", [179, 1124, 1315, 1308, 1640]),
+    note: "Texts received, by month, from July 2026." },
+  { id: "c-reviews", title: "New Google reviews", unit: "reviews", priorIn: ["3m", "6m"],
+    points: months("2025-12", [0, 0, 0, 0, 0, 0, 1, 6, 6, 3, 6, 6]),
+    ann: [{ m: "2026-07", text: "Invitations begin" }],
+    note: `${REV_LOC}, by month, from December 2025.` },
 ];
 const CHART = (id: string) => CHARTS_ALL.find((c) => c.id === id) as Chart;
 
@@ -514,6 +598,10 @@ const card = (w: WinId, group: string, k: string, label?: string): Card => {
 };
 const NEW_LINK_CARD: Card = { k: "On the new links", v: "619", na: "From September 8, 2026" };
 const BEST_MONTH_CARD: Card = { k: "Best month", v: "362", na: "September 2026" };
+const SINCE_JULY_CALLS: Card = { k: "Calls answered", v: "3,928", na: "July to November 2026" };
+const SINCE_JULY_TEXTS: Card = { k: "Texts from patients", v: "5,566", na: "July to November 2026" };
+const RATING_CARD: Card = { k: "Google reviews to date", v: "374", na: "As of December 11, 2026, rated 5.0" };
+const SINCE_JULY_INV: Card = { k: "Invitations sent", v: "1,300", na: "July to November 2026" };
 
 type Text = { h: string; b: string };
 export type Chapter = { id: string; n: string; step: string; title: string; text: Record<WinId, Text>; cards: Record<WinId, Card[]>; charts: Chart[]; after?: string[]; queries?: Record<WinId, { rows: Query[]; note: string }> };
@@ -574,6 +662,41 @@ const CHAPTERS: Chapter[] = [
     },
     cards: Object.fromEntries((["3m", "6m", "12m"] as WinId[]).map((w) => [w, [card(w, "Email", "Email clicks", "Clicks"), card(w, "Email", "Emails delivered", "Delivered"), card(w, "Email", "Email click rate", "Click rate")]])) as Record<WinId, Card[]>,
     charts: [CHART("c-mail"), CHART("c-deliv")] },
+  /* Calls and texts start in July 2026, so the 6 and 12-month cards give July
+     to November, labeled, and the table rows are in the 3-month view only. */
+  { id: "phone", n: "06", step: "Answered", title: "Calls and texts",
+    text: {
+      "3m": { h: "The team answered 2,684 calls over the 3 months.",
+        b: `Patients also sent 4,263 texts, and the practice sent 3,571 appointment reminders. Patients completed 1,645 appointments at ${LOC3}. Calls and texts are recorded from July 2026, when the practice’s phone and texting system began.` },
+      "6m": { h: "3,928 calls answered since the phone and texting system began in July.",
+        b: `From July to November patients sent 5,566 texts, and the practice sent 4,665 appointment reminders. Patients completed 3,310 appointments at ${LOC3} over the 6 months.` },
+      "12m": { h: "Patients completed 6,870 appointments over the year.",
+        b: `They were at ${LOC3}. The practice’s phone and texting system began in July 2026. From July to November the team answered 3,928 calls, patients sent 5,566 texts, and the practice sent 4,665 appointment reminders.` },
+    },
+    cards: {
+      "3m": [card("3m", "Phone and text", "Calls answered"), card("3m", "Phone and text", "Texts from patients"), card("3m", "Appointments", "Appointments completed"), card("3m", "Phone and text", "Appointment reminders sent", "Reminders sent")],
+      "6m": [SINCE_JULY_CALLS, SINCE_JULY_TEXTS, card("6m", "Appointments", "Appointments completed")],
+      "12m": [card("12m", "Appointments", "Appointments completed"), SINCE_JULY_CALLS, SINCE_JULY_TEXTS],
+    },
+    charts: [CHART("c-calls"), CHART("c-texts")] },
+  { id: "reviews", n: "07", step: "Recommended", title: "Google reviews",
+    text: {
+      "3m": { h: "15 new Google reviews, up from 13 for June to August.",
+        b: "Lenox Hill received 11 and Plaza District 4. The practice’s texting system sent 870 review invitations over the 3 months. On December 11, the practice’s Google listings for Lenox Hill, Plaza District and Murray Hill held 374 reviews, rated 5.0." },
+      "6m": { h: "28 new Google reviews from June to November, after none from December to May.",
+        b: "Lenox Hill received 19, Plaza District 6 and Murray Hill 3. From July to November, the practice’s texting system sent 1,300 review invitations. On December 11, the practice’s Google listings for Lenox Hill, Plaza District and Murray Hill held 374 reviews, rated 5.0." },
+      "12m": { h: "28 new Google reviews over the year, all from June on.",
+        b: "From July to November, the practice’s texting system sent 1,300 review invitations. On December 11, the practice’s Google listings for Lenox Hill, Plaza District and Murray Hill held 374 reviews, rated 5.0." },
+    },
+    cards: Object.fromEntries((["3m", "6m", "12m"] as WinId[]).map((w) => [w, [card(w, "Google reviews", "New Google reviews"), w === "3m" ? card(w, "Google reviews", "Review invitations sent", "Invitations sent") : SINCE_JULY_INV, RATING_CARD]])) as Record<WinId, Card[]>,
+    charts: [CHART("c-reviews")] },
+];
+
+/* Internal paragraphs under the booking chapter (Weave requests, Murray Hill's form). */
+const BOOKING_INTERNAL = [
+  "Online booking requests (Weave Request History, read December 11; counts only): 15 in all, for appointments from September 2 to December 16, against 497 clicks on the 4 Weave booking links from September to November (Lenox Hill 151, Plaza District 139, Upper East Side 125, all locations 82). Lenox Hill 8: 4 accepted, 3 dismissed, 1 rejected. Plaza District 6: all dismissed, on December 1–2. Upper East Side 1: pending since its October 27 appointment date, never reviewed. Weave records no source for any of them.",
+  "The Upper East Side and all-locations links open Weave booking id 646d6584…, which is the practice’s Weave organization (the page where a patient picks a location), not a missing location. That answers the December 9 question.",
+  "Murray Hill’s booking form (the site’s booking page and popup, nyc-dental-smiles-booking on Vercel) keeps no record: each request is an email through Resend to appointments@nycdentalsmile.com. Resend keeps 30 days (1 request, November 13, and no sends at all since) and Vercel 24 hours, so the year can only be counted from that inbox; asked of Walter on December 11. For scale, the Murray Hill booking link drew 122 clicks from September to November, and clicks that open the popup on the site never reach the link. 2 parts of the form can drop a real request while showing success: the hidden website field (a password manager could fill it) and the 3-second timing check, which compares the visitor’s clock with the server’s.",
 ];
 
 /* The website chapter (03) is the same in every view: January to September
@@ -600,6 +723,10 @@ const NOTES = [
   { title: "Instagram history", body: "Metricool’s account timelines start August 23, 2025; interactions from June 20, 2025 come from its imported post history; the follower count starts June 17, 2026 and daily gains and losses January 2026. So 12-month views and responses stand alone, and net followers compare only at 3 months." },
   { title: "Email: what counts as NYCDS", body: "Every Constant Contact sender other than EEC’s, less both Smile Pass emails (Smile Pass is out of the review): the July 15 NYC Smile Pass announcement and the November 30 Smile Pass Intro Offer (12 delivered, sent as NYC Smile Pass). 49 sends since November 2024. That includes the small event lists (White Party, Manhattan Magazine, Dr. Eisdorfer’s party). The 2 Oral Genome emails are sent as “Edgard El Chaar, DDS, PC” and are counted in the EEC review, not here. No NYCDS email went out between December 24, 2024 and October 14, 2025, and none in November 2026 after November 5 (the Thanksgiving email is still a draft). Constant Contact keeps revising recent emails a little: October 19 read 40 clicks on November 9 and 41 now, October 28 30 and 32, November 5 3,532 delivered and 28 clicks, now 3,526 and 33." },
   { title: "Short links count Human clicks here, all clicks in EEC", body: "This review uses the NYCDS weekly basis (Short.io’s unfiltered path view, which equals the dashboard’s Human clicks). The EEC review counts all clicks. The 2 reviews’ short-link figures are not on the same basis (open decision 3 in the NYCDS handoff)." },
+  { title: "Weave: what the calls, texts and appointments cover", body: "Read December 11, 2026 in Walter’s logged-in Weave through Weave’s analytics endpoints, as monthly aggregates; no patient details copied. 3 locations: Lenox Hill, Plaza District, Upper East Side (Murray Hill is not on Weave). Phones and texts start July 7–9, 2026, so their rows are in the 3-month view only, with July to November on the 6 and 12-month chapter cards; they first compare in the edition ending January 2027 (November to January against August to October, as July is a partial month). Each month’s locations add up to the total, incoming calls equal answered + missed + abandoned, texts sent equal the sum of their categories, and appointment statuses (completed + cancelled + no-show) equal the total. September to November matches the December 9 read for calls, appointments and reviews; texts moved by up to 2 (October 1,308 received against 1,310). Weave Marketing has no call-tracking numbers, and every online booking request’s source reads unknown, so calls and requests cannot yet be tied to a channel." },
+  { title: "Unanswered calls: 937 in 3 months", body: "September to November: 516 missed and 421 abandoned of 3,621 incoming (25.9%). Answered 76.5% in September, 74.1% in October, 72.0% in November (July 63.7%, August 74.0%; December 1–10 74.2%). Plaza District answers least: 718 of 1,059 (67.8%), against Lenox Hill 1,616 of 2,105 (76.8%) and Upper East Side 350 of 457 (76.6%). Weave sent 442 missed-call texts. The client view shows calls answered only." },
+  { title: "Appointments are shown but not compared", body: "Completed by month, December 2025 to November 2026: 681, 537, 525, 603, 653, 561, 667, 506, 492, 553, 564, 528. No-shows ran 6 to 22 a month before July and 30 to 44 after, and cancellations 49 to 94 before September and 103 to 132 after, as statuses changed when Weave went live (December 9 analysis); Dr. Eisdorfer and Dr. Giraldo also retired in 2026. So 3 months 1,645 against 1,665 (−1.2%), 6 months 3,310 against 3,560 (−7.0%) and 12 months 6,870 against 7,956 (−13.7%, December 9 read) stay internal. Weave’s “confirmed” status appears only from November (205)." },
+  { title: "Google reviews: 28 since June, none in the 6 months before", body: "The total is the homepage reviews widget’s (Walter, December 11: the authoritative count), read from its Google sources on December 11: Plaza District 307 (5.0), Lenox Hill 60 (5.0), Murray Hill 7 (3.9), 374 in all, 4.98 weighted, shown as 5.0. The homepage’s own line still reads “Rated 5.0 Stars on Google (370)” from December 4 and is typed by hand in the Reviews pattern. Monthly counts cover the same 3 listings: Weave for Lenox Hill and Plaza District, as it also counts reviews with no text (the widget shows only 5-star reviews with text), on Google’s dates; every Lenox Hill review in the widget falls in Weave’s month, and 1 Plaza District review is July 30 on Google and August in Weave. Murray Hill is not on Weave: its listing has 3 reviews from July 2026 and 4 from about 3 years ago. By month: June 1, July 6, August 6, September 3, October 6, November 6; none from July 2025 to May 2026. Weave’s Upper East Side listing (5 reviews, March to May 2025; its invitations now bring private feedback, 11 from September to November) is not in the widget, and Weave reads Plaza District 308 against the widget’s 307. Review invitations began in July: 1,300 sent to November, 66 clicked. The year before had 42 on the 3 listings (Lenox Hill 35 from March to June 2025), so the 12-month figure would fall if compared; the 12-month view compares nothing this edition." },
   { title: "Self-check: 13 of 14 matched", body: "The pull rebuilt the November 23 week from its monthly data and matched the ledgers (all-country): Search 27 clicks and 2,235 impressions at position 48.7, GA4 19 visits from Google, Instagram 2,480 views, 120 reach per day, 807 followers, Facebook 119 views and 4 page visits, Short.io 173 named clicks. GA4 new visitors read 3 against the ledger’s 1; website measures are out of the review, so nothing here rests on it. Instagram interactions read 69 against the 61 published, as expected: pieces keep gathering after a week closes. US Search and GA4 figures sit within the all-country figures in every month." },
 ];
 
@@ -619,20 +746,25 @@ const DETAIL_PANELS: Panel[] = [
       ["Confirmed email opens", "Every email from April 10, 2026"],
       ["Search", "October 2025 onward"],
       ["Website visits", "January to September 2026; visit tracking from October on is being confirmed, and 181 visits from June and July are left out"],
+      ["Calls, texts and review invitations", "July 2026 onward, for Lenox Hill, Plaza District and Upper East Side"],
+      ["Appointments completed", "Lenox Hill, Plaza District and Upper East Side, every month shown; not compared"],
+      ["Google reviews", "Lenox Hill, Plaza District and Murray Hill, every month shown"],
     ],
-    note: "From the December 7 pull and the December 9 email read. A measure appears in a view only when its source covers every month of it, and is compared only when the earlier window is covered as well. Search Console starts October 7, 2025. GA4 starts October 10, 2025 and its new visitors stop on September 30, 2026, so website measures are out of the 3 windows; the 2026 sources chart covers January to September. Constant Contact has every NYCDS email since November 2024; the review shows November 2025 on (Walter, Nov 10).",
-    noteClient: "A measure appears in a view only when its record covers every month, and is compared only when the earlier period is covered too. The website section is the exception: it covers January to September 2026 in every view." },
+    note: "From the December 7 pull, the December 9 email read and the December 11 Weave read. A measure appears in a view only when its source covers every month of it, and is compared only when the earlier window is covered as well. Search Console starts October 7, 2025. GA4 starts October 10, 2025 and its new visitors stop on September 30, 2026, so website measures are out of the 3 windows; the 2026 sources chart covers January to September. Constant Contact has every NYCDS email since November 2024; the review shows November 2025 on (Walter, Nov 10). Weave: phones and texts from July 7–9, 2026 at the 3 Weave locations (Murray Hill is not on Weave), so their rows are 3-month only and the 6 and 12-month cards give July to November; appointments synced from the practice system back to June 2024 but not compared. Google reviews: the total and rating from the homepage reviews widget’s Google sources (Plaza District, Lenox Hill, Murray Hill; December 11), the monthly counts from Weave for Lenox Hill and Plaza District on Google’s dates plus the Murray Hill listing.",
+    noteClient: "A measure appears in a view only when its record covers every month, and is compared only when the earlier period is covered too. The website section is the exception: it covers January to September 2026 in every view. Calls, texts and review invitations are recorded from July 2026, when the practice’s phone and texting system began, so the 6 and 12-month views give July to November for them." },
   { id: "method", title: "How the figures are measured",
     rows: [],
-    note: "Instagram and Facebook: Metricool account timelines summed by day in New York time; responses are interactions (likes, comments, saves, shares) on feed posts and reels on their publish date; engagement rate is interactions ÷ summed daily reach. Short links: Short.io path view, unfiltered (Human clicks), nycdentalsmileteam.short.gy; booking = the 4 Dentrix links and the 5 links of September 8, 2026, by location; website links held out; Smile Pass, DDS-PC and unlisted paths left out. Email: Constant Contact per-send results, rates on delivered, both Smile Pass emails left out. Search: Search Console daily rows filtered to the US, position impression-weighted; searches by name on rule v1-nov3 over the US monthly query lists.",
-    noteClient: "Instagram figures are summed by day. Responses are likes, comments, saves and shares on pieces published in the period; engagement rate is responses divided by each day’s reach, summed. Short links count clicks on each location’s booking links. Email clicks count each person once per email; email rates use delivered emails. Search figures come from Google. Website visits are sessions, grouped by where each visit came from.",
+    note: "Instagram and Facebook: Metricool account timelines summed by day in New York time; responses are interactions (likes, comments, saves, shares) on feed posts and reels on their publish date; engagement rate is interactions ÷ summed daily reach. Short links: Short.io path view, unfiltered (Human clicks), nycdentalsmileteam.short.gy; booking = the 4 Dentrix links and the 5 links of September 8, 2026, by location; website links held out; Smile Pass, DDS-PC and unlisted paths left out. Email: Constant Contact per-send results, rates on delivered, both Smile Pass emails left out. Search: Search Console daily rows filtered to the US, position impression-weighted; searches by name on rule v1-nov3 over the US monthly query lists. Calls, texts, appointments and review invitations: Weave analytics for the 3 Weave locations (Lenox Hill, Plaza District, Upper East Side), read December 11 as monthly aggregates in New York time (no patient details). Google reviews: the total and rating from the homepage reviews widget’s Google sources (Lenox Hill, Plaza District, Murray Hill); the months from Weave for Lenox Hill and Plaza District on Google’s dates, and from the Murray Hill listing; Weave’s Upper East Side listing is not in the widget.",
+    noteClient: "Instagram figures are summed by day. Responses are likes, comments, saves and shares on pieces published in the period; engagement rate is responses divided by each day’s reach, summed. Short links count clicks on each location’s booking links. Email clicks count each person once per email; email rates use delivered emails. Search figures come from Google. Website visits are sessions, grouped by where each visit came from. Calls, texts and appointments come from the practice’s phone and texting system. Google reviews come from the practice’s Google listings.",
     faq: [
       { q: "Why do some figures have no comparison?", a: "A figure is compared only when the earlier period is fully covered. Otherwise it shows the date it is recorded or shown from." },
+      { q: "Why are appointments not compared?", a: "The practice’s appointment records changed when its phone and texting system began in July 2026, so earlier months do not compare directly. Completed appointments are shown for each period on their own." },
+      { q: "Why is Murray Hill not under calls and texts?", a: "Murray Hill is not on the practice’s phone and texting system, which records the calls, texts and appointments shown here. Its Google reviews are included." },
       { q: "Why are Facebook page figures not shown?", a: "Facebook views from June 22 to July 31, 2026 ran far above any other part of the year, and that stretch falls inside every comparison here. We are confirming it before showing the page figures. For the same reason, the website section leaves out 181 visits from June and July." },
       { q: "Why do website visits stop at September?", a: "Visit tracking from October on is being confirmed. The website section covers January to September 2026 and moves forward once the later months are confirmed." },
       { q: "What is a direct visit?", a: "A visit that does not show where it came from: someone typing the address, using a bookmark, or following a link in a text message or some apps." },
       { q: "Why do the locations have new and earlier booking links?", a: "Each location kept its earlier booking link when its new one went live on September 8, 2026. Clicks on both count." },
-      { q: "Are booking link clicks appointments?", a: "No. They count clicks on each location’s booking links. Appointments booked are not part of this review." },
+      { q: "Are booking link clicks appointments?", a: "No. They count clicks on each location’s booking links. Completed appointments at Lenox Hill, Plaza District and Upper East Side are shown in chapter 06, Called and texted the practice." },
       { q: "Why are email opens shown as confirmed opens?", a: "Many mail apps open every message on arrival to load images. Confirmed opens count people only; the email platform has reported them on every email since April 2026. All opens are shown alongside." },
       { q: "Why does Instagram’s app show different numbers?", a: "The app counts views differently and keeps updating. Every Instagram figure here comes from a single reporting tool, read December 7, 2026, so the periods compare." },
       { q: "Will these figures change?", a: "Some will. Responses keep coming in for weeks after a piece is published, so recent months can rise. Google keeps processing recent days, and short-link counts can be revised." },
@@ -644,13 +776,14 @@ const DETAIL_PANELS: Panel[] = [
 export const RV = {
   client: "NYC Dental Smiles",
   studio: "Figment Creative",
-  readOn: "December 7 and 9, 2026",
+  readOn: "December 7, 9 and 11, 2026",
   through: THROUGH,
   lead: LEAD,
   journey: JOURNEY,
   howTo: "Each view ends November 30, 2026. The 3 and 6-month views are compared with the equal period before them; the 12-month view is not compared. Switch periods at the top of the page.",
   chapters: CHAPTERS,
   website: { ...WEBSITE, internal: IS_INTERNAL ? REF_INTERNAL : [] },
+  booking: { internal: IS_INTERNAL ? BOOKING_INTERNAL : [] },
   numbers: {
     lede: "Each measure here with its notes, compared with the equal period before it where that period is covered. Other figures show the date they are recorded or shown from.",
     rows: Object.fromEntries(

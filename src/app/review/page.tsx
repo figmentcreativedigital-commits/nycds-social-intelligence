@@ -9,12 +9,17 @@ import { MONO } from "./brand";
    review-data.ts in this folder.
 
    THE STORY (Walter, Nov 10: "bring this report to life"). The page reads
-   in the order people meet the practice, and the hero's path row is the map:
+   in the order people meet the practice. The hero's path row maps chapters
+   01–05 and 07 (calls, texts and appointments have chapter 06 only):
      01 Seen on Instagram     (and What worked, the pieces that went furthest)
      02 Found on Google
      03 Visited the website   (January to September 2026 in every view)
      04 Clicked to book
      05 Kept in touch by email
+     06 Called and texted the practice   (Dec 11: Weave; calls and texts
+                                          from July 2026)
+     07 Recommended on Google            (Dec 11: the homepage widget's total;
+                                          months from Weave and the listings)
    then every measure with its notes, and how the review is built. Each
    chapter: a takeaway and a short paragraph for the selected period, a few
    figures, and its monthly charts.
@@ -123,8 +128,8 @@ a { color: inherit; }
 .hero-m { font-size: 14px; color: rgba(255,255,255,.8); margin-top: 14px; }
 .hero-note { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,.92); margin-top: 18px; padding: 12px 14px; border-left: 2px solid rgba(255,255,255,.5); background: rgba(0,0,0,.14); max-width: 76ch; }
 
-/* The path: 5 stops on one line, in the order people meet the practice. */
-.path { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 56px; }
+/* The path: 6 stops on one line, in the order people meet the practice. */
+.path { list-style: none; position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 56px; }
 .path::before { content: ""; position: absolute; left: 7px; right: 0; top: 7px; border-top: 1px solid rgba(255,255,255,.42); }
 .path li { position: relative; padding: 32px 24px 0 0; }
 .path li::before { content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--plum); border: 2px solid #fff; }
@@ -135,6 +140,11 @@ a { color: inherit; }
 .p-v { display: block; font-size: clamp(32px, 3.4vw, 48px); font-weight: 800; line-height: 1.04; letter-spacing: -.015em; margin-top: 10px; font-variant-numeric: proportional-nums lining-nums; }
 .p-l { display: block; font-size: 15px; font-weight: 600; margin-top: 6px; }
 .p-s { display: block; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.82); margin-top: 4px; max-width: 24ch; }
+/* Narrower screens that still fit 6 stops: a smaller step name, so "Clicked to book" stays on one line and the figures line up. */
+@media (max-width: 1180px) and (min-width: 901px) {
+  .path li { padding-right: 12px; }
+  .p-step { font-size: clamp(15px, 1.7vw, 18px); }
+}
 @media (max-width: 900px) {
   .hero { padding: 36px 0 40px; }
   .path { grid-template-columns: 1fr; gap: 22px; margin-top: 36px; }
@@ -518,7 +528,7 @@ function MonthChart({ c }: { c: Chart }) {
             {c.points.map((p, i) => (
               <div key={p.m} className={`vc-c ${cls(p.m)}${p.v === 0 ? " z" : ""}${edge(i)}`} style={{ "--h": h(p.v) } as React.CSSProperties}>
                 <b />
-                <span className="vc-tip"><strong>{fmtInt(p.v)}</strong> {c.unit}<em>{monthLong(p.m)}</em></span>
+                <span className="vc-tip"><strong>{fmtInt(p.v)}</strong> {p.v === 1 ? c.unit.replace(/ies$/, "y").replace(/s$/, "") : c.unit}<em>{monthLong(p.m)}</em></span>
               </div>
             ))}
           </div>
@@ -532,7 +542,8 @@ function MonthChart({ c }: { c: Chart }) {
         </div>
         <div className="vc-row vc-x" style={{ "--n": n } as React.CSSProperties} aria-hidden="true">
           {c.points.map((p, i) => {
-            const key = i === 0 || i === n - 1 || p.m.endsWith("-01");
+            // Labels kept on phones. A December start gives way to January, so 2 years never sit side by side.
+            const key = (i === 0 && !(p.m.endsWith("-12") && n > 1)) || i === n - 1 || p.m.endsWith("-01");
             return <span key={p.m} className={key ? "" : "mn"}>{mon(p.m)}{i === 0 || p.m.endsWith("-01") ? <small>{p.m.slice(0, 4)}</small> : null}</span>;
           })}
         </div>
@@ -593,6 +604,8 @@ const TITLES: Record<string, string> = {
   website: "Visited the website",
   booking: "Clicked to book",
   email: "Kept in touch by email",
+  phone: "Called and texted the practice",
+  reviews: "Recommended on Google",
 };
 
 function ChapterSection({ ch, wash, children }: { ch: Chapter; wash?: boolean; children?: React.ReactNode }) {
@@ -622,8 +635,8 @@ function ChapterSection({ ch, wash, children }: { ch: Chapter; wash?: boolean; c
 }
 
 /* The full table follows the chapters' order; "Short links" reads as Booking. */
-const GROUP_ORDER = ["Instagram", "Search", "Short links", "Email"];
-const GROUP_LABEL: Record<string, string> = { "Short links": "Booking" };
+const GROUP_ORDER = ["Instagram", "Search", "Short links", "Email", "Phone and text", "Appointments", "Google reviews"];
+const GROUP_LABEL: Record<string, string> = { "Short links": "Booking", "Phone and text": "Calls and texts" };
 /* Search rows lead with clicks; the name-search rate comes last, as its
    3-month rise rests on Dr. El Chaar searches dropping away (Nov 10 review). */
 const SEARCH_ORDER = ["Search clicks", "Search appearances", "Search click rate", "Name searches clicked"];
@@ -650,7 +663,7 @@ function Numbers({ w }: { w: (typeof WINDOWS)[number] }) {
               <th scope="col">Change</th>
               <th scope="col">Period before<small>{w.prior}</small></th>
             </>
-          ) : <th scope="col" colSpan={2}>Recorded or shown from</th>}
+          ) : <th scope="col" colSpan={2}>Coverage</th>}
         </tr>
       </thead>
       {groups.map((g) => (
@@ -709,7 +722,7 @@ function Referrers() {
 
 /* ================================================================== PAGE */
 export default function ReviewPage() {
-  const [ig, search, booking, email] = ["instagram", "search", "booking", "email"].map((id) => RV.chapters.find((c) => c.id === id)!);
+  const [ig, search, booking, email, phone, reviews] = ["instagram", "search", "booking", "email", "phone", "reviews"].map((id) => RV.chapters.find((c) => c.id === id)!);
   const W = RV.website;
   return (
     <div className="rv">
@@ -848,8 +861,14 @@ export default function ReviewPage() {
           </div>
         </section>
 
-        <ChapterSection ch={booking} />
+        <ChapterSection ch={booking}>
+          {IS_INTERNAL && RV.booking.internal.length ? (
+            <div className="ch-int"><h4>Internal</h4>{RV.booking.internal.map((p) => <p key={p}>{p}</p>)}</div>
+          ) : null}
+        </ChapterSection>
         <ChapterSection ch={email} wash />
+        <ChapterSection ch={phone} />
+        <ChapterSection ch={reviews} wash />
 
         <section id="numbers" className="sec" aria-labelledby="numbers-t">
           <div className="wrap">
