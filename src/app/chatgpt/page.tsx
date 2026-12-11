@@ -682,6 +682,7 @@ a { color: inherit; }
 type Card = { k: string; v: string; c: string };
 
 function Figures({ cards }: { cards: readonly Card[] }) {
+  if (!cards.length) return null;
   return (
     <dl className="st">
       {cards.map((c) => (

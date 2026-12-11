@@ -436,16 +436,13 @@ export const AI = {
   nycds: {
     n: "06",
     title: "NYC Dental Smiles",
-    h: "nycdentalsmiles.com covers much of what ChatGPT looks for. The practice hasn’t been named yet.",
+    h: "nycdentalsmiles.com covers much of what ChatGPT looks for.",
     b: "ChatGPT finds the details it repeats on practice websites that state them plainly, and in the listings it checks.",
     pts: [
       "nycdentalsmiles.com describes the neighborhood, treatments, technology, specialists and the in-house lab",
       `Not yet named in an answer or cited, in ${FIG.weeks} weeks`,
     ],
-    cards: [
-      { k: "Answers naming NYC Dental Smiles", v: String(N.named), c: `of ${T.answers}` },
-      { k: "Citations of nycdentalsmiles.com", v: String(N.siteCited), c: `of ${fmt(T.citations)}` },
-    ],
+    cards: [] as { k: string; v: string; c: string }[],
     table: {
       title: "What ChatGPT describes, and what nycdentalsmiles.com says",
       cols: ["In the answers", "On nycdentalsmiles.com"],
