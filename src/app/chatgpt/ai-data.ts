@@ -138,7 +138,6 @@ export const AI = {
     internalNote: `Internal build. Yoast’s dashboard marks NYC Dental Smiles as found in ${N.yoastFound} of these ${T.answers} answers; none of them names the practice (Data notes). The client build says “not named yet” and leaves the tracking-tool detail out, apart from one neutral FAQ.`,
   },
 
-  howTo: "Each chapter opens with what the answers show. Hover a bar, cell or square for its exact figure; every chart has a table view.",
 
   /* The flow chart under the hero (Walter, Dec 11: "draw a visual of this whole exchange in the
      style of a CRM flow chart"). Color shows who acts at each step; the dashed outline marks the
@@ -178,6 +177,91 @@ export const AI = {
     toList: "A list with reasons",
     toCheck: "A checklist",
     answer: { t: "The answer a patient reads", s: `${T.practicesNamed} practices named in ${FIG.weeks} weeks, ${once} of them only once` },
+    /* the motion and the hover cards (Walter, Dec 11): the chart plays 3 paths in turn, and each step opens a card with more detail */
+    motion: {
+      pause: "Pause",
+      play: "Play",
+      hint: "Hover any step for more detail.",
+      runs: [
+        { n: "1 of 3", t: "The 3 list questions: it searches, reads, then names about 5 practices with reasons." },
+        { n: "2 of 3", t: "The cosmetic and high-tech questions: it usually gives a checklist instead of a list." },
+        { n: "3 of 3", t: `${share(T.searchBase - T.searched, T.searchBase)} of answers skip the search: ChatGPT answers from what it already knows.` },
+      ],
+    },
+    cards: {
+      ask: {
+        t: "The 5 questions",
+        s: `Asked the same way every week since ${shortDate(FIG.first)}`,
+        groups: [{ rows: FIG.questions.map((x) => ({ l: x.q })) }],
+        f: `1 answer per question each week: ${T.answers} answers in ${FIG.weeks} weeks.`,
+      },
+      d1: {
+        t: "Search the web first?",
+        s: `Weeks it searched first, of the ${T.searchWeeks} weeks on record`,
+        groups: [{ rows: [...FIG.questions].sort((a, b) => b.searched - a.searched).map((x) => ({ l: QUESTION_LABEL[x.id], v: `${x.searched} of ${x.searchWeeks}` })) }],
+        f: `${T.searched} of ${T.searchBase} answers in all (${share(T.searched, T.searchBase)}), on record since ${shortDate(T.searchStart)}.`,
+      },
+      search: {
+        t: "What it searches for",
+        s: `Share of the ${T.searched} answers that searched first`,
+        groups: [{ rows: FIG.searchKinds.slice(0, 6).map((k) => ({ l: k.label, v: pct(k.share) })) }],
+        f: `About ${T.searchesPerSearchingAnswer} searches each time.`,
+      },
+      other: {
+        t: "News, products and other",
+        s: `${pct(kind("news").share + kind("brands").share)} of all ${fmt(T.citations)} citations`,
+        groups: [{ rows: [kind("news"), kind("brands")].map((k) => ({ l: k.label, v: `${k.citations} citations` })) }],
+      },
+      schools: {
+        t: kind("schools").label,
+        s: `${pct(kind("schools").share)} of all citations, in ${kind("schools").answers} answers`,
+        groups: [{ h: "Cited most", rows: FIG.topSites.filter((x) => x.kind === "schools").slice(0, 3).map((x) => ({ l: x.domain, v: `${x.citations} citations` })) }],
+      },
+      assoc: {
+        t: kind("assoc").label,
+        s: `${pct(kind("assoc").share)} of all citations, in ${kind("assoc").answers} answers`,
+        groups: [{ h: "Cited most", rows: FIG.topSites.filter((x) => x.kind === "assoc").slice(0, 3).map((x) => ({ l: x.domain, v: `${x.citations} citations` })) }],
+      },
+      dirs: {
+        t: kind("dirs").label,
+        s: `${pct(kind("dirs").share)} of all citations, in ${kind("dirs").answers} answers`,
+        groups: [{ h: "Cited most", rows: FIG.topSites.filter((x) => x.kind === "dirs").slice(0, 3).map((x) => ({ l: x.domain, v: `${x.citations} citations` })) }],
+        f: `With practice websites, the 2 groups a practice can update hold ${share(kind("practices").citations + kind("dirs").citations, T.citations)} of all citations.`,
+      },
+      practices: {
+        t: kind("practices").label,
+        s: `${pct(kind("practices").share)} of all citations: ${T.practiceSites} websites, in ${kind("practices").answers} answers`,
+        groups: [{ h: "Cited most", rows: FIG.topSites.filter((x) => x.kind === "practices").slice(0, 3).map((x) => ({ l: x.domain, v: `${x.citations} citations` })) }],
+        f: `${pct(ptype("home").share)} of these citations link to a homepage. With directories and review sites, the 2 groups a practice can update hold ${share(kind("practices").citations + kind("dirs").citations, T.citations)} of all citations.`,
+      },
+      d2: {
+        t: "Does the question ask for practices?",
+        s: `Weeks the answer named at least 1 practice, of ${FIG.weeks}`,
+        groups: [
+          { h: "Yes: a list of practices", rows: [...LIST].sort((a, b) => b.withPractices - a.withPractices).map((x) => ({ l: QUESTION_LABEL[x.id], v: `${x.withPractices} of ${FIG.weeks}` })) },
+          { h: "No: a checklist", rows: [q("tech"), q("cosmetic")].map((x) => ({ l: QUESTION_LABEL[x.id], v: `${x.withPractices} of ${FIG.weeks}` })) },
+        ],
+      },
+      names: {
+        t: "Who it names",
+        s: `About 5 practices per list answer, each with a line or two about it`,
+        groups: [
+          { h: "Named most often", rows: FIG.leaders.slice(0, 4).map((l) => ({ l: l.name, v: `${l.answers} answers` })) },
+          { h: "What it says about them, share of mentions", rows: FIG.reasons.reasons.slice(0, 4).map((r) => ({ l: r.label, v: pct(r.share) })) },
+        ],
+      },
+      check: {
+        t: "The checklist",
+        s: `From the ${shortDate(FIG.excerpt.week)} answer to the cosmetic question`,
+        groups: [{ rows: [0, 2, 3, 4].map((i) => ({ l: FIG.excerpt.cosmetic[i] })) }],
+      },
+      answer: {
+        t: "How often each practice was named",
+        s: `${T.practicesNamed} practices in ${FIG.weeks} weeks`,
+        groups: [{ rows: FIG.tail.map((x) => ({ l: x.label === "1" ? "Once" : x.label.includes("more") ? x.label.replace(" or more", " times or more") : `${x.label.replace("–", " to ")} times`, v: `${x.practices} practices` })) }],
+        f: `The 10 most named hold ${pct(T.top10share)} of all mentions.`,
+      },
+    } as Record<string, { t: string; s?: string; groups: { h?: string; rows: { l: string; v?: string }[] }[]; f?: string }>,
     listLabel: "Show as a list",
     steps: [
       { role: "ask", tag: "The question", t: "A question a patient might ask", b: `The same 5 questions every week: ${T.answers} answers.` },

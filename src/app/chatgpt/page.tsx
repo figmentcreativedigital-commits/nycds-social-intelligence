@@ -129,8 +129,6 @@ a { color: inherit; }
   .path li::before { top: 4px; }
   .p-v { margin-top: 4px; font-size: 32px; }
 }
-.how { border-bottom: 1px solid var(--rule-soft); }
-.how p { padding-top: 16px; padding-bottom: 16px; font-size: 15px; color: var(--muted); }
 
 /* ---------- chapters ---------- */
 .ch { padding: 88px 0; scroll-margin-top: 84px; }
@@ -535,8 +533,52 @@ a { color: inherit; }
 .fl-li.fl-r-out { border-left-color: var(--ink); }
 .fl-li.fl-r-web { border-left-color: var(--other); }
 .fl-m { display: none; }
+/* motion and hover cards */
+.fl-stage { position: relative; }
+.fl-h { cursor: help; outline: none; }
+.fl-svg .fl-ring { fill: none; stroke: var(--ink); stroke-width: 2; opacity: 0; }
+.fl-svg .fl-pg { fill: none; stroke: var(--plum); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.fl-h:is(:hover, :focus-visible) .fl-ring { opacity: 1; }
+.fl-svg .fl-tr { fill: none; stroke: var(--plum); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.fl-tok { opacity: 0; }
+.fl-tok-h { fill: var(--plum); opacity: .2; }
+.fl-tok-c { fill: #fff; stroke: var(--plum); stroke-width: 3; }
+.fl-card { display: none; position: absolute; z-index: 20; width: 320px; pointer-events: none; text-align: left; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 32px rgba(31,30,33,.16); padding: 14px 16px 12px; }
+.fl-ct { transform: translateX(-50%); }
+.fl-rt { transform: translateX(-100%); }
+.fl-rb { transform: translate(-100%, -100%); }
+.fl-lm { transform: translateY(-50%); }
+.fl-rm { transform: translate(-100%, -50%); }
+.fl-wide { width: 360px; }
+.fl-card > b { display: block; font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.fl-card > span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+.fl-cg { margin-top: 10px; }
+.fl-gh { display: block; font-size: 12px; font-weight: 600; color: var(--plum); margin-bottom: 2px; }
+.fl-card ol { list-style: none; }
+.fl-card li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-top: 1px solid var(--rule-soft); font-size: 13.5px; line-height: 1.35; color: var(--ink); }
+.fl-card li span { overflow-wrap: break-word; min-width: 0; }
+.fl-card li em { font-style: normal; font-size: 12.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fl-card > p { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.fl-bar { display: flex; align-items: center; gap: 14px; margin-top: 12px; min-height: 32px; }
+.fl-cb { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.fl-pp { display: inline-flex; align-items: center; gap: 8px; flex: none; height: 32px; padding: 0 13px 0 11px; border: 1px solid var(--rule); border-radius: 16px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; user-select: none; }
+.fl-pp:hover { border-color: var(--plum); }
+.fl-cb:focus-visible + .fl-pp { outline: 2px solid var(--plum); outline-offset: 2px; }
+.fl-pp i { width: 10px; height: 11px; border-left: 3.5px solid var(--plum); border-right: 3.5px solid var(--plum); box-sizing: border-box; }
+.fl-cb:checked + .fl-pp i { width: 0; height: 0; border: 0; border-left: 10px solid var(--plum); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.fl-pp-b, .fl-cb:checked + .fl-pp .fl-pp-a { display: none; }
+.fl-cb:checked + .fl-pp .fl-pp-b { display: inline; }
+.fl-dots { display: inline-flex; gap: 5px; flex: none; }
+.fl-dots i { display: block; width: 7px; height: 7px; border-radius: 4px; background-color: #CFD0D1; }
+.fl-caps { display: grid; flex: 1; min-width: 0; }
+.fl-cap { grid-area: 1 / 1; font-size: 14px; line-height: 1.4; color: var(--muted); opacity: 0; }
+.fl-cap b { font-weight: 600; color: var(--ink); margin-right: 4px; }
+.fl-cap0 { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .fl-pp, .fl-dots { display: none; }
+}
 @media (max-width: 900px) {
-  .fl-svg, .fl-tv { display: none; }
+  .fl-desk, .fl-tv { display: none; }
   .fl-m { display: block; }
   .fl-l { margin-top: 0; }
 }
@@ -591,7 +633,8 @@ a { color: inherit; }
 .foot img { width: 44px; height: 44px; display: block; opacity: .9; }
 
 @media print {
-  .qp-card { display: none !important; }
+  .qp-card, .fl-card, .fl-bar { display: none !important; }
+  .fl-a { animation: none !important; }
   .qp-pop { border-bottom: 0; }
   .top, .links, .tv, .hero-wm, .hero-go { display: none; }
   .bk-top { background: #fff; color: var(--ink); } .bk-t, .bk-f b { color: var(--plum); } .bk-l, .bk-f small { color: var(--muted); } .bk-k { border-color: var(--plum); color: var(--plum); }
@@ -695,26 +738,264 @@ function Chapter({ id, n, title, h, b, cards, wash, figs, wide }: { id: string; 
 /* A CRM-style flow chart (Walter, Dec 11): boxes colored by who acts, diamonds for ChatGPT's
    decisions, labeled arrows with how often each path was taken. SVG on wide screens, with the
    text in foreignObject so it wraps; an HTML list of the same steps on phones and as the
-   "Show as a list" view. Words and figures come from AI.flow. */
+   "Show as a list" view. Words and figures come from AI.flow.
+   MOTION (Dec 11), CSS only: the chart plays 3 paths in turn. A token runs along the arrows,
+   each arrow draws in plum behind it, and each step lights as the token reaches it. The
+   timeline is computed below from the same coordinates the chart is drawn with, so the token,
+   the trails and the lit steps stay together. Hovering or focusing a step stops the motion and
+   opens that step's card; Pause is a checkbox; reduced motion and print get the still chart. */
+type Pt = [number, number];
 const FW = 1120, FH = 600;
-function FlowBox({ x, y, w, h, role, t, s, pill }: { x: number; y: number; w: number; h: number; role: string; t: string; s?: string; pill?: boolean }) {
+const FL = {
+  ask: { x: 0, y: 285, w: 200, h: 90 },
+  d1: { cx: 300, cy: 330, hw: 88, hh: 62 },
+  search: { x: 470, y: 280, w: 180, h: 100 },
+  d2: { cx: 780, cy: 330, hw: 88, hh: 62 },
+  names: { x: 940, y: 236, w: 180, h: 188 },
+  check: { x: 690, y: 472, w: 180, h: 120 },
+  answer: { x: 940, y: 480, w: 180, h: 104 },
+  web: { x: 440, y: 16, w: 680, h: 134 },
+};
+const SITE_W = (FL.web.w - 24 - 4 * 8) / 5, SITE_Y = FL.web.y + 30, SITE_H = FL.web.h - 38;
+const siteX = (i: number) => FL.web.x + 12 + i * (SITE_W + 8);
+const SITE_IDS = AI.flow.sites.map((s) => s.id);
+
+/* where each hover card opens: a point in chart units, and which corner of the card sits on it */
+const CARD_AT: Record<string, { x: number; y: number; a: "lt" | "ct" | "rt" | "rb" | "lm" | "rm" }> = {
+  ask: { x: 214, y: 330, a: "lm" },
+  d1: { x: 394, y: 330, a: "lm" },
+  search: { x: 656, y: 330, a: "lm" },
+  ...Object.fromEntries(SITE_IDS.map((id, i) => [id, i === SITE_IDS.length - 1 ? { x: FW, y: 158, a: "rt" as const } : { x: siteX(i) + SITE_W / 2, y: 158, a: "ct" as const }])),
+  d2: { x: 686, y: 330, a: "rm" },
+  names: { x: 930, y: 330, a: "rm" },
+  check: { x: 676, y: 592, a: "rb" },
+  answer: { x: FW, y: 468, a: "rb" },
+};
+
+/* the timeline: 3 runs, then a rest. The token is hidden while a step works, and runs each
+   arrow as a leg; the trail on that arrow draws over exactly the same time. */
+const FLOW_MOTION = (() => {
+  const V = 260; /* chart units per second */
+  const T: Record<string, [number, string][]> = {};
+  const add = (id: string, t: number, css: string) => { (T[id] ||= []).push([t, css]); };
+  const len = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const at = (p: Pt) => `transform:translate(${p[0]}px,${p[1]}px)`;
+  const leg = (tok: string, t0: number, pts: Pt[]) => {
+    const total = pts.slice(1).reduce((n, p, i) => n + len(pts[i], p), 0);
+    const dur = Math.min(Math.max(total / V, 0.3), 1.4);
+    let acc = 0;
+    add(tok, t0, at(pts[0]));
+    pts.slice(1).forEach((p, i) => { acc += len(pts[i], p); add(tok, t0 + (dur * acc) / total, at(p)); });
+    add(`${tok}-o`, t0, "opacity:0");
+    add(`${tok}-o`, t0 + 0.07, "opacity:1");
+    add(`${tok}-o`, t0 + dur - 0.07, "opacity:1");
+    add(`${tok}-o`, t0 + dur, "opacity:0");
+    return t0 + dur;
+  };
+  const trail = (id: string, a: number, b: number, end: number) => {
+    add(`tr-${id}`, a, "stroke-dashoffset:1;opacity:1");
+    add(`tr-${id}`, b, "stroke-dashoffset:0;opacity:1");
+    add(`tr-${id}`, end, "stroke-dashoffset:0;opacity:1");
+    add(`tr-${id}`, end + 0.5, "stroke-dashoffset:0;opacity:0");
+    add(`tr-${id}`, end + 0.52, "stroke-dashoffset:1;opacity:0");
+  };
+  let lit = new Set<string>();
+  const light = (id: string, t: number, end: number) => {
+    add(`pg-${id}`, t - 0.01, "opacity:0;transform:scale(1)");
+    add(`pg-${id}`, t, "opacity:.9;transform:scale(1)");
+    add(`pg-${id}`, t + 0.7, "opacity:0;transform:scale(1.14)");
+    add(`pg-${id}`, t + 0.72, "opacity:0;transform:scale(1)");
+    if (lit.has(id)) return;
+    lit.add(id);
+    add(`rg-${id}`, t, "opacity:0");
+    add(`rg-${id}`, t + 0.15, "opacity:1");
+    add(`rg-${id}`, t + 0.6, "opacity:.7");
+    add(`rg-${id}`, end, "opacity:.7");
+    add(`rg-${id}`, end + 0.5, "opacity:0");
+  };
+  const LB_BASE: Record<string, string> = { yes1: "#1F1E21", yes2: "#1F1E21", no2: "#1F1E21" };
+  const label = (id: string, t: number, end: number) => {
+    const base = LB_BASE[id] ?? "#5F6267";
+    add(`lb-${id}`, t, `fill:${base}`);
+    add(`lb-${id}`, t + 0.25, "fill:#6F5060");
+    add(`lb-${id}`, end, "fill:#6F5060");
+    add(`lb-${id}`, end + 0.5, `fill:${base}`);
+  };
+  const caption = (n: number, a: number, b: number) => {
+    add(`cap${n}`, a, "opacity:0;transform:translateY(4px)");
+    add(`cap${n}`, a + 0.35, "opacity:1;transform:translateY(0)");
+    add(`cap${n}`, b, "opacity:1;transform:translateY(0)");
+    add(`cap${n}`, b + 0.35, "opacity:0;transform:translateY(-4px)");
+    add(`dot${n}`, a, "width:7px;background-color:#CFD0D1");
+    add(`dot${n}`, a + 0.35, "width:22px;background-color:#6F5060");
+    add(`dot${n}`, b, "width:22px;background-color:#6F5060");
+    add(`dot${n}`, b + 0.35, "width:7px;background-color:#CFD0D1");
+  };
+  const sweep = (t: number, end: number, step: number) => SITE_IDS.forEach((id, i) => light(`site-${id}`, t + i * step, end));
+  const E: Record<string, Pt[]> = {
+    a: [[200, 330], [212, 330]], y1: [[388, 330], [470, 330]], rd: [[560, 280], [560, 150]], up: [[560, 150], [560, 280]],
+    sd: [[650, 330], [692, 330]], y2: [[868, 330], [940, 330]], pr: [[1030, 150], [1030, 236]], la: [[1030, 424], [1030, 480]],
+    n2: [[780, 392], [780, 472]], ca: [[870, 532], [940, 532]], n1: [[300, 392], [300, 440], [671, 440], [671, 330], [692, 330]],
+  };
+
+  /* run 1: a list question. It searches, reads, decides yes, names practices. */
+  let r = 0.8;
+  lit = new Set();
+  const a0 = r + 0.3, a1 = leg("tokA", a0, E.a);
+  const y1s = a1 + 0.45, y1e = leg("tokA", y1s, E.y1);
+  const rds = y1e + 0.35, rde = leg("tokA", rds, E.rd);
+  const sw = rde + 0.05;
+  const ups = sw + 5 * 0.16 + 0.3, upe = leg("tokA", ups, E.up);
+  const sds = upe + 0.2, sde = leg("tokA", sds, E.sd);
+  const y2s = sde + 0.45, y2e = leg("tokA", y2s, E.y2), pre = leg("tokC", y2s, E.pr);
+  const nm = Math.max(y2e, pre);
+  const las = nm + 0.5, lae = leg("tokA", las, E.la);
+  const e1 = lae + 1.4;
+  light("ask", r, e1); trail("a", a0, a1, e1); light("d1", a1, e1);
+  label("yes1", y1s, e1); trail("y1", y1s, y1e, e1); light("search", y1e, e1);
+  label("reads", rds, e1); trail("rd", rds, rde, e1); sweep(sw, e1, 0.16);
+  light("search", upe, e1);
+  trail("sd", sds, sde, e1); light("d2", sde, e1);
+  label("yes2", y2s, e1); trail("y2", y2s, y2e, e1);
+  label("desc", y2s, e1); trail("pr", y2s, pre, e1); light("site-practices", y2s, e1);
+  light("names", nm, e1);
+  label("toList", las, e1); trail("la", las, lae, e1); light("answer", lae, e1);
+  caption(1, r - 0.3, e1);
+
+  /* run 2: the cosmetic and high-tech questions. Same start, then no: a checklist. */
+  r = e1 + 0.9;
+  lit = new Set();
+  const b0 = r + 0.3, b1 = leg("tokA", b0, E.a);
+  const by1s = b1 + 0.4, by1e = leg("tokA", by1s, E.y1);
+  const brds = by1e + 0.3, brde = leg("tokA", brds, E.rd);
+  const bsw = brde + 0.05;
+  const bups = bsw + 5 * 0.09 + 0.25, bupe = leg("tokA", bups, E.up);
+  const bsds = bupe + 0.2, bsde = leg("tokA", bsds, E.sd);
+  const bn2s = bsde + 0.45, bn2e = leg("tokA", bn2s, E.n2);
+  const bcas = bn2e + 0.5, bcae = leg("tokA", bcas, E.ca);
+  const e2 = bcae + 1.4;
+  light("ask", r, e2); trail("a", b0, b1, e2); light("d1", b1, e2);
+  label("yes1", by1s, e2); trail("y1", by1s, by1e, e2); light("search", by1e, e2);
+  label("reads", brds, e2); trail("rd", brds, brde, e2); sweep(bsw, e2, 0.09);
+  light("search", bupe, e2);
+  trail("sd", bsds, bsde, e2); light("d2", bsde, e2);
+  label("no2", bn2s, e2); trail("n2", bn2s, bn2e, e2); light("check", bn2e, e2);
+  label("toCheck", bcas, e2); trail("ca", bcas, bcae, e2); light("answer", bcae, e2);
+  caption(2, r - 0.3, e2);
+
+  /* run 3: no search. It answers from what it knows and goes straight to the second choice. */
+  r = e2 + 0.9;
+  lit = new Set();
+  const c0 = r + 0.3, c1 = leg("tokA", c0, E.a);
+  const n1s = c1 + 0.5, n1e = leg("tokA", n1s, E.n1);
+  const e3 = n1e + 1.5;
+  light("ask", r, e3); trail("a", c0, c1, e3); light("d1", c1, e3);
+  label("no1", n1s, e3); trail("n1", n1s, n1e, e3); light("d2", n1e, e3);
+  caption(3, r - 0.3, e3);
+
+  /* the hint shows at rest */
+  const L = e3 + 3;
+  add("cap0", 0.15, "opacity:1;transform:translateY(0)");
+  add("cap0", 0.45, "opacity:0;transform:translateY(-4px)");
+  add("cap0", e3 + 0.4, "opacity:0;transform:translateY(4px)");
+  add("cap0", e3 + 0.75, "opacity:1;transform:translateY(0)");
+
+  const rest = (id: string) =>
+    id.endsWith("-o") ? "opacity:0" : id === "tokA" ? at(E.a[0]) : id === "tokC" ? at(E.pr[0])
+    : id.startsWith("tr-") ? "stroke-dashoffset:1;opacity:0"
+    : id.startsWith("pg-") ? "opacity:0;transform:scale(1)"
+    : id.startsWith("rg-") ? "opacity:0"
+    : id.startsWith("lb-") ? `fill:${LB_BASE[id.slice(3)] ?? "#5F6267"}`
+    : id === "cap0" ? "opacity:1;transform:translateY(0)"
+    : id.startsWith("cap") ? "opacity:0;transform:translateY(4px)"
+    : "width:7px;background-color:#CFD0D1";
+  let css = "";
+  for (const [id, frames] of Object.entries(T)) {
+    frames.sort((x, y) => x[0] - y[0]);
+    let last = 0, body = `0%{${rest(id)}}`;
+    for (const [t, d] of frames) {
+      let p = Math.max(0.001, Math.min(99.999, (t / L) * 100));
+      if (p <= last) p = last + 0.001;
+      last = p;
+      body += `${p.toFixed(3)}%{${d}}`;
+    }
+    body += `100%{${rest(id)}}`;
+    css += `@keyframes fl-${id}{${body}}.fl-x-${id}{animation-name:fl-${id}}\n`;
+  }
+  const cards = Object.keys(CARD_AT).map((k) => `.fl-stage:has(.fl-h-${k}:is(:hover,:focus-visible)) #fl-c-${k}{display:block}`).join("\n");
+  css += `${cards}
+@media (prefers-reduced-motion: no-preference) {
+  .fl-fig:not(:has(.fl-h:hover, .fl-h:focus-visible)) .fl-a { animation-duration: ${L.toFixed(2)}s; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .fl-fig:has(.fl-cb:checked) .fl-a { animation-play-state: paused; }
+}`;
+  return { css, L };
+})();
+
+function Ring({ k, d }: { k: string; d: React.ReactElement<{ className?: string }> }) {
+  /* the outline that marks a lit or hovered step, and the ping that spreads from it */
   return (
-    <g className={`fl-n fl-${role}`}>
-      <rect x={x} y={y} width={w} height={h} rx={pill ? h / 2 : 8} />
-      <foreignObject x={x + (pill ? 18 : 10)} y={y + 6} width={w - (pill ? 36 : 20)} height={h - 12}>
-        <div className="fl-tx"><b>{t}</b>{s ? <span>{s}</span> : null}</div>
-      </foreignObject>
+    <>
+      {cloneShape(d, `fl-ring fl-a fl-x-rg-${k}`)}
+      {cloneShape(d, `fl-pg fl-a fl-x-pg-${k}`)}
+    </>
+  );
+}
+function cloneShape(d: React.ReactElement<{ className?: string }>, className: string) {
+  const { type: Tag, props } = d as React.ReactElement<Record<string, unknown>>;
+  const El = Tag as React.ElementType;
+  return <El {...props} className={className} />;
+}
+function hoverProps(k: string, label: string) {
+  return { className: `fl-h fl-h-${k}`, tabIndex: 0, role: "img", "aria-label": label, "aria-describedby": `fl-c-${k}` };
+}
+function FlowBox({ k, x, y, w, h, role, t, s, pill }: { k: string; x: number; y: number; w: number; h: number; role: string; t: string; s?: string; pill?: boolean }) {
+  const o = 5;
+  return (
+    <g {...hoverProps(k, t)}>
+      <g className={`fl-n fl-${role}`}>
+        <rect x={x} y={y} width={w} height={h} rx={pill ? h / 2 : 8} />
+      </g>
+      <Ring k={k} d={<rect x={x - o} y={y - o} width={w + 2 * o} height={h + 2 * o} rx={pill ? h / 2 + o : 12} />} />
+      <g className={`fl-n fl-${role}`}>
+        <foreignObject x={x + (pill ? 18 : 10)} y={y + 6} width={w - (pill ? 36 : 20)} height={h - 12}>
+          <div className="fl-tx"><b>{t}</b>{s ? <span>{s}</span> : null}</div>
+        </foreignObject>
+      </g>
     </g>
   );
 }
-function FlowDiamond({ cx, cy, hw, hh, t }: { cx: number; cy: number; hw: number; hh: number; t: string }) {
+function FlowDiamond({ k, cx, cy, hw, hh, t }: { k: string; cx: number; cy: number; hw: number; hh: number; t: string }) {
+  const pts = (a: number, b: number) => `${cx},${cy - b} ${cx + a},${cy} ${cx},${cy + b} ${cx - a},${cy}`;
   return (
-    <g className="fl-n fl-dec">
-      <polygon points={`${cx},${cy - hh} ${cx + hw},${cy} ${cx},${cy + hh} ${cx - hw},${cy}`} />
-      <foreignObject x={cx - hw / 2 - 6} y={cy - hh / 2 - 4} width={hw + 12} height={hh + 8}>
-        <div className="fl-tx fl-dtx"><b>{t}</b></div>
-      </foreignObject>
+    <g {...hoverProps(k, t)}>
+      <g className="fl-n fl-dec">
+        <polygon points={pts(hw, hh)} />
+      </g>
+      <Ring k={k} d={<polygon points={pts(hw + 10, hh + 7)} />} />
+      <g className="fl-n fl-dec">
+        <foreignObject x={cx - hw / 2 - 6} y={cy - hh / 2 - 4} width={hw + 12} height={hh + 8}>
+          <div className="fl-tx fl-dtx"><b>{t}</b></div>
+        </foreignObject>
+      </g>
     </g>
+  );
+}
+function FlowCard({ k }: { k: string }) {
+  const c = AI.flow.cards[k], p = CARD_AT[k];
+  return (
+    <div className={`fl-card fl-${p.a}${k === "ask" ? " fl-wide" : ""}`} id={`fl-c-${k}`} role="tooltip" style={{ left: `${((p.x / FW) * 100).toFixed(3)}%`, top: `${((p.y / FH) * 100).toFixed(3)}%` }}>
+      <b>{c.t}</b>
+      {c.s ? <span>{c.s}</span> : null}
+      {c.groups.map((g, i) => (
+        <div className="fl-cg" key={i}>
+          {g.h ? <span className="fl-gh">{g.h}</span> : null}
+          <ol role="list">
+            {g.rows.map((r, j) => <li key={j}><span>{r.l}</span>{r.v ? <em>{r.v}</em> : null}</li>)}
+          </ol>
+        </div>
+      ))}
+      {c.f ? <p>{c.f}</p> : null}
+    </div>
   );
 }
 function FlowList() {
@@ -732,87 +1013,117 @@ function FlowList() {
   );
 }
 function Flow() {
-  const F = AI.flow;
-  /* layout */
-  const d1 = { cx: 300, cy: 330, hw: 88, hh: 62 }, d2 = { cx: 780, cy: 330, hw: 88, hh: 62 };
-  const ask = { x: 0, y: 285, w: 200, h: 90 }, srch = { x: 470, y: 280, w: 180, h: 100 };
-  const nm = { x: 940, y: 236, w: 180, h: 188 }, chk = { x: 690, y: 472, w: 180, h: 120 }, ans = { x: 940, y: 480, w: 180, h: 104 };
-  const web = { x: 440, y: 16, w: 680, h: 134 };
-  const bw = (web.w - 24 - 4 * 8) / 5, by = web.y + 30, bh = web.h - 38;
-  const bx = (i: number) => web.x + 12 + i * (bw + 8);
-  const actX = bx(3) - 5, actW = web.x + web.w - 7 - actX;
+  const F = AI.flow, M = F.motion;
+  const { ask, d1, search: srch, d2, names: nm, check: chk, answer: ans, web } = FL;
+  const actX = siteX(3) - 5, actW = web.x + web.w - 7 - actX;
+  const trails: [string, string][] = [
+    ["a", "M200,330 H212"], ["y1", "M388,330 H470"], ["n1", "M300,392 V440 H671 V330 H692"], ["sd", "M650,330 H692"], ["rd", "M560,280 V150"],
+    ["pr", "M1030,150 V236"], ["y2", "M868,330 H940"], ["n2", "M780,392 V472"], ["la", "M1030,424 V480"], ["ca", "M870,532 H940"],
+  ];
   return (
     <section id="flow" className="sec fl-sec" aria-labelledby="flow-t">
+      <style dangerouslySetInnerHTML={{ __html: FLOW_MOTION.css }} />
       <div className="wrap">
         <div className="sec-head">
           <h2 className="sec-t" id="flow-t">{F.title}</h2>
           <p className="sec-lede">{F.lede}</p>
         </div>
         <figure className="fl-fig">
-          <svg className="fl-svg" viewBox={`0 0 ${FW} ${FH}`} role="img" aria-labelledby="flow-t">
-            <defs>
-              <marker id="fl-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0,0 L10,5 L0,10 z" className="fl-ah" />
-              </marker>
-            </defs>
-            {/* the websites it reads */}
-            <g className="fl-web">
-              <rect x={web.x} y={web.y} width={web.w} height={web.h} rx={10} />
-              <text x={web.x + 12} y={web.y + 21} className="fl-wt">{F.web.t}</text>
-              <rect className="fl-act" x={actX} y={by - 5} width={actW} height={bh + 10} rx={10} />
-              <text x={web.x + web.w - 12} y={web.y + 21} className="fl-at" textAnchor="end">{F.web.act}</text>
-              {F.sites.map((x, i) => (
-                <g key={x.id} className={`fl-site${x.id === "practices" ? " fl-pr" : ""}`}>
-                  <rect x={bx(i)} y={by} width={bw} height={bh} rx={7} />
-                  <foreignObject x={bx(i) + 8} y={by + 6} width={bw - 16} height={bh - 12}>
-                    <div className="fl-stx"><span>{x.label}</span><b>{x.v}</b></div>
-                  </foreignObject>
+          <div className="fl-desk">
+            <div className="fl-stage">
+              <svg className="fl-svg" viewBox={`0 0 ${FW} ${FH}`} role="group" aria-labelledby="flow-t">
+                <defs>
+                  <marker id="fl-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" className="fl-ah" />
+                  </marker>
+                </defs>
+                {/* arrows, and the plum trail that draws over each one as the token passes */}
+                <g className="fl-e">
+                  <path d={`M${ask.x + ask.w},330 H${d1.cx - d1.hw}`} markerEnd="url(#fl-arr)" />
+                  <path d={`M${d1.cx + d1.hw},330 H${srch.x}`} markerEnd="url(#fl-arr)" />
+                  <path d={`M${d1.cx},${d1.cy + d1.hh} V440 H671 V330`} />
+                  <path d={`M${srch.x + srch.w},330 H${d2.cx - d2.hw}`} markerEnd="url(#fl-arr)" />
+                  <path d={`M560,${srch.y} V${web.y + web.h}`} markerEnd="url(#fl-arr)" />
+                  <path d={`M1030,${web.y + web.h} V${nm.y}`} markerEnd="url(#fl-arr)" />
+                  <path d={`M${d2.cx + d2.hw},330 H${nm.x}`} markerEnd="url(#fl-arr)" />
+                  <path d={`M${d2.cx},${d2.cy + d2.hh} V${chk.y}`} markerEnd="url(#fl-arr)" />
+                  <path d={`M1030,${nm.y + nm.h} V${ans.y}`} markerEnd="url(#fl-arr)" />
+                  <path d={`M${chk.x + chk.w},532 H${ans.x}`} markerEnd="url(#fl-arr)" />
                 </g>
-              ))}
-            </g>
-            {/* edges */}
-            <g className="fl-e">
-              <path d={`M${ask.x + ask.w},330 H${d1.cx - d1.hw}`} markerEnd="url(#fl-arr)" />
-              <path d={`M${d1.cx + d1.hw},330 H${srch.x}`} markerEnd="url(#fl-arr)" />
-              <path d={`M${d1.cx},${d1.cy + d1.hh} V440 H671 V330`} />
-              <path d={`M${srch.x + srch.w},330 H${d2.cx - d2.hw}`} markerEnd="url(#fl-arr)" />
-              <path d={`M560,${srch.y} V${web.y + web.h}`} markerEnd="url(#fl-arr)" />
-              <path d={`M1030,${web.y + web.h} V${nm.y}`} markerEnd="url(#fl-arr)" />
-              <path d={`M${d2.cx + d2.hw},330 H${nm.x}`} markerEnd="url(#fl-arr)" />
-              <path d={`M${d2.cx},${d2.cy + d2.hh} V${chk.y}`} markerEnd="url(#fl-arr)" />
-              <path d={`M1030,${nm.y + nm.h} V${ans.y}`} markerEnd="url(#fl-arr)" />
-              <path d={`M${chk.x + chk.w},532 H${ans.x}`} markerEnd="url(#fl-arr)" />
-            </g>
-            <g className="fl-el">
-              <text x={429} y={320} textAnchor="middle" className="fl-b">{F.yes1}</text>
-              <text x={318} y={432}>{F.no1}</text>
-              <text x={572} y={218}>{F.reads}</text>
-              <text x={1020} y={186} textAnchor="end">{F.describes[0]}</text>
-              <text x={1020} y={204} textAnchor="end">{F.describes[1]}</text>
-              <text x={904} y={320} textAnchor="middle" className="fl-b">{F.yes2}</text>
-              <text x={792} y={452} className="fl-b">{F.no2}</text>
-              <text x={1020} y={458} textAnchor="end">{F.toList}</text>
-              <text x={905} y={550} textAnchor="middle">{F.toCheck}</text>
-            </g>
-            {/* nodes */}
-            <FlowBox {...ask} role="ask" t={F.ask.t} s={F.ask.s} pill />
-            <FlowDiamond {...d1} t={F.d1} />
-            <FlowBox {...srch} role="gpt" t={F.search.t} s={F.search.s} />
-            <FlowDiamond {...d2} t={F.d2} />
-            <FlowBox {...nm} role="gpt" t={F.names.t} s={F.names.s} />
-            <FlowBox {...chk} role="gpt" t={F.checklist.t} s={F.checklist.s} />
-            <FlowBox {...ans} role="out" t={F.answer.t} s={F.answer.s} pill />
-            {/* legend */}
-            <g className="fl-lg">
-              <text x={0} y={30} className="fl-lt">{F.legendTitle}</text>
-              {F.legend.map((x, i) => (
-                <g key={x.role} className={`fl-k fl-r-${x.role}`} transform={`translate(0 ${44 + i * 23})`}>
-                  {x.role === "dec" ? <polygon points="9,0 18,8 9,16 0,8" /> : <rect width={18} height={16} rx={x.role === "ask" || x.role === "out" ? 8 : 3} />}
-                  <text x={28} y={12.5}>{x.label}</text>
+                <g className="fl-trs" aria-hidden="true">
+                  {trails.map(([id, d]) => <path key={id} d={d} pathLength={1} className={`fl-tr fl-a fl-x-tr-${id}`} />)}
                 </g>
-              ))}
-            </g>
-          </svg>
+                <g className="fl-el" aria-hidden="true">
+                  <text x={429} y={320} textAnchor="middle" className="fl-b fl-a fl-x-lb-yes1">{F.yes1}</text>
+                  <text x={318} y={432} className="fl-a fl-x-lb-no1">{F.no1}</text>
+                  <text x={572} y={218} className="fl-a fl-x-lb-reads">{F.reads}</text>
+                  <text x={1020} y={186} textAnchor="end" className="fl-a fl-x-lb-desc">{F.describes[0]}</text>
+                  <text x={1020} y={204} textAnchor="end" className="fl-a fl-x-lb-desc">{F.describes[1]}</text>
+                  <text x={904} y={320} textAnchor="middle" className="fl-b fl-a fl-x-lb-yes2">{F.yes2}</text>
+                  <text x={792} y={452} className="fl-b fl-a fl-x-lb-no2">{F.no2}</text>
+                  <text x={1020} y={458} textAnchor="end" className="fl-a fl-x-lb-toList">{F.toList}</text>
+                  <text x={905} y={550} textAnchor="middle" className="fl-a fl-x-lb-toCheck">{F.toCheck}</text>
+                </g>
+                {/* the steps, in reading order so the keyboard follows the flow */}
+                <FlowBox k="ask" {...ask} role="ask" t={F.ask.t} s={F.ask.s} pill />
+                <FlowDiamond k="d1" {...d1} t={F.d1} />
+                <FlowBox k="search" {...srch} role="gpt" t={F.search.t} s={F.search.s} />
+                <g className="fl-web">
+                  <rect x={web.x} y={web.y} width={web.w} height={web.h} rx={10} />
+                  <text x={web.x + 12} y={web.y + 21} className="fl-wt">{F.web.t}</text>
+                  <rect className="fl-act" x={actX} y={SITE_Y - 5} width={actW} height={SITE_H + 10} rx={10} />
+                  <text x={web.x + web.w - 12} y={web.y + 21} className="fl-at" textAnchor="end">{F.web.act}</text>
+                  {F.sites.map((x, i) => (
+                    <g key={x.id} {...hoverProps(x.id, `${x.label}: ${x.v}`)}>
+                      <g className={`fl-site${x.id === "practices" ? " fl-pr" : ""}`}>
+                        <rect x={siteX(i)} y={SITE_Y} width={SITE_W} height={SITE_H} rx={7} />
+                      </g>
+                      <Ring k={`site-${x.id}`} d={<rect x={siteX(i) - 4} y={SITE_Y - 4} width={SITE_W + 8} height={SITE_H + 8} rx={10} />} />
+                      <g className={`fl-site${x.id === "practices" ? " fl-pr" : ""}`}>
+                        <foreignObject x={siteX(i) + 8} y={SITE_Y + 6} width={SITE_W - 16} height={SITE_H - 12}>
+                          <div className="fl-stx"><span>{x.label}</span><b>{x.v}</b></div>
+                        </foreignObject>
+                      </g>
+                    </g>
+                  ))}
+                </g>
+                <FlowDiamond k="d2" {...d2} t={F.d2} />
+                <FlowBox k="names" {...nm} role="gpt" t={F.names.t} s={F.names.s} />
+                <FlowBox k="check" {...chk} role="gpt" t={F.checklist.t} s={F.checklist.s} />
+                <FlowBox k="answer" {...ans} role="out" t={F.answer.t} s={F.answer.s} pill />
+                <g className="fl-lg">
+                  <text x={0} y={30} className="fl-lt">{F.legendTitle}</text>
+                  {F.legend.map((x, i) => (
+                    <g key={x.role} className={`fl-k fl-r-${x.role}`} transform={`translate(0 ${44 + i * 23})`}>
+                      {x.role === "dec" ? <polygon points="9,0 18,8 9,16 0,8" /> : <rect width={18} height={16} rx={x.role === "ask" || x.role === "out" ? 8 : 3} />}
+                      <text x={28} y={12.5}>{x.label}</text>
+                    </g>
+                  ))}
+                </g>
+                {/* the tokens that run the paths */}
+                <g aria-hidden="true">
+                  {["tokA", "tokC"].map((id) => (
+                    <g key={id} className={`fl-a fl-x-${id}`}>
+                      <g className={`fl-tok fl-a fl-x-${id}-o`}>
+                        <circle r={13} className="fl-tok-h" />
+                        <circle r={6} className="fl-tok-c" />
+                      </g>
+                    </g>
+                  ))}
+                </g>
+              </svg>
+              {Object.keys(CARD_AT).map((k) => <FlowCard key={k} k={k} />)}
+            </div>
+            <div className="fl-bar">
+              <input type="checkbox" id="fl-cb" className="fl-cb" aria-label={M.pause} />
+              <label htmlFor="fl-cb" className="fl-pp" aria-hidden="true"><i /><span className="fl-pp-a">{M.pause}</span><span className="fl-pp-b">{M.play}</span></label>
+              <span className="fl-dots" aria-hidden="true">{[1, 2, 3].map((n) => <i key={n} className={`fl-a fl-x-dot${n}`} />)}</span>
+              <span className="fl-caps">
+                <span className="fl-cap fl-cap0 fl-a fl-x-cap0">{M.hint}</span>
+                {M.runs.map((r, i) => <span key={i} className={`fl-cap fl-a fl-x-cap${i + 1}`} aria-hidden="true"><b>{r.n}</b> {r.t}</span>)}
+              </span>
+            </div>
+          </div>
           <details className="tv fl-tv">
             <summary>{F.listLabel}</summary>
             <FlowList />
@@ -1385,8 +1696,6 @@ export default function ChatGPTPage() {
           </ol>
         </div>
       </section>
-
-      <div className="how"><p className="wrap">{C.howTo}</p></div>
 
       <main>
         <Flow />
