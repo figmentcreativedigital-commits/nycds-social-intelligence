@@ -190,7 +190,7 @@ export const AI = {
       { k: "Searches for New York magazine’s list", v: String(NYMAG), c: "of the best dentists in Manhattan" },
     ],
     kinds: { title: "What it searched for", sub: `Share of the ${T.searched} answers that searched; one answer can search for several things` },
-    terms: { title: "The searches it repeated most", sub: `As ChatGPT typed them, with the number of times run` },
+    terms: { title: "The searches ChatGPT ran most often", sub: "Its own web searches while writing its answers, as it typed them, and how many times it ran each" },
   },
 
   sources: {
