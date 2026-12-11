@@ -562,7 +562,7 @@ a { color: inherit; }
 .fl-card li span { overflow-wrap: break-word; min-width: 0; }
 .fl-card li em { font-style: normal; font-size: 12.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fl-card > p { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-.fl-bar { display: flex; align-items: center; gap: 14px; margin-top: 12px; min-height: 32px; }
+.fl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; min-height: 32px; }
 .fl-cb { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .fl-pp { display: inline-flex; align-items: center; gap: 8px; flex: none; height: 32px; padding: 0 13px 0 11px; border: 1px solid var(--rule); border-radius: 16px; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; user-select: none; }
 .fl-pp:hover { border-color: var(--plum); }
@@ -571,15 +571,19 @@ a { color: inherit; }
 .fl-cb:checked + .fl-pp i { width: 0; height: 0; border: 0; border-left: 10px solid var(--plum); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 .fl-pp-b, .fl-cb:checked + .fl-pp .fl-pp-a { display: none; }
 .fl-cb:checked + .fl-pp .fl-pp-b { display: inline; }
-.fl-dots { display: inline-flex; gap: 5px; flex: none; }
-.fl-dots i { display: block; width: 7px; height: 7px; border-radius: 4px; background-color: #CFD0D1; }
-.fl-caps { display: grid; flex: 1; min-width: 0; }
+.fl-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fl-ml { font-size: 13px; color: var(--muted); margin: 0 2px 0 6px; }
+.fl-pb { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border: 1px solid #CFD0D1; border-radius: 16px; font-size: 13px; font-weight: 600; color: #3A3A3E; cursor: pointer; user-select: none; }
+.fl-pb:hover { border-color: var(--plum); }
+.fl-pb b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--wash); color: var(--plum); font-size: 11.5px; font-weight: 700; }
+.fl-mr { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.fl-pb:has(.fl-mr:checked) { background: var(--plum); border-color: var(--plum); color: #fff; }
+.fl-pb:has(.fl-mr:checked) b { background: rgba(255,255,255,.2); color: #fff; }
+.fl-pb:has(.fl-mr:focus-visible) { outline: 2px solid var(--plum); outline-offset: 2px; }
+.fl-caps { display: grid; margin-top: 10px; min-height: 20px; }
 .fl-cap { grid-area: 1 / 1; font-size: 14px; line-height: 1.4; color: var(--muted); opacity: 0; }
 .fl-cap b { font-weight: 600; color: var(--ink); margin-right: 4px; }
 .fl-cap0 { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .fl-pp, .fl-dots { display: none; }
-}
 @media (max-width: 900px) {
   .fl-desk, .fl-tv { display: none; }
   .fl-m { display: block; }
@@ -636,7 +640,7 @@ a { color: inherit; }
 .foot img { width: 44px; height: 44px; display: block; opacity: .9; }
 
 @media print {
-  .qp-card, .fl-card, .fl-bar { display: none !important; }
+  .qp-card, .fl-card, .fl-bar, .fl-caps { display: none !important; }
   .fl-a { animation: none !important; }
   .qp-pop { border-bottom: 0; }
   .top, .links, .tv, .hero-wm, .hero-go { display: none; }
@@ -776,12 +780,14 @@ const CARD_AT: Record<string, { x: number; y: number; a: "lt" | "ct" | "rt" | "r
   answer: { x: FW, y: 468, a: "rb" },
 };
 
-/* the timeline: 3 runs, then a rest. The token is hidden while a step works, and runs each
-   arrow as a leg; the trail on that arrow draws over exactly the same time. */
-const FLOW_MOTION = (() => {
-  const V = 260; /* chart units per second */
+/* the timeline: the runs asked for, then a rest. The token is hidden while a step works, and
+   runs each arrow as a leg; the trail on that arrow draws over exactly the same time. Built 4
+   times: all 3 paths in turn (the default), and each path on its own for the Play buttons. */
+const motionFor = (runs: number[]) => {
+  const V = 260; /* chart units per second, before the slow-down below */
+  const S = 1.7; /* Walter, Dec 11: slower, so each step can be read. Stretches every time below. */
   const T: Record<string, [number, string][]> = {};
-  const add = (id: string, t: number, css: string) => { (T[id] ||= []).push([t, css]); };
+  const add = (id: string, t: number, css: string) => { (T[id] ||= []).push([t * S, css]); };
   const len = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const at = (p: Pt) => `transform:translate(${p[0]}px,${p[1]}px)`;
   const leg = (tok: string, t0: number, pts: Pt[]) => {
@@ -830,10 +836,10 @@ const FLOW_MOTION = (() => {
     add(`cap${n}`, a + 0.35, "opacity:1;transform:translateY(0)");
     add(`cap${n}`, b, "opacity:1;transform:translateY(0)");
     add(`cap${n}`, b + 0.35, "opacity:0;transform:translateY(-4px)");
-    add(`dot${n}`, a, "width:7px;background-color:#CFD0D1");
-    add(`dot${n}`, a + 0.35, "width:22px;background-color:#6F5060");
-    add(`dot${n}`, b, "width:22px;background-color:#6F5060");
-    add(`dot${n}`, b + 0.35, "width:7px;background-color:#CFD0D1");
+    add(`btn${n}`, a, "border-color:#CFD0D1;color:#3A3A3E");
+    add(`btn${n}`, a + 0.35, "border-color:#6F5060;color:#6F5060");
+    add(`btn${n}`, b, "border-color:#6F5060;color:#6F5060");
+    add(`btn${n}`, b + 0.35, "border-color:#CFD0D1;color:#3A3A3E");
   };
   const sweep = (t: number, end: number, step: number) => SITE_IDS.forEach((id, i) => light(`site-${id}`, t + i * step, end));
   const E: Record<string, Pt[]> = {
@@ -843,8 +849,7 @@ const FLOW_MOTION = (() => {
   };
 
   /* run 1: a list question. It searches, reads, decides yes, names practices. */
-  let r = 0.8;
-  lit = new Set();
+  const run1 = (r: number) => {
   const a0 = r + 0.3, a1 = leg("tokA", a0, E.a);
   const y1s = a1 + 0.45, y1e = leg("tokA", y1s, E.y1);
   const rds = y1e + 0.35, rde = leg("tokA", rds, E.rd);
@@ -865,10 +870,11 @@ const FLOW_MOTION = (() => {
   light("names", nm, e1);
   label("toList", las, e1); trail("la", las, lae, e1); light("answer", lae, e1);
   caption(1, r - 0.3, e1);
+  return e1;
+  };
 
   /* run 2: the cosmetic and high-tech questions. Same start, then no: a checklist. */
-  r = e1 + 0.9;
-  lit = new Set();
+  const run2 = (r: number) => {
   const b0 = r + 0.3, b1 = leg("tokA", b0, E.a);
   const by1s = b1 + 0.4, by1e = leg("tokA", by1s, E.y1);
   const brds = by1e + 0.3, brde = leg("tokA", brds, E.rd);
@@ -886,19 +892,26 @@ const FLOW_MOTION = (() => {
   label("no2", bn2s, e2); trail("n2", bn2s, bn2e, e2); light("check", bn2e, e2);
   label("toCheck", bcas, e2); trail("ca", bcas, bcae, e2); light("answer", bcae, e2);
   caption(2, r - 0.3, e2);
+  return e2;
+  };
 
   /* run 3: no search. It answers from what it knows and goes straight to the second choice. */
-  r = e2 + 0.9;
-  lit = new Set();
+  const run3 = (r: number) => {
   const c0 = r + 0.3, c1 = leg("tokA", c0, E.a);
   const n1s = c1 + 0.5, n1e = leg("tokA", n1s, E.n1);
   const e3 = n1e + 1.5;
   light("ask", r, e3); trail("a", c0, c1, e3); light("d1", c1, e3);
   label("no1", n1s, e3); trail("n1", n1s, n1e, e3); light("d2", n1e, e3);
   caption(3, r - 0.3, e3);
+  return e3;
+  };
+
+  const RUN: Record<number, (r: number) => number> = { 1: run1, 2: run2, 3: run3 };
+  let r = 0.8, e3 = 0;
+  for (const k of runs) { lit = new Set(); e3 = RUN[k](r); r = e3 + 0.9; }
 
   /* the hint shows at rest */
-  const L = e3 + 3;
+  const L = e3 + (runs.length > 1 ? 3 : 2);
   add("cap0", 0.15, "opacity:1;transform:translateY(0)");
   add("cap0", 0.45, "opacity:0;transform:translateY(-4px)");
   add("cap0", e3 + 0.4, "opacity:0;transform:translateY(4px)");
@@ -912,26 +925,44 @@ const FLOW_MOTION = (() => {
     : id.startsWith("lb-") ? `fill:${LB_BASE[id.slice(3)] ?? "#5F6267"}`
     : id === "cap0" ? "opacity:1;transform:translateY(0)"
     : id.startsWith("cap") ? "opacity:0;transform:translateY(4px)"
-    : "width:7px;background-color:#CFD0D1";
+    : "border-color:#CFD0D1;color:#3A3A3E";
+  return { T, L: L * S, rest };
+};
+
+/* mode 0 plays all 3 paths and is the default; modes 1 to 3 play one path, chosen with the Play
+   buttons (radio inputs, so no script). Modes 1 to 3 also run for visitors who turn motion off,
+   since they asked for them; mode 0 doesn't. Hovering a step stops whichever is playing. */
+const FLOW_MOTION = (() => {
   let css = "";
-  for (const [id, frames] of Object.entries(T)) {
-    frames.sort((x, y) => x[0] - y[0]);
-    let last = 0, body = `0%{${rest(id)}}`;
-    for (const [t, d] of frames) {
-      let p = Math.max(0.001, Math.min(99.999, (t / L) * 100));
-      if (p <= last) p = last + 0.001;
-      last = p;
-      body += `${p.toFixed(3)}%{${d}}`;
+  const L: number[] = [];
+  [[1, 2, 3], [1], [2], [3]].forEach((runs, m) => {
+    const M = motionFor(runs);
+    L.push(M.L);
+    if (m) css += `.fl-fig:has(.fl-m${m}:checked) .fl-a{animation-name:none}\n`;
+    for (const [id, frames] of Object.entries(M.T)) {
+      if (m && id.startsWith("btn")) continue; /* a chosen path's button stays filled */
+      frames.sort((x, y) => x[0] - y[0]);
+      let last = 0, body = `0%{${M.rest(id)}}`;
+      for (const [t, d] of frames) {
+        let p = Math.max(0.001, Math.min(99.999, (t / M.L) * 100));
+        if (p <= last) p = last + 0.001;
+        last = p;
+        body += `${p.toFixed(3)}%{${d}}`;
+      }
+      body += `100%{${M.rest(id)}}`;
+      const name = `fl${m || ""}-${id}`;
+      css += `@keyframes ${name}{${body}}${m ? `.fl-fig:has(.fl-m${m}:checked) ` : ""}.fl-x-${id}{animation-name:${name}}\n`;
     }
-    body += `100%{${rest(id)}}`;
-    css += `@keyframes fl-${id}{${body}}.fl-x-${id}{animation-name:fl-${id}}\n`;
-  }
+  });
   const cards = Object.keys(CARD_AT).map((k) => `.fl-stage:has(.fl-h-${k}:is(:hover,:focus-visible)) #fl-c-${k}{display:block}`).join("\n");
   css += `${cards}
+.fl-fig .fl-a { animation-timing-function: linear; animation-iteration-count: infinite; }
 @media (prefers-reduced-motion: no-preference) {
-  .fl-fig:not(:has(.fl-h:hover, .fl-h:focus-visible)) .fl-a { animation-duration: ${L.toFixed(2)}s; animation-timing-function: linear; animation-iteration-count: infinite; }
-  .fl-fig:has(.fl-cb:checked) .fl-a { animation-play-state: paused; }
-}`;
+  .fl-fig:has(.fl-m0:checked) .fl-a { animation-duration: ${L[0].toFixed(2)}s; }
+}
+${[1, 2, 3].map((m) => `.fl-fig:has(.fl-m${m}:checked) .fl-a { animation-duration: ${L[m].toFixed(2)}s; }`).join("\n")}
+.fl-fig:has(.fl-h:hover, .fl-h:focus-visible) .fl-a { animation-duration: 0s; }
+.fl-fig:has(.fl-cb:checked) .fl-a { animation-play-state: paused; }`;
   return { css, L };
 })();
 
@@ -1121,11 +1152,19 @@ function Flow() {
             <div className="fl-bar">
               <input type="checkbox" id="fl-cb" className="fl-cb" aria-label={M.pause} />
               <label htmlFor="fl-cb" className="fl-pp" aria-hidden="true"><i /><span className="fl-pp-a">{M.pause}</span><span className="fl-pp-b">{M.play}</span></label>
-              <span className="fl-dots" aria-hidden="true">{[1, 2, 3].map((n) => <i key={n} className={`fl-a fl-x-dot${n}`} />)}</span>
-              <span className="fl-caps">
-                <span className="fl-cap fl-cap0 fl-a fl-x-cap0">{M.hint}</span>
-                {M.runs.map((r, i) => <span key={i} className={`fl-cap fl-a fl-x-cap${i + 1}`} aria-hidden="true"><b>{r.n}</b> {r.t}</span>)}
-              </span>
+              <div className="fl-modes" role="radiogroup" aria-label={M.modesLabel}>
+                <span className="fl-ml" aria-hidden="true">{M.modesLabel}</span>
+                {M.modes.map((x, m) => (
+                  <label key={m} className={`fl-pb${m ? ` fl-a fl-x-btn${m}` : ""}`}>
+                    <input type="radio" name="fl-mode" className={`fl-mr fl-m${m}`} defaultChecked={m === 0} />
+                    {m ? <b>{m}</b> : null}{x}
+                  </label>
+                ))}
+              </div>
+            </div>
+            <div className="fl-caps">
+              <span className="fl-cap fl-cap0 fl-a fl-x-cap0">{M.hint}</span>
+              {M.runs.map((r, i) => <span key={i} className={`fl-cap fl-a fl-x-cap${i + 1}`} aria-hidden="true"><b>{r.n}</b> {r.t}</span>)}
             </div>
           </div>
           <details className="tv fl-tv">

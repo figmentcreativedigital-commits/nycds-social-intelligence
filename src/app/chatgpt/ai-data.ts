@@ -182,6 +182,8 @@ export const AI = {
       pause: "Pause",
       play: "Play",
       hint: "Hover over a step for details.",
+      modesLabel: "Play",
+      modes: ["All 3", "List questions", "Cosmetic and high-tech", "Skips the search"],
       runs: [
         { n: "1 of 3", t: "The 3 list questions: it searches, reads, then names about 5 practices with reasons." },
         { n: "2 of 3", t: "The cosmetic and high-tech questions: it usually gives a checklist instead of a list." },
