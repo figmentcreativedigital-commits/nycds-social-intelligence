@@ -110,6 +110,10 @@ const qshare = (q: string, k: string) => (CITED.byQuestion.find((b) => b.id === 
 const lead = (d: string) => CITED.leaders.find((l) => l.domain === d)!;
 const L209 = lead("209nycdental.com"), LWV = lead("westvillagedentalstudio.com"), LKOP = lead("koppelmandental.com"), LCDN = lead("centredentalnyc.com");
 const SW = CITED.sweep;
+/* Google reviews today: the homepage widget's Google sources, read Dec 11 (Walter: the widget is the
+   authoritative total). The static line on Home ("Rated 5.0 Stars on Google (370)") and the homepage
+   markup (reviewCount 370, set Dec 8) have not been updated, so the report no longer quotes them. */
+const GREV = 374, GREV_ON = "December 11";
 
 export const QUESTION_LABEL: Record<string, string> = {
   best: "Best practices",
@@ -474,14 +478,14 @@ export const AI = {
         {
           t: "Reviews and ratings",
           seen: `${pct(reason("reviews").share)} of mentions cite a practice’s reviews or rating.`,
-          has: "Home and About show the practice’s Google reviews: Rated 5.0 Stars on Google (370).",
+          has: `Home and About show the practice’s Google reviews: ${GREV} on ${GREV_ON}, rated 5.0.`,
         },
       ],
       source: "NYC Dental Smiles details from nycdentalsmiles.com, read November 17, 2026; reviews read December 8, 2026.",
     },
     internal: [
       `Yoast’s dashboard has marked NYC Dental Smiles “Found” in ${N.yoastFound} of these answers; none of them names the practice (Data notes). The client text doesn’t mention it.`,
-      "The reviews row uses the 370 Google reviews on Home and About (widget added Dec 4). The homepage markup said 344 until December 8, when it was set to 370; the default description no longer gives a count.",
+      `The reviews row uses the widget’s ${GREV} Google reviews (${GREV_ON}: Plaza District 307, Lenox Hill 60, Murray Hill 7). The static line on Home still reads Rated 5.0 Stars on Google (370), and the homepage markup’s reviewCount is still 370 (set December 8, up from 344); both need updating, or the line could drop the count. The default description no longer gives a count.`,
       `Recognition is left out of the table: training, credentials and awards come up in ${pct(reason("credentials").share)} of mentions. Dr. El Chaar’s Manhattan Magazine Top Doctor 2025 is a different list from the New York magazine list ChatGPT searched (${NYMAG} times).`,
       "After What gets a practice named come 2 breakouts: the practice websites ChatGPT cites, with what to build into nycdentalsmiles.com, and the site work so far, whose internal box lists what is still open.",
     ],
@@ -551,12 +555,12 @@ export const AI = {
       sub: `What the cited sites have, and where nycdentalsmiles.com stands on ${CITED.checkedOn}`,
       cols: ["What the cited sites have", "nycdentalsmiles.com", "Status"],
       rows: [
-        { t: "Structured data for the practice, its offices and its rating", has: `Dentist markup for all ${SITE.llms.offices.length} offices and the 5.0 rating from ${SITE.homepageRating} Google reviews (December 8)`, s: "In place" },
+        { t: "Structured data for the practice, its offices and its rating", has: `Dentist markup for all ${SITE.llms.offices.length} offices and the 5.0 Google rating (December 8)`, s: "In place" },
         { t: "An llms.txt file", has: `${SITE.llms.kb} KB, covering the services, the doctors, the offices and common questions (updated ${SITE.llms.updated})`, s: "In place" },
         { t: "AI crawlers allowed", has: "robots.txt lets every crawler in, AI tools included", s: "In place" },
         { t: "Titles that name the treatment and the place", has: `15 core pages, such as Dental Implants in Manhattan (December 8)`, s: "In place" },
         { t: "Treatment pages with answered questions", has: `${SITE.services.length} service pages of ${fmt(Math.min(...SITE.services.map((x) => x.words)))} to ${fmt(Math.max(...SITE.services.map((x) => x.words)))} words, ${SITE.faqQuestions} answered questions`, s: "In place" },
-        { t: "Google reviews in volume, shown on the site", has: `5.0 from ${SITE.homepageRating} reviews on Home and About`, s: "In place" },
+        { t: "Google reviews in volume, shown on the site", has: `5.0 from ${GREV} reviews (${GREV_ON}), shown on Home and About`, s: "In place" },
         { t: "A technology page naming each system by brand and model", has: pick(`/technology/ lists ${CITED.nycds.techPage.systems} systems in about ${CITED.nycds.techPage.words} words, without models or answered questions`, `/technology/ lists ${CITED.nycds.techPage.systems} systems; brands, models and answered questions come next`), s: "Recommended" },
         { t: "A page for each office", has: pick(`The ${SITE.llms.offices.length} offices share one Locations page`, `The ${SITE.llms.offices.length} offices are on one Locations page today`), s: "Recommended" },
         { t: "Profiles on Zocdoc, Yelp and Healthgrades", has: pick("None found under the NYC Dental Smiles name (Dec 8 and 9 searches)", "Not set up under the NYC Dental Smiles name yet"), s: "Recommended" },
@@ -581,7 +585,7 @@ export const AI = {
         },
         {
           t: "Put the key facts in plain sentences on the homepage",
-          b: `Founded in 1999; the number of doctors and specialties; 5.0 from ${SITE.homepageRating} Google reviews; the ${SITE.llms.offices.length} neighborhoods; the hours; the in-house lab; Dr. El Chaar’s faculty title at Penn Dental Medicine. Text near the top of the page, not inside images.`,
+          b: `Founded in 1999; the number of doctors and specialties; the Google rating and review count (5.0 from ${GREV} on ${GREV_ON}); the ${SITE.llms.offices.length} neighborhoods; the hours; the in-house lab; Dr. El Chaar’s faculty title at Penn Dental Medicine. Text near the top of the page, not inside images.`,
           why: `Homepages draw ${pct(ptype("home").share)} of practice-site citations, most of them for the best-practices and top-rated questions.`,
           needs: "",
         },
@@ -669,12 +673,12 @@ export const AI = {
           { d: "Nov 30", t: "Book with your doctor", b: "Each doctor’s page has a Book with Dr. button that opens that doctor’s office calendar.", tag: "Pages" },
         ] },
         { m: "December 2026", items: [
-          { d: "Dec 4", t: "Google reviews on the site", b: "Home and About show the practice’s Google reviews, with the line Rated 5.0 Stars on Google (370).", tag: "Reviews" },
+          { d: "Dec 4", t: "Google reviews on the site", b: "Home and About show the practice’s Google reviews and its 5.0 rating.", tag: "Reviews" },
           { d: "Dec", t: "A single name on every Google listing", b: "The 4 office listings read NYC Dental Smiles with the neighborhood: Plaza District, Murray Hill, Lenox Hill and 5th Avenue.", tag: "Listings" },
           { d: "Dec 7", t: "58 weeks of ChatGPT answers read", b: "This report.", tag: "Audit" },
-          { d: "Dec 8", t: "Homepage markup, old addresses and page titles", b: `The homepage’s structured data now lists each office’s phone number and the 370-review rating. ${SITE.sweep.plainOf - 1 + SITE.sweep.regexOf} more old addresses, such as /contact and /our-team, land on the right pages, and the menu’s Locations link goes straight to the page. 15 core pages have new titles that name the service and Manhattan, such as Dental Implants in Manhattan.`, tag: "Access" },
+          { d: "Dec 8", t: "Homepage markup, old addresses and page titles", b: `The homepage’s structured data now lists each office’s phone number and the Google rating. ${SITE.sweep.plainOf - 1 + SITE.sweep.regexOf} more old addresses, such as /contact and /our-team, land on the right pages, and the menu’s Locations link goes straight to the page. 15 core pages have new titles that name the service and Manhattan, such as Dental Implants in Manhattan.`, tag: "Access" },
           { d: "Dec 8", t: "One main heading per page, and clearer links", b: "Home, About, Why NYC Dental Smiles, Our Doctors and every blog post now have a single main heading, with the design unchanged. On Our Doctors it now reads Our Dentists in Manhattan. The homepage markup now uses the same references as the doctor and service pages and lists the 7 current doctors. The footer links to Doctors, Technology and the Blog, and the author archive and booking page are kept out of search.", tag: "Structure" },
-          { d: "Dec 8", t: "An updated guide for AI tools", b: `The new llms.txt went live, with the 5.0 rating from ${SITE.homepageRating} Google reviews and the date it was updated.`, tag: "Access" },
+          { d: "Dec 8", t: "An updated guide for AI tools", b: "The new llms.txt went live, with the 5.0 Google rating and the date it was updated.", tag: "Access" },
           { d: "Dec 8", t: "Cookie banner switched", b: "Johana replaced CookieAdmin with WPConsent, so GA4 can count visits fully again (undercounting since Sep 30). Checked live on Dec 9.", tag: "Measurement", internal: true },
           { d: "Dec 8", t: "Image descriptions", b: "42 photos and illustrations now carry written descriptions that search engines, AI tools and screen readers can read: the 4 office illustrations with their addresses, the technology photos, the doctor videos and Dr. Farahani’s before-and-after cases. The footer’s Locations link now goes to the Locations page.", tag: "Access" },
         ] },
@@ -695,14 +699,14 @@ export const AI = {
         { t: "Answered questions", v: String(SITE.faqQuestions), b: "Marked up on the 6 service pages, 6 or 7 each." },
         { t: "Doctor profiles", v: String(SITE.doctors), b: `${SITE.doctorWords[0]} to ${SITE.doctorWords[1]} words each, with credentials and a booking button.` },
         { t: "Old addresses forwarded", v: String(SITE.oldDoctorRedirects.ok + SITE.sweep.plainOk + SITE.sweep.regexOk), b: "Former doctor pages and old addresses such as /contact and /our-team land on the right pages." },
-        { t: "Google reviews on the site", v: "370", b: "Rated 5.0, on Home and About." },
+        { t: "Google reviews", v: String(GREV), b: `Rated 5.0 on ${GREV_ON}, shown on Home and About.` },
         { t: "A single name on Google", v: "4", b: "Office listings named NYC Dental Smiles with the neighborhood." },
       ],
     },
     open: {
       title: "Still open on the site",
       items: [
-        { t: "The Manhattan guide", b: "/choosing-a-dentist-in-manhattan/ returns 404: the page built on November 17 for the 5 tracked questions isn’t published. Held on December 8; its review line needs 370 before it goes live." },
+        { t: "The Manhattan guide", b: `/choosing-a-dentist-in-manhattan/ returns 404: the page built on November 17 for the 5 tracked questions isn’t published. Held on December 8; its review line needs the current count (${GREV} on ${GREV_ON}) before it goes live.` },
         { t: "No office pages", b: "The 4 offices share /locations/. The homepage markup now points each office to /locations/#murray-hill and so on, the same IDs the doctor and service pages use. 66% of ChatGPT’s mentions name the neighborhood." },
         { t: "Titles and descriptions", b: `Done December 8 for 15 core pages (Home is now “${SITE.homepageTitle}”), and the default description no longer gives a review count. The “NYC Dental Smile” typo in 5 post titles was fixed too (${SITE.singularBrandTitles} left). The ${SITE.defaultDescriptions} pages on the default description are the legal pages, which is fine.` },
         { t: "Headings", b: `Fixed December 8: Home, About, Why NYCDS, Our Doctors and every post now have 1 H1, with the design unchanged (2 classes in the global styles CSS, nycds-h1-look and nycds-h2-look, keep the old sizes). Our Doctors’ H1 is “Our Dentists in Manhattan” (it was the H2 “Trusted Team”). Only the ${SITE.noH1} legal pages have none: ${SITE.noH1Pages.join(", ")}.` },
@@ -728,8 +732,8 @@ export const AI = {
     title: "Next moves",
     lede: "Suggested from this read. Nothing here has started; each needs a go-ahead, and some need the practice’s input.",
     items: [
-      { t: "Publish the Manhattan guide", b: "“Choosing a dentist in Manhattan” (built Nov 17, claude/nycds/manhattan-guide) answers these exact 5 questions in the form ChatGPT quotes. Change its review line to 370 first (held on Dec 8). Its brief cited Yoast’s “1 of 5 found” baseline; that was a false match (Data notes), but the page targets the right questions either way." },
-      { t: "Put the repeated facts on the NYCDS pages in plain text", b: "Each office’s neighborhood in its page title and first line (66% of mentions carry one), the 35th Street lab and its equipment by name and count, the specialists by name, opening hours, Dr. El Chaar’s Top Doctor recognition, and the Google rating (5.0, 370 reviews)." },
+      { t: "Publish the Manhattan guide", b: `“Choosing a dentist in Manhattan” (built Nov 17, claude/nycds/manhattan-guide) answers these exact 5 questions in the form ChatGPT quotes. Change its review line to the current count first (${GREV} on ${GREV_ON}; held on Dec 8). Its brief cited Yoast’s “1 of 5 found” baseline; that was a false match (Data notes), but the page targets the right questions either way.` },
+      { t: "Put the repeated facts on the NYCDS pages in plain text", b: `Each office’s neighborhood in its page title and first line (66% of mentions carry one), the 35th Street lab and its equipment by name and count, the specialists by name, opening hours, Dr. El Chaar’s Top Doctor recognition, and the Google rating (5.0, ${GREV} reviews on ${GREV_ON}).` },
       { t: "Check the listings ChatGPT reads", b: `Zocdoc (cited ${zocdoc.weeks} of ${FIG.weeks} weeks), ADA Find-a-Dentist (searched ${ADA} times, cited ${FIG.topSites.find((x) => x.domain === "findadentist.ada.org")!.weeks} weeks), Yelp (searched ${YELP} times) and Healthgrades: one consistent practice name, all 4 offices, the services and the doctors. A December 8 web search found no profile under NYC Dental Smiles on Zocdoc, Yelp or Healthgrades, and older listings still read “Edgard El Chaar DDS PC” at 67 Park Ave (WebMD, Vitals, NewPatients).` },
       { t: "Get on the “best dentist” lists ChatGPT searches", b: `New York magazine’s list was searched ${NYMAG} times (it is not the Manhattan Magazine list Dr. El Chaar is on). Look at its timing and nomination route for the NYCDS doctors. Awards come up in only ${pct(reason("credentials").share)} of mentions, so this is a smaller lever than the website and listings.` },
       { t: "Ask Yoast to fix the brand match", b: `Its “Found” flag matches generic words (see Data notes). Ask for exact matching on “NYC Dental Smiles”, “New York City Dental Smiles” and the doctors’ full names. Until then, check each “Found” against the answer before reporting it.` },
