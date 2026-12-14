@@ -739,13 +739,13 @@ function RankBars({ rows, max, wide }: { rows: Bar[]; max: number; wide?: boolea
   );
 }
 
-function Chapter({ id, n, title, h, b, pts, cards, wash, figs, wide }: { id: string; n: string; title: string; h: string; b: string; pts?: readonly string[]; cards: readonly Card[]; wash?: boolean; figs: React.ReactNode; wide?: React.ReactNode }) {
+function Chapter({ id, n, title, h, b, pts, cards, wash, figs, wide }: { id: string; n: string; title: string; h?: string; b: string; pts?: readonly string[]; cards: readonly Card[]; wash?: boolean; figs: React.ReactNode; wide?: React.ReactNode }) {
   return (
     <section id={id} className={`ch${wash ? " ch-wash" : ""}`} aria-labelledby={`${id}-t`}>
       <div className="wrap ch-grid">
         <div className="ch-text">
           <h2 className="ch-k" id={`${id}-t`}><span className="ch-n">{n}</span> {title}</h2>
-          <h3 className="ch-t">{h}</h3>
+          {h ? <h3 className="ch-t">{h}</h3> : null}
           <p className="ch-b">{b}</p>
           {pts ? <ul className="ch-pts" role="list">{pts.map((x, i) => <li key={i}>{x}</li>)}</ul> : null}
           <Figures cards={cards} />

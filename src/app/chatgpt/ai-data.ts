@@ -110,10 +110,11 @@ const qshare = (q: string, k: string) => (CITED.byQuestion.find((b) => b.id === 
 const lead = (d: string) => CITED.leaders.find((l) => l.domain === d)!;
 const L209 = lead("209nycdental.com"), LWV = lead("westvillagedentalstudio.com"), LKOP = lead("koppelmandental.com"), LCDN = lead("centredentalnyc.com");
 const SW = CITED.sweep;
-/* Google reviews today: the homepage widget's Google sources, read Dec 11 (Walter: the widget is the
-   authoritative total). The static line on Home ("Rated 5.0 Stars on Google (370)") and the homepage
-   markup (reviewCount 370, set Dec 8) have not been updated, so the report no longer quotes them. */
-const GREV = 374, GREV_ON = "December 11";
+/* Google reviews today: Google's own total across the 3 Business Profiles, read Dec 11 (Plaza District 308,
+   Lenox Hill 61, Murray Hill 7). It is the figure the rating line on Home and About shows: since Dec 11 a
+   WPCode snippet refreshes that line once a day from the Places API. The reviews widget showed 374 the
+   same day. The homepage markup carries no review count (aggregateRating removed Dec 11). */
+const GREV = 376, GREV_ON = "December 11";
 
 export const QUESTION_LABEL: Record<string, string> = {
   best: "Best practices",
@@ -297,7 +298,6 @@ export const AI = {
   questions: {
     n: "01",
     title: "The questions",
-    h: "3 of the 5 questions get a list of practices. The other 2 mostly get advice.",
     b: "The list answers are where ChatGPT recommends practices. The checklists tell patients what to look for.",
     pts: [
       `Best practices, modern treatments and top-rated services: practices named in ${listNamed} of ${listAnswers} answers, about 5 each`,
@@ -332,8 +332,7 @@ export const AI = {
   searches: {
     n: "02",
     title: "What it looks up",
-    h: "ChatGPT searches before most answers: review sites, “best dentist” lists and directories.",
-    b: "It looks where a patient would, and it runs many of the same searches week after week.",
+    b: "ChatGPT looks where a patient would, and it runs many of the same searches week after week.",
     pts: [
       `Searched first in ${T.searched} of ${T.searchBase} answers (${share(T.searched, T.searchBase)}) since ${SEARCH_FROM}`,
       `${T.searchesPerSearchingAnswer} searches per answer on average`,
@@ -354,8 +353,7 @@ export const AI = {
   sources: {
     n: "03",
     title: "What it reads",
-    h: "ChatGPT cites practice websites more than any other source.",
-    b: "When it describes a practice, it is usually reading that practice’s own website.",
+    b: "When ChatGPT describes a practice, it is usually reading that practice’s own website.",
     pts: [
       `${fmt(T.citations)} sources from ${T.sites} websites`,
       `Practice websites: ${fmt(kind("practices").citations)} citations (${pct(kind("practices").share)}) from ${T.practiceSites} sites`,
@@ -376,7 +374,6 @@ export const AI = {
   names: {
     n: "04",
     title: "Who it names",
-    h: `${T.practicesNamed} practices have been named, ${once} of them only once.`,
     b: `Each question has its own leaders, and 2 newer practices lead the last ${FIG.recent.weeks} weeks.`,
     pts: [
       `The 10 most-named hold ${pct(T.top10share)} of all mentions`,
@@ -413,8 +410,7 @@ export const AI = {
   reasons: {
     n: "05",
     title: "Why",
-    h: "The reasons it gives most often: the neighborhood, the treatments and the technology.",
-    b: "It adds a line or two about each practice it names. Most of the detail comes from the practice’s own pages: counts, named tools and opening hours.",
+    b: "ChatGPT adds a line or two about each practice it names. Most of the detail comes from the practice’s own pages: counts, named tools and opening hours.",
     pts: [
       `${fmt(FIG.reasons.mentions)} mentions read`,
       `${pct(reason("location").share)} give the neighborhood`,
@@ -478,14 +474,14 @@ export const AI = {
         {
           t: "Reviews and ratings",
           seen: `${pct(reason("reviews").share)} of mentions cite a practice’s reviews or rating.`,
-          has: `Home and About show the practice’s Google reviews: ${GREV} on ${GREV_ON}, rated 5.0.`,
+          has: `Home and About show the Google rating and review count, updated daily: 5.0 from ${GREV} reviews on ${GREV_ON}.`,
         },
       ],
-      source: "NYC Dental Smiles details from nycdentalsmiles.com, read November 17, 2026; reviews read December 8, 2026.",
+      source: "NYC Dental Smiles details from nycdentalsmiles.com, read November 17, 2026; reviews read December 11, 2026.",
     },
     internal: [
       `Yoast’s dashboard has marked NYC Dental Smiles “Found” in ${N.yoastFound} of these answers; none of them names the practice (Data notes). The client text doesn’t mention it.`,
-      `The reviews row uses the widget’s ${GREV} Google reviews (${GREV_ON}: Plaza District 307, Lenox Hill 60, Murray Hill 7). On December 11 Walter took the count off the site: the line on Home and About reads Rated 5.0 Stars on Google, and the homepage markup’s aggregateRating (reviewCount 370) was removed. llms.txt still says 370 (Johana). The default description no longer gives a count.`,
+      `The reviews row uses Google’s own count, the one the site shows: ${GREV} on ${GREV_ON} (Plaza District 308, Lenox Hill 61, Murray Hill 7). The reviews widget showed 374 the same day. Since December 11 a WPCode snippet refreshes the line on Home and About once a day from Google’s Places API. The Google Cloud billing account is a free trial that ends January 22, 2027; after that the count stops updating unless billing is upgraded. The homepage markup carries no review count (aggregateRating removed December 11). llms.txt still says 370 (Johana). The default description gives no count.`,
       `Recognition is left out of the table: training, credentials and awards come up in ${pct(reason("credentials").share)} of mentions. Dr. El Chaar’s Manhattan Magazine Top Doctor 2025 is a different list from the New York magazine list ChatGPT searched (${NYMAG} times).`,
       "After What gets a practice named come 2 breakouts: the practice websites ChatGPT cites, with what to build into nycdentalsmiles.com, and the site work so far, whose internal box lists what is still open.",
     ],
@@ -560,7 +556,7 @@ export const AI = {
         { t: "AI crawlers allowed", has: "robots.txt lets every crawler in, AI tools included", s: "In place" },
         { t: "Titles that name the treatment and the place", has: `15 core pages, such as Dental Implants in Manhattan (December 8)`, s: "In place" },
         { t: "Treatment pages with answered questions", has: `${SITE.services.length} service pages of ${fmt(Math.min(...SITE.services.map((x) => x.words)))} to ${fmt(Math.max(...SITE.services.map((x) => x.words)))} words, ${SITE.faqQuestions} answered questions`, s: "In place" },
-        { t: "Google reviews in volume, shown on the site", has: `5.0 from ${GREV} reviews (${GREV_ON}), shown on Home and About`, s: "In place" },
+        { t: "Google reviews in volume, shown on the site", has: `5.0 from ${GREV} reviews (${GREV_ON}), shown on Home and About and updated daily`, s: "In place" },
         { t: "A technology page naming each system by brand and model", has: pick(`/technology/ lists ${CITED.nycds.techPage.systems} systems in about ${CITED.nycds.techPage.words} words, without models or answered questions`, `/technology/ lists ${CITED.nycds.techPage.systems} systems; brands, models and answered questions come next`), s: "Recommended" },
         { t: "A page for each office", has: pick(`The ${SITE.llms.offices.length} offices share one Locations page`, `The ${SITE.llms.offices.length} offices are on one Locations page today`), s: "Recommended" },
         { t: "Profiles on Zocdoc, Yelp and Healthgrades", has: pick("None found under the NYC Dental Smiles name (Dec 8 and 9 searches)", "Not set up under the NYC Dental Smiles name yet"), s: "Recommended" },
@@ -597,7 +593,7 @@ export const AI = {
         },
         {
           t: "Keep reviews coming in",
-          b: "Ask every patient after a visit, Google first and Zocdoc once listed, and keep the count on the site and in its markup current.",
+          b: "Ask every patient after a visit: Google first, and Zocdoc once listed. The count on Home and About updates itself each day.",
           why: "The cited practices show review counts in the hundreds and thousands.",
           needs: "",
         },
@@ -681,7 +677,7 @@ export const AI = {
           { d: "Dec 8", t: "An updated guide for AI tools", b: "The new llms.txt went live, with the 5.0 Google rating and the date it was updated.", tag: "Access" },
           { d: "Dec 8", t: "Cookie banner switched", b: "Johana replaced CookieAdmin with WPConsent, so GA4 can count visits fully again (undercounting since Sep 30). Checked live on Dec 9.", tag: "Measurement", internal: true },
           { d: "Dec 8", t: "Image descriptions", b: "42 photos and illustrations now carry written descriptions that search engines, AI tools and screen readers can read: the 4 office illustrations with their addresses, the technology photos, the doctor videos and Dr. Farahani’s before-and-after cases. The footer’s Locations link now goes to the Locations page.", tag: "Access" },
-          { d: "Dec 11", t: "A rating line that stays current", b: "The rating line on Home and About now reads Rated 5.0 Stars on Google, and the homepage markup no longer carries a review count, so neither goes out of date. The reviews widget below the line shows the latest reviews.", tag: "Reviews" },
+          { d: "Dec 11", t: "A rating line that stays current", b: "The rating line on Home and About now shows the Google rating and review count, updated from Google once a day, so it no longer goes out of date. The homepage markup no longer carries a review count. The reviews widget below the line shows the latest reviews.", tag: "Reviews" },
         ] },
       ],
     },
@@ -700,7 +696,7 @@ export const AI = {
         { t: "Answered questions", v: String(SITE.faqQuestions), b: "Marked up on the 6 service pages, 6 or 7 each." },
         { t: "Doctor profiles", v: String(SITE.doctors), b: `${SITE.doctorWords[0]} to ${SITE.doctorWords[1]} words each, with credentials and a booking button.` },
         { t: "Old addresses forwarded", v: String(SITE.oldDoctorRedirects.ok + SITE.sweep.plainOk + SITE.sweep.regexOk), b: "Former doctor pages and old addresses such as /contact and /our-team land on the right pages." },
-        { t: "Google reviews", v: String(GREV), b: `Rated 5.0 on ${GREV_ON}, shown on Home and About.` },
+        { t: "Google reviews", v: String(GREV), b: `Rated 5.0 on ${GREV_ON}. The count on Home and About updates daily.` },
         { t: "A single name on Google", v: "4", b: "Office listings named NYC Dental Smiles with the neighborhood." },
       ],
     },
@@ -713,7 +709,7 @@ export const AI = {
         { t: "Headings", b: `Fixed December 8: Home, About, Why NYCDS, Our Doctors and every post now have 1 H1, with the design unchanged (2 classes in the global styles CSS, nycds-h1-look and nycds-h2-look, keep the old sizes). Our Doctors’ H1 is “Our Dentists in Manhattan” (it was the H2 “Trusted Team”). Only the ${SITE.noH1} legal pages have none: ${SITE.noH1Pages.join(", ")}.` },
         { t: "Archives and leftover pages", b: `/author/walter/ and /murray-hill-booking/ are set to noindex and out of the sitemap (Dec 8), which now lists ${SITE.sitemapPages} pages. /category/services/ forwards to /blog/. /patient-stories/ is still published but redirected to Home.` },
         { t: "Older content and images", b: `${SITE.posts2023} of ${SITE.posts} posts were last updated in 2023. Alt text was added to 42 image files on December 8; of the ${SITE.images} images on the ${SITE.sitemapPages} pages (header and footer counted on every page), ${SITE.imagesNoAlt} have empty alt text: ${SITE.imagesDecorative} decorative (2 monograms and the quote marks, correctly empty) and ${SITE.imagesVideoPosters} doctor video posters, where the player template writes alt="" and the player’s own label names the doctor. The footer links to Doctors, Technology, Blog and Locations (${SITE.footerLocations}).` },
-        { t: "Review count in llms.txt", b: "The rating line and the homepage markup dropped the review count on December 11. llms.txt still says 5.0 from 370 Google reviews; a new file with the count taken out goes to Johana." },
+        { t: "Review count in llms.txt", b: "Since December 11 the rating line on Home and About updates daily from Google, and the homepage markup carries no count. llms.txt still says 5.0 from 370 Google reviews; a new file with the count taken out goes to Johana." },
         { t: "Dr. Farahani’s case 2 looks swapped", b: "On his page, case 2 (Veneers) shows the file named After-9.1.26 under Before and Before-9.1.26 under After, and the photos agree: the Before side shows the finished smile. Swap the 2 images in the doctor post’s Cases field once the practice confirms." },
         { t: "Measurement and listings", b: `${(SITE.consentPlugin as string) === "cookieadmin" ? "CookieAdmin is still on every page, so GA4 still undercounts (since Sep 30)." : `Done ${SITE.consentSwitched}: Johana switched the cookie banner to WPConsent and uploaded the new llms.txt (checked live Dec 9: WPConsent on the homepage, CookieAdmin gone, GA4 tag loading; llms.txt identical to the delivered file, ${SITE.llms.kb} KB, 370 reviews). GA4 should count fully again from Dec 8; GA4 Realtime, Site Kit and Meta Pixel consent are still ours to check.`} The 5th Avenue Business Profile still needs verification. Off the site: a December 8 web search found no Zocdoc, Yelp or Healthgrades page under NYC Dental Smiles, while WebMD, Vitals and NewPatients still list “Edgard El Chaar DDS PC” at 67 Park Ave.` },
       ],
