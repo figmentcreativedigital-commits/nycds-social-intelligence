@@ -330,6 +330,15 @@ a { color: inherit; }
 .cc-c span { position: absolute; bottom: calc(var(--h) + 6px); font-size: 15px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cc-x { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 8px 0 0 40px; font-size: 13px; color: var(--muted); text-align: center; }
 .cc-xt { margin: 6px 0 0 40px; font-size: 13px; color: var(--muted); text-align: center; }
+.gv-p { height: 150px; margin-left: 28px; }
+.gv-p .cc-c b { width: min(26px, 62%); }
+.gv-p .cc-c.z span { color: var(--muted); font-weight: 600; }
+.gv-p .cc-c:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.gv-p .cc-c.gl:hover::after, .gv-p .cc-c.gl:focus-visible::after { left: 0; transform: none; }
+.gv-p .cc-c.gr:hover::after, .gv-p .cc-c.gr:focus-visible::after { left: auto; right: 0; transform: none; }
+.gv-x { margin-left: 28px; font-size: 12px; }
+.gv-n { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 560px) { .gv-x span { font-size: 0; } .gv-x span::first-letter { font-size: 12px; } }
 
 /* ---------- 05 in its words ---------- */
 .qt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -1483,6 +1492,36 @@ function Alignment() {
   );
 }
 
+/* Visits from ChatGPT by month (Walter, Dec 14): GA4 sessions from chatgpt.com, all countries. */
+function GptVisits() {
+  const V = AI.nycds.visits;
+  const MONTH = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const max = Math.max(4, Math.ceil(Math.max(...V.months.map((x) => x.v)) / 2) * 2);
+  const lines = Array.from({ length: max / 2 + 1 }, (_, i) => i * 2);
+  const n = V.months.length;
+  const name = (m: string) => MONTH[Number(m.slice(5, 7)) - 1];
+  return (
+    <div className="card">
+      <Head title={V.title} sub={V.sub} />
+      <div className="cc-p gv-p">
+        {lines.map((v) => <div key={v} className={`cc-g${v === 0 ? " base" : ""}`} style={{ bottom: `${(v / max) * 100}%` }}><i>{v}</i></div>)}
+        <div className="cc-cols" style={{ ["--n" as string]: n } as React.CSSProperties}>
+          {V.months.map((x, i) => (
+            <div className={`cc-c${x.v ? "" : " z"}${i < 2 ? " gl" : i > n - 3 ? " gr" : ""}`} key={x.m} tabIndex={0}
+              style={{ ["--h" as string]: `${((x.v / max) * 100).toFixed(2)}%` } as React.CSSProperties}
+              data-t={`${name(x.m)} 2026: ${x.v} ${x.v === 1 ? "visit" : "visits"}`}>
+              <b aria-hidden="true" /><span>{x.v}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="cc-x gv-x" style={{ ["--n" as string]: n } as React.CSSProperties} aria-hidden="true">{V.months.map((x) => <span key={x.m}>{name(x.m).slice(0, 3)}</span>)}</div>
+      <p className="gv-n">{V.note}</p>
+      <TableView label={V.title} head={["Month", "Visits"]} rows={[...V.months.map((x) => [`${name(x.m)} 2026`, x.v] as (string | number)[]), ["2026", V.months.reduce((a, x) => a + x.v, 0)]]} />
+    </div>
+  );
+}
+
 /* ---------- breakout: the work on the site ---------- */
 function ServiceWords() {
   const W = AI.site.words;
@@ -1771,6 +1810,7 @@ export default function ChatGPTPage() {
         <Chapter id="nycds" {...C.nycds} wash figs={
           <>
             <Alignment />
+            <GptVisits />
             {IS_INTERNAL ? <div className="ch-int"><h4>Internal</h4>{C.nycds.internal.map((p) => <p key={p}>{p}</p>)}</div> : null}
           </>
         } />

@@ -117,8 +117,10 @@ const SW = CITED.sweep;
 const GREV = 376, GREV_ON = "December 11";
 /* Visits from ChatGPT to nycdentalsmiles.com, 2026 to date: GA4, all countries, January 1 to December 13
    (review pull for November, weekly pulls since; matches Walter's Looker Studio table read December 14).
-   chatgpt.com tagged ai-assistant 10, referral 5, (not set) 1. */
-const GPT_VISITS = 16;
+   chatgpt.com tagged ai-assistant 10, referral 5, (not set) 1. By month, January to December; December
+   runs through the 13th. */
+const GPT_MONTHS = [1, 1, 1, 1, 2, 1, 3, 4, 2, 0, 0, 0] as const;
+const GPT_VISITS = GPT_MONTHS.reduce((a: number, b: number) => a + b, 0);
 
 export const QUESTION_LABEL: Record<string, string> = {
   best: "Best practices",
@@ -447,6 +449,12 @@ export const AI = {
       `ChatGPT sent ${GPT_VISITS} visits to nycdentalsmiles.com in 2026, from conversations beyond the 5 questions tracked here`,
     ],
     cards: [] as { k: string; v: string; c: string }[],
+    visits: {
+      title: "Visits from ChatGPT",
+      sub: `${GPT_VISITS} visits to nycdentalsmiles.com in 2026, by month`,
+      note: "Each visit is a person who clicked through to the site from ChatGPT. December runs through the 13th.",
+      months: GPT_MONTHS.map((v, i) => ({ m: `2026-${String(i + 1).padStart(2, "0")}`, v })),
+    },
     table: {
       title: "What ChatGPT describes, and what nycdentalsmiles.com says",
       cols: ["In the answers", "On nycdentalsmiles.com"],
