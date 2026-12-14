@@ -63,12 +63,18 @@
      all users, matching GA4’s 104 active users), Paid Social 72, Direct 18
      (+80%), Organic Social 9; homepage 107 page views, Join 5, Special
      Pricing 0; Search impressions 48 (−18.6%), the same as the Search
-     Console pull. The $79 offer ad (Ads Manager export of Dec 11: active to
-     December 31, $350 budget) ran this week; paid sources gained 78
-     sessions (Facebook 59, Instagram 14, WhatsApp 4, Audience Network 1),
-     the since-launch totals less last week's. This week's ad export is not in
-     yet; /smilepasseoy26 is the ad's link (Walter, Dec 14). The Smile Pass property
-     reports in Los Angeles time. Organic social from
+     Console pull. The $79 offer ad ran this week: Meta's ad-level export for
+     November 14 – December 13 (Walter, Dec 14), ad set "Smile Pass EOY
+     Offer 2026", last edited December 11, both ads active to December 31 on
+     the campaign budget ($350 in the Dec 11 export). Reel 1 ($79/month)
+     $41.27, 4,041 impressions, 3,030 reach, 1.81% link click rate (73 link
+     clicks), 42 landing page views at $0.98; Reel 2 (2027 Wellness) $4.67,
+     567, 524, 0.53% (3), 2 at $2.34. Total $45.94, 4,608 impressions, 76
+     link clicks, 44 landing page views. No quality rankings yet. Paid
+     sources gained 78 sessions (Facebook 59, Instagram 14, WhatsApp 4,
+     Audience Network 1), the since-launch totals less last week's.
+     /smilepasseoy26 is the ad's link (Walter, Dec 14). The Smile Pass
+     property reports in Los Angeles time. Organic social from
      the Metricool connector, read December 14: Instagram 52 followers,
      Facebook 40; 10 reels, 4,602 organic views, 291 average reach; 2 new
      reels (Dec 10 and 11) promoting the $79 offer.
@@ -135,7 +141,7 @@ export const REPORT = {
   brief: {
     title: "The Brief",
     lede: "The week in brief.",
-    head: "Google clicks 49 against 35 (the most of the 5 weeks), appearances 2,791 (also the most), click rate 1.76%; searches by name 15.6% (15 of 96); doctor pages 16 clicks from 251 appearances, Dr. Chesner’s page 7. Booking links 55 against 31, with 2 Google profiles linking in from December 7. Instagram followers 817, but 2 pieces, both December 7: views 1,949, reach per day 127, interactions 13, engagement rate 1.46%. Facebook views 184, page visits 14. Smile Pass 104 visitors against 17 with the $79 offer ad, 85 of the new visitors arriving December 11 to 13; leads hold at 10.",
+    head: "Google clicks 49 against 35 (the most of the 5 weeks), appearances 2,791 (also the most), click rate 1.76%; searches by name 15.6% (15 of 96); doctor pages 16 clicks from 251 appearances, Dr. Chesner’s page 7. Booking links 55 against 31, with 2 Google profiles linking in from December 7. Instagram followers 817, but 2 pieces, both December 7: views 1,949, reach per day 127, interactions 13, engagement rate 1.46%. Facebook views 184, page visits 14. Smile Pass 104 visitors against 17 with the $79 offer ad ($45.94, 44 landing page views), 85 of the new visitors arriving December 11 to 13; leads hold at 10.",
     /* The masthead lead, restructured November 16 (Walter: the 3-sentence
        paragraph at display size read as a wall of text). It runs kicker,
        headline, deck, figures, as the EEC report has since November 2.
@@ -341,7 +347,7 @@ export const REPORT = {
       tag: "issue",
       title: "Smile Pass drew 104 visitors as the $79 ad ran, and no new lead",
       body:
-        "Smile Pass drew 104 visitors December 7 – 13 against 17 (Site Kit): Paid Social 72, Direct 18, Organic Social 9. GA4 shows 102 new visitors against 11, 85 of them December 11 to 13, and 78 paid sessions. The ad’s short link, /smilepasseoy26 (created December 11), drew 91 clicks. No new membership leads for 5 weeks; leads hold at 10. No email has gone out since November 5; the Smile Pass Intro Offer ($79) email is still a draft, and the offer ends December 31.",
+        "Smile Pass drew 104 visitors December 7 – 13 against 17 (Site Kit): Paid Social 72, Direct 18, Organic Social 9. GA4 shows 102 new visitors against 11, 85 of them December 11 to 13, and 78 paid sessions. Meta: $45.94 spent, 4,608 impressions, 76 link clicks and 44 landing page views, 42 of them from the $79/month reel; the ad set optimizes for landing page views, so Meta counts no leads. The ad’s short link, /smilepasseoy26 (created December 11), drew 91 clicks. No new membership leads for 5 weeks; leads hold at 10. No email has gone out since November 5; the Smile Pass Intro Offer ($79) email is still a draft, and the offer ends December 31.",
       so:
         "Check that the ad’s visitors can reach the lead form and that leads land in WordPress, wire lead capture to Meta and GA4, and send the offer email before December 31.",
     },
@@ -379,7 +385,7 @@ export const REPORT = {
     },
     {
       action: "Check the Smile Pass lead path for the $79 ad",
-      why: "Paid social brought 72 visitors this week while the ad ran, and no new lead arrived; GA4 records no lead event, Meta’s results for the December ad are not in yet, and the website holds 10 leads, none new for 5 weeks.",
+      why: "The ad brought 44 landing page views for $45.94 (Meta) and Site Kit counts 72 paid-social visitors, but no new lead arrived. The ad set optimizes for landing page views and GA4 records no lead event, so neither can see a lead; the website holds 10, none new for 5 weeks.",
       owner: "Web — Figment",
       measure: "New leads in WordPress during the ad, and leads attributed to the ad in Meta.",
     },
@@ -616,16 +622,17 @@ export const REPORT = {
      A separate overview, not part of the weekly comparison. July 1 –
      December 13, 2026. Sources: GA4 property "NYC Dental Smiles Membership",
      Meta Ads (August export; fall campaigns, final export October 1 –
-     November 10), Short.io,
+     November 10; December ad-level export, November 14 – December 13),
+     Short.io,
      Metricool (organic only), Search Console, and the website's own
      membership lead list. */
   smilepass: {
     title: "NYC Smile Pass",
     dateLine: "July 1 – December 13, 2026, since launch",
     lede:
-      "Smile Pass since July 1. 10 membership leads to date, none new for 5 weeks. The $79 offer ad ran this week: December 7 – 13 drew 104 visitors in all, against 17 (Site Kit), 102 of them new, against 11, and 85 of those arrived December 11 to 13. Paid Social brought 72, Direct 18 and Organic Social 9. The ad’s short link, /smilepasseoy26, drew 91 clicks from December 11; /nycsmilepass drew 1. Google search sent none, against 5. 2 new reels promoted the $79 introductory offer, which ends December 31; the offer email is still a draft. The October 23 Dr. Tamay reel remains the strongest Smile Pass piece, now at 3,505 views.",
+      "Smile Pass since July 1. 10 membership leads to date, none new for 5 weeks. The $79 offer ad ran this week, from December 11: $45.94 spent, 4,608 impressions, 76 link clicks and 44 landing page views (Meta). December 7 – 13 drew 104 visitors in all, against 17 (Site Kit), 102 of them new, against 11, and 85 of those arrived December 11 to 13. Paid Social brought 72, Direct 18 and Organic Social 9. The ad’s short link, /smilepasseoy26, drew 91 clicks from December 11; /nycsmilepass drew 1. Google search sent none, against 5. 2 new reels promoted the $79 introductory offer, which ends December 31; the offer email is still a draft. The October 23 Dr. Tamay reel remains the strongest Smile Pass piece, now at 3,505 views.",
     ledeClient:
-      "An overview of NYC Smile Pass since July 1. The site has recorded 10 membership leads and 3,547 new visitors since launch. This week it drew 104 visitors, up from 17, as the December ad for the introductory membership rate ran. 2 new reels promote the introductory rate, which runs through December 31. The Dr. Tamay reel remains the strongest Smile Pass post so far.",
+      "An overview of NYC Smile Pass since July 1. The site has recorded 10 membership leads and 3,547 new visitors since launch. This week it drew 104 visitors, up from 17, as the December ad for the introductory membership rate began. The ad runs through December 31 and has brought 44 visits to the site’s landing page so far. 2 new reels promote the introductory rate, which runs through December 31. The Dr. Tamay reel remains the strongest Smile Pass post so far.",
     kv: [
       { k: "Membership leads", v: "10" },
       { k: "New website visitors", v: "3,547" },
@@ -690,26 +697,31 @@ export const REPORT = {
         "The launch campaign ran with a $750 budget and ended on August 30. It was set up to bring people to the site, and it did so at 47 cents a visit. The No Insurance message drew a higher click rate than the general one. People reached counts each person once, so the 2 ads add up to more than the campaign total.",
     },
     adsNow: {
-      title: "The fall ads, which ended November 9",
+      title: "The December ad, and the fall ads that ended November 9",
       table: {
         head: ["Ad", "Goal", "Spend of budget", "People reached", "Impressions", "Link click rate", "Result"],
         rows: [
+          ["Smile Pass Reel 1 · $79/month (December)", "Landing page views", "$41.27", "3,030", "4,041", "1.81%", "42 landing page views, $0.98 each"],
+          ["Smile Pass Reel 2 · 2027 Wellness (December)", "Landing page views", "$4.67", "524", "567", "0.53%", "2 landing page views, $2.34 each"],
+          ["December total, to December 13", "", "$45.94 of $350", "", "4,608", "", "44 landing page views, $1.04 each"],
           ["Reel Engagement/Follows Fall 2026", "Instagram profile visits", "$99.93 of $100", "2,666", "4,216", "6.21%", "336 profile visits, $0.30 each"],
           ["Reel Leads Fall 2026", "Membership leads", "$399.88 of $400", "7,884", "12,198", "14.09%", "0 in Meta; 10 on the website"],
-          ["Total", "", "$499.81 of $500", "", "16,414", "", ""],
+          ["Fall total", "", "$499.81 of $500", "", "16,414", "", ""],
         ],
       },
       tableClient: {
         head: ["Ad", "Goal", "People reached", "Impressions", "Link click rate", "Result"],
         rows: [
-          ["Engagement ad", "Visits to the Smile Pass Instagram profile", "2,666", "4,216", "6.21%", "336 profile visits, 30 cents each"],
-          ["Leads ad", "Membership leads", "7,884", "12,198", "14.09%", "10 membership leads to date on the website"],
+          ["December ad · first reel", "Visits to the Smile Pass website", "3,030", "4,041", "1.81%", "42 landing page views"],
+          ["December ad · second reel", "Visits to the Smile Pass website", "524", "567", "0.53%", "2 landing page views"],
+          ["Fall engagement ad", "Visits to the Smile Pass Instagram profile", "2,666", "4,216", "6.21%", "336 profile visits, 30 cents each"],
+          ["Fall leads ad", "Membership leads", "7,884", "12,198", "14.09%", "10 membership leads to date on the website"],
         ],
       },
       note:
-        "Meta’s final campaign export for October 1 – November 10; both ads ended November 9, with $499.81 of $500 spent. 80% of the spend, $399.88, went to the leads ad, which optimized for membership leads; Meta records none against it, though the website’s own list holds 10. Its link click rate finished at 14.09%. The engagement ad drew 336 profile visits at 30 cents each. This export carries no quality ranking. People reached is not added across the 2 ads, since the same person can see both.",
+        "December: Meta’s ad-level export for November 14 – December 13, ad set “Smile Pass EOY Offer 2026”, both ads last edited December 11 and active to December 31 on the campaign budget ($350 in the December 11 export). $45.94 spent so far, 90% of it on Reel 1 ($79/month), which drew 42 of the 44 landing page views and 73 of the 76 link clicks (link click rate × impressions). The ad set optimizes for landing page views, so Meta counts no leads; the website recorded none this week. No quality ranking yet. The ads promote the 2 reels posted December 10 and 11. Fall: Meta’s final campaign export for October 1 – November 10; both ads ended November 9, with $499.81 of $500 spent. 80% of the spend, $399.88, went to the leads ad, which optimized for membership leads; Meta records none against it, though the website’s own list holds 10. The engagement ad drew 336 profile visits at 30 cents each. People reached is not added across ads, since the same person can see more than one.",
       noteClient:
-        "2 ads ran this fall, from October 1 to November 9. The engagement ad brought people to the Smile Pass Instagram profile. The leads ad, which carried most of the budget, was set up to find people likely to become members; the website has recorded 10 membership leads to date. People reached is counted per ad, since the same person can see both.",
+        "The December ad promotes the introductory membership rate through December 31, using the 2 new Smile Pass reels. It is set up to bring people to the Smile Pass website, and by December 13 it had brought 44 visits to the site’s landing page, 42 of them from the first reel. 2 ads ran this fall, from October 1 to November 9: the engagement ad brought people to the Smile Pass Instagram profile, and the leads ad, which carried most of the budget, was set up to find people likely to become members; the website has recorded 10 membership leads to date. People reached is counted per ad, since the same person can see more than one.",
     },
     sources: {
       title: "Where visitors came from, by source",
@@ -762,7 +774,7 @@ export const REPORT = {
       items: [
         {
           t: "Membership leads hold at 10",
-          b: "10 membership leads to date: the website’s lead list of 12 entries, less 2 repeat submissions. None new for 5 weeks; the most recent arrived November 6. Site Kit counts 72 paid-social visitors this week, while the December ad ran, and no new lead arrived. The fall leads ad spent $399.88 at a 14.09% link click rate but records no leads; GA4 has no lead event either, so neither can yet link a lead to an ad.",
+          b: "10 membership leads to date: the website’s lead list of 12 entries, less 2 repeat submissions. None new for 5 weeks; the most recent arrived November 6. The December ad brought 44 landing page views for $45.94 and Site Kit counts 72 paid-social visitors this week, but no new lead arrived; the ad set optimizes for landing page views, not leads. The fall leads ad spent $399.88 at a 14.09% link click rate but records no leads; GA4 has no lead event either, so neither can yet link a lead to an ad.",
           client: { t: "10 membership leads to date", b: "The website has recorded 10 membership leads since launch. Connecting leads to Meta and Google Analytics is the next step, so every future report can show where they come from." },
         },
         {
@@ -797,9 +809,9 @@ export const REPORT = {
       ],
     },
     method:
-      "New visitor totals come from GA4’s daily series, July 1 – December 13, property NYC Dental Smiles Membership; visits by source cover the same dates. August campaign figures are Meta’s August export. Fall ad figures are Meta’s final campaign export for October 1 – November 10; both ads ended November 9. Short link clicks are Short.io, December 7 – 13: /nycsmilepass and the December ad’s link, /smilepasseoy26. Social figures are organic only, from July 10, from Metricool, because account totals include ad delivery. Search covers July 1 – December 13. Membership leads are the website’s own lead list, with repeat entries removed. Weekly visitors in all and by channel come from Site Kit’s weekly report for nycsmilepass.com, which reads the site’s Google Analytics.",
+      "New visitor totals come from GA4’s daily series, July 1 – December 13, property NYC Dental Smiles Membership; visits by source cover the same dates. August campaign figures are Meta’s August export. Fall ad figures are Meta’s final campaign export for October 1 – November 10; both ads ended November 9. December ad figures are Meta’s ad-level export for November 14 – December 13; the ads were last edited December 11 and run to December 31. Short link clicks are Short.io, December 7 – 13: /nycsmilepass and the December ad’s link, /smilepasseoy26. Social figures are organic only, from July 10, from Metricool, because account totals include ad delivery. Search covers July 1 – December 13. Membership leads are the website’s own lead list, with repeat entries removed. Weekly visitors in all and by channel come from Site Kit’s weekly report for nycsmilepass.com, which reads the site’s Google Analytics.",
     methodClient:
-      "Figures cover July 1 to December 13, 2026. Website figures are from Google Analytics, ad figures from Meta for October 1 to November 9, social figures from Metricool and search figures from Google Search Console. Membership leads are from the website’s own records. Social figures cover unpaid posts only.",
+      "Figures cover July 1 to December 13, 2026. Website figures are from Google Analytics, ad figures from Meta for October 1 to November 9 and for the December ad through December 13, social figures from Metricool and search figures from Google Search Console. Membership leads are from the website’s own records. Social figures cover unpaid posts only.",
   },
 };
 
@@ -828,5 +840,5 @@ export const SOURCE_WINDOWS = [
   { k: "Search", v: "Dec 7 – 13", p: "Against Nov 30 – Dec 6. The last days of this week may still rise." },
   { k: "Website", v: "Dec 7 – 13", p: "Being confirmed after the October 19 fix. Shown without a comparison." },
   { k: "Short links", v: "Dec 7 – 13", p: "All named NYC Dental Smiles links, every week read the same day." },
-  { k: "Smile Pass", v: "Jul 1 – Dec 13", p: "An overview since launch, separate from the weekly figures. Fall ads: Meta, Oct 1 – Nov 9." },
+  { k: "Smile Pass", v: "Jul 1 – Dec 13", p: "An overview since launch, separate from the weekly figures. Ads: Meta, Oct 1 – Nov 9 and the December ad to Dec 13." },
 ];
