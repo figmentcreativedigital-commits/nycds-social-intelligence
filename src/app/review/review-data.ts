@@ -89,7 +89,8 @@
      AI search    a pointer to /chatgpt
      Ads          the 2026 Facebook and Instagram campaigns for NYC Dental
                   Smiles and NYC Smile Pass, from the Ads Manager exports
-                  (Jan 1 – Dec 11), the same in every view (ADS)
+                  (Jan 1 – Dec 11; the December offer through Dec 13, read
+                  Dec 14), the same in every view (ADS)
      Left out (could not be answered): Murray Hill booking form requests
      (they exist only as emails in the practice's appointments inbox).
 
@@ -1056,7 +1057,9 @@ const WORK = {
 /* --------------------------------------------------------------------- ADS */
 /* Walter, Dec 11: the year's Facebook and Instagram ad campaigns for NYC
    Dental Smiles and NYC Smile Pass, from the 2 Ads Manager campaign exports he
-   shared (reporting January 1 – December 11, 2026). His choices: show spend and
+   shared (reporting January 1 – December 11, 2026). The December offer is
+   updated from the ad-level export he shared December 14 (November 14 –
+   December 13): its 2 ads added together. His choices: show spend and
    cost per result; say it plainly ("ads", "Facebook and Instagram", NYC Smile
    Pass by name) in this section; keep the Facebook June 22 – July 31 stretch
    and the 181 ad-tagged website visits left out elsewhere for now.
@@ -1065,8 +1068,11 @@ const WORK = {
    are link click-through rate × impressions (a whole number for every
    campaign), and reach is per campaign, never added. Files:
    claude/nycds/ads-dec11.md in the project. */
-type AdRaw = { name: string; when: string; spent: number; budget?: number; impressions: number; reach: number; ctr: number;
+type AdRaw = { name: string; when: string; spent: number; budget?: number; impressions: number; reach?: number; ctr: number;
   result?: { n: number; cost: number; k: string }; running?: boolean };
+
+/* The running campaign's figures run to this date (the Dec 14 export). */
+const ADS_RUNNING_TO = "December 13";
 type AdBrandRaw = { brand: string; period: string; lede: string; campaigns: AdRaw[] };
 
 const ADS_RAW: AdBrandRaw[] = [
@@ -1087,8 +1093,16 @@ const ADS_RAW: AdBrandRaw[] = [
       // "Reel Engagement/Follows Fall 2026": profile visits.
       { name: "Reel for follows", when: "Fall, ended November 9", spent: 99.93, budget: 100, impressions: 4216, reach: 2666, ctr: 6.214421,
         result: { n: 336, cost: 0.29741071, k: "Instagram profile visits" } },
-      // "Smile Pass December 2026 - $79 Offer": active, ends December 31.
-      { name: "$79 Offer", when: "December, running through December 31", spent: 1.77, budget: 350, impressions: 317, reach: 309, ctr: 0.315457, running: true },
+      // "Smile Pass December 2026 - $79 Offer": active, ends December 31. From
+      // the ad-level export of Dec 14 (Nov 14 – Dec 13), ad set "Smile Pass EOY
+      // Offer 2026", 2 ads on the campaign budget ($350 in the Dec 11 export):
+      // Reel 1 ($79/month) $41.27, 4,041 impressions, 3,030 reach, CTR 1.806484
+      // (73 link clicks), 42 landing page views at $0.98261905; Reel 2 (2027
+      // Wellness) $4.67, 567, 524, 0.529101 (3), 2 at $2.335. Reach can't be
+      // added across the 2 ads, so the row shows offer page visits instead
+      // (Walter, Dec 14). ctr is the 2 ads' 76 link clicks over 4,608 impressions.
+      { name: "$79 Offer", when: "December, running through December 31", spent: 45.94, budget: 350, impressions: 4608, ctr: (76 / 4608) * 100,
+        result: { n: 44, cost: 45.94 / 44, k: "offer page visits" }, running: true },
     ] },
 ];
 
@@ -1100,7 +1114,7 @@ export const ADS_CHECK = ADS_RAW; // read by the render check against the export
 const ADS = {
   kicker: "Facebook and Instagram",
   title: "Ads in 2026",
-  lede: "6 campaigns this year: 2 for NYC Dental Smiles in the summer, and 4 for NYC Smile Pass from August on. Read December 11, 2026, so the December offer is included. The same in every view.",
+  lede: `6 campaigns this year: 2 for NYC Dental Smiles in the summer, and 4 for NYC Smile Pass from August on. The December offer is counted through ${ADS_RUNNING_TO}, 2026. The same in every view.`,
   top: Math.max(...ADS_RAW.flatMap((b) => b.campaigns.map(linkClicks))),
   brands: ADS_RAW.map((b) => {
     const clicks = b.campaigns.reduce((s, c) => s + linkClicks(c), 0);
@@ -1117,8 +1131,9 @@ const ADS = {
       campaigns: b.campaigns.map((c) => {
         const n = linkClicks(c);
         const parts = c.running
-          ? [`${money(c.spent)} of ${money(c.budget ?? 0)} spent by December 11`, `${short(c.reach)} reached so far`]
-          : [`${money(c.spent)} spent`, `${short(c.reach)} reached`, c.result ? `${c.result.n.toLocaleString("en-US")} ${c.result.k}, ${money(c.result.cost)} each` : `${money(c.spent / n)} a link click`];
+          ? [`${money(c.spent)} of ${money(c.budget ?? 0)} spent by ${ADS_RUNNING_TO}`,
+             c.result ? `${c.result.n.toLocaleString("en-US")} ${c.result.k}, ${money(c.result.cost)} each` : `${short(c.reach ?? 0)} reached so far`]
+          : [`${money(c.spent)} spent`, `${short(c.reach ?? 0)} reached`, c.result ? `${c.result.n.toLocaleString("en-US")} ${c.result.k}, ${money(c.result.cost)} each` : `${money(c.spent / n)} a link click`];
         return { name: c.name, when: c.when, clicks: n, clicksText: n.toLocaleString("en-US"), unit: n === 1 ? "link click" : "link clicks", running: !!c.running, detail: parts.join("  ·  ") };
       }),
     };
@@ -1127,8 +1142,8 @@ const ADS = {
 };
 
 const ADS_INTERNAL = [
-  "Source: Ads Manager campaign exports for the NYCDS and Smile Pass ad accounts, reporting January 1 – December 11, 2026, shared by Walter December 11. Link clicks = link click-through rate × impressions (745, 186, 2,241, 1,719, 262 and 1 come out whole). Totals: NYCDS $557.55, 47,252 impressions, 931 link clicks, 59.9¢ each; Smile Pass $1,251.48, 103,721 impressions, 4,223 link clicks, 29.6¢ each. Attribution: Summer Campaign and Reel Leads 7-day click, 1-day view or 1-day engaged-view; July Whitening Promo, First Month Free and the $79 Offer 7-day click or 1-day view; Reel Engagement/Follows 1-day click. No start dates in the exports, so the section is the same in every view and runs to December 11.",
-  "Results: offer page visits are Ads Manager landing page views (July Whitening Promo 596 at $0.524, First Month Free 1,604 at $0.468); Reel Engagement/Follows counts Instagram profile visits (336 at $0.297). Summer Campaign 2026 and Reel Leads Fall 2026 record no result, so their rows give the cost a link click. A leads campaign with 1,719 link clicks and no leads recorded is worth checking in Ads Manager (lead form or pixel event) before this goes out. Export names shown as: Reel Leads Fall 2026 → Reel campaign, Reel Engagement/Follows Fall 2026 → Reel for follows, Smile Pass December 2026 - $79 Offer → $79 Offer.",
+  "Source: Ads Manager campaign exports for the NYCDS and Smile Pass ad accounts, reporting January 1 – December 11, 2026, shared by Walter December 11; the Smile Pass December offer from the ad-level export Walter shared December 14 (November 14 – December 13), its 2 ads added together. Link clicks = link click-through rate × impressions (745, 186, 2,241, 1,719 and 262 come out whole, and the December offer’s 73 and 3). Totals: NYCDS $557.55, 47,252 impressions, 931 link clicks, 59.9¢ each; Smile Pass $1,295.65, 108,012 impressions, 4,298 link clicks, 30.1¢ each. On December 11 the December offer read $1.77, 317 impressions, 309 reach and 1 link click. Attribution: Summer Campaign and Reel Leads 7-day click, 1-day view or 1-day engaged-view; July Whitening Promo, First Month Free and the $79 Offer 7-day click or 1-day view; Reel Engagement/Follows 1-day click. No start dates in the exports, so the section is the same in every view; it runs to December 11, and the December offer to December 13.",
+  "Results: offer page visits are Ads Manager landing page views (July Whitening Promo 596 at $0.524, First Month Free 1,604 at $0.468); Reel Engagement/Follows counts Instagram profile visits (336 at $0.297); the $79 Offer counts landing page views too, 44 so far at $1.044 (Reel 1 ($79/month) 42 at $0.983, Reel 2 (2027 Wellness) 2 at $2.335). Its reach can’t be added across the 2 ads (3,030 and 524), so its row shows offer page visits instead (Walter, December 14). Summer Campaign 2026 and Reel Leads Fall 2026 record no result, so their rows give the cost a link click. A leads campaign with 1,719 link clicks and no leads recorded is worth checking in Ads Manager (lead form or pixel event) before this goes out. Export names shown as: Reel Leads Fall 2026 → Reel campaign, Reel Engagement/Follows Fall 2026 → Reel for follows, Smile Pass December 2026 - $79 Offer → $79 Offer.",
   "Overlap with what is left out: both NYCDS campaigns end inside the Facebook stretch of June 22 – July 31 (Summer Campaign July 1, July Whitening Promo July 31), so they are the likely source of its views and of GA4’s 181 ad-tagged visits (ig / paid 116, fb / paid 47, an / paid 18). Ads Manager counts 596 offer page visits for the promo alone, far more than 181, so its landing page is probably outside the GA4-tracked site or its links were not tagged; not checked. Walter, December 11: keep the stretch and the 181 visits left out for now. The client FAQ still says we are confirming the stretch.",
   "Smile Pass is otherwise out of the review (Walter, Nov 9); its 2 emails and short links stay out. Its Instagram reels of October 1 and September 17 show boosted reach (7,929 and 3,063), close to the 2 reel campaigns’ reach (7,884 and 2,666), so they are most likely the promoted posts; not confirmed. EEC (DDS PC) ran its own July 2026 Whitening Promo ($312.05, 696 link clicks, 404 landing page views); it belongs to the EEC review.",
 ];
@@ -1227,7 +1242,7 @@ const SOURCES: Record<string, string> = {
   email: "Constant Contact. Read December 9, 2026.",
   phone: "Weave, the practice’s phone, texting and scheduling system. Read December 11, 2026.",
   reviews: "Google, through the homepage reviews widget (Elfsight) and Weave. Read December 11, 2026.",
-  ads: "Facebook and Instagram Ads Manager, each campaign’s results. Read December 11, 2026.",
+  ads: "Facebook and Instagram Ads Manager, each campaign’s results. Read December 11, 2026, and the December offer again on December 14.",
   work: "Figment Creative’s project records.",
 };
 
