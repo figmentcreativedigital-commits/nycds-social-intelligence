@@ -132,7 +132,22 @@
       "doctorImpressions": 251,
       "position": 50.7,
       "nameRule": "v1-nov3",
-      "source": "gsc-pull 2026-12-07T13:40:31.499Z"
+      "source": "gsc-pull 2026-12-07T13:40:31.499Z",
+      "restated": "gsc-pull 2026-12-14T13:58:51.697Z"
+    },
+    "2026-12-07": {
+      "clicks": 49,
+      "impressions": 2791,
+      "ctr": 1.76,
+      "nameCtr": 15.6,
+      "doctorCtr": 6.4,
+      "nameClicks": 15,
+      "nameImpressions": 96,
+      "doctorClicks": 16,
+      "doctorImpressions": 251,
+      "position": 55.1,
+      "nameRule": "v1-nov3",
+      "source": "gsc-pull 2026-12-14T13:58:51.697Z"
     }
   },
   "eec": {

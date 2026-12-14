@@ -38,8 +38,9 @@
 
    Counting rules (locked, see data-reconciliation):
      NYCDS
-     - Named practice links are an allowlist. /nycsmilepass is reported under
-       Smile Pass. /DDS-PC-* links are EEC's and excluded. /* is excluded.
+     - Named practice links are an allowlist. /nycsmilepass and
+       /smilepasseoy26 (the December ad) are reported under Smile Pass.
+       /DDS-PC-* links are EEC's and excluded. /* is excluded.
        Anything not on the allowlist is listed as unidentified and omitted.
      EEC
      - Every path on links.edgardelchaar.com counts except /* (locked
@@ -91,7 +92,9 @@ export const CLIENTS = {
       "vdaynom26": ["Veterans Day nomination", "campaign"],
       "y9wdZ7": ["Veterans Day nomination", "campaign"],
     },
-    separate: { nycsmilepass: "Smile Pass" },
+    /* /smilepasseoy26 ("Smile Pass Social Ads Dec 2026", created December 11)
+       is the link in the Smile Pass December ad (Walter, December 14, 2026). */
+    separate: { nycsmilepass: "Smile Pass", smilepasseoy26: "Smile Pass December ad" },
     excludePrefixes: [["DDS-PC-", "EEC (DDS-PC)"]],
   },
 

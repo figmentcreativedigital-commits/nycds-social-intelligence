@@ -119,7 +119,15 @@
       "sessions": 61,
       "googleVisits": 13,
       "source": "ga4-pull 2026-12-07T13:40:46.452Z",
-      "note": "as reported: spam referral serpcraft.online removed (3 sessions, 3 new users; pull read 64 / 4); 8 sessions from Figment’s Manhattan guide preview kept in, as NYCDS has no own-traffic rule"
+      "note": "as reported: spam referral serpcraft.online removed (3 sessions, 3 new users; pull read 64 / 4); 8 sessions from Figment’s Manhattan guide preview kept in, as NYCDS has no own-traffic rule",
+      "restated": "ga4-pull 2026-12-14T13:59:10.598Z"
+    },
+    "2026-12-07": {
+      "newUsers": 12,
+      "sessions": 60,
+      "googleVisits": 21,
+      "source": "ga4-pull 2026-12-14T13:59:10.598Z",
+      "note": "as reported: no spam referral; 3 sessions from Figment’s previews (booking form 2, Manhattan guide 1) kept in, as NYCDS has no own-traffic rule"
     }
   }
 }
