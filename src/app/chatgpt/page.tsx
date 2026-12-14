@@ -86,17 +86,21 @@ a { color: inherit; }
 .links { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .links > :first-child { margin-left: auto; }
 .links::-webkit-scrollbar { display: none; }
-.links a { color: rgba(255,255,255,.92); text-decoration: none; font-size: 14px; white-space: nowrap; padding: 8px 9px; border-radius: 6px; }
+.links a { color: rgba(255,255,255,.92); text-decoration: none; font-size: 13.5px; white-space: nowrap; padding: 8px 7px; border-radius: 6px; }
 .links a:hover, .links a:focus-visible { background: rgba(255,255,255,.12); color: #fff; }
 .links a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
-/* the nav has 11 links: tighter up to 1440px, its own row up to 1340px, so none is cut off */
-@media (max-width: 1440px) { .links a { padding: 8px 7px; } .top-in { gap: 12px; } }
-@media (max-width: 1340px) {
+/* the client nav has 12 links (Dec 14): one row from 1401px, its own row up to 1400px, so none is cut off.
+   The internal build adds 2 more, so its nav always takes its own row. */
+@media (max-width: 1440px) { .top-in { gap: 12px; } }
+@media (max-width: 1400px) {
   .top-in { flex-wrap: wrap; gap: 0 16px; padding-top: 10px; }
   .links { flex-basis: 100%; justify-content: flex-start; margin: 6px 0 4px; padding-bottom: 4px; }
   .links a:first-child { padding-left: 0; margin-left: 0; }
   .links { mask-image: linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); }
 }
+.top-in.nav-row { flex-wrap: wrap; gap: 0 16px; padding-top: 10px; }
+.nav-row .links { flex-basis: 100%; justify-content: flex-start; margin: 6px 0 4px; padding-bottom: 4px; }
+.nav-row .links a:first-child { padding-left: 0; margin-left: 0; }
 @media (max-width: 560px) { .brand-a b { display: none; } }
 
 /* ---------- hero: the headline, then the path ---------- */
@@ -1641,6 +1645,30 @@ function CitedBreakout() {
               </ul>
           </div>
 
+          {IS_INTERNAL ? (
+            <div className="ch-int">
+              <h4>Internal</h4>
+              {C.internal.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* What to build (Walter, Dec 14): the comparison with the cited sites and the recommended steps,
+   moved out of the cited-sites breakout so they follow the site work. */
+function BuildSection() {
+  const C = AI.cited;
+  return (
+    <section id="build" className="sec" aria-labelledby="build-t">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 className="sec-t" id="build-t">{C.build.title}</h2>
+          <p className="sec-lede">{C.build.sub}</p>
+        </div>
+        <div className="cb-stack">
           <div className="card">
             <Head title={C.compare.title} sub={C.compare.sub} />
             <div className="cc-r hd" aria-hidden="true">{C.compare.cols.map((c) => <span key={c}>{c}</span>)}</div>
@@ -1655,7 +1683,7 @@ function CitedBreakout() {
           </div>
 
           <div className="card">
-            <Head title={C.build.title} sub="" />
+            <Head title={C.build.listTitle} sub="" />
             <p className="cb-lede">{C.build.lede}</p>
             <ol className="bl" role="list">
               {C.build.items.map((x) => (
@@ -1668,13 +1696,6 @@ function CitedBreakout() {
               ))}
             </ol>
           </div>
-
-          {IS_INTERNAL ? (
-            <div className="ch-int">
-              <h4>Internal</h4>
-              {C.internal.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
-            </div>
-          ) : null}
         </div>
       </div>
     </section>
@@ -1764,7 +1785,7 @@ export default function ChatGPTPage() {
       <h1 className="sr">{C.client} in ChatGPT: {C.hero.headline}</h1>
 
       <header className="top">
-        <div className="wrap top-in">
+        <div className={`wrap top-in${IS_INTERNAL ? " nav-row" : ""}`}>
           <div className="brand">
             <a className="brand-a" href="#top" aria-label={`${C.client}, back to the top`}>
               <img src={MONO} alt="" width={40} height={40} />
@@ -1841,6 +1862,8 @@ export default function ChatGPTPage() {
         } />
 
         <SiteBreakout />
+
+        <BuildSection />
 
         {has("moves") ? (
           <section id="moves" className="sec sec-wash" aria-labelledby="moves-t">

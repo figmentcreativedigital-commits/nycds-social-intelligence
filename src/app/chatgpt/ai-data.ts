@@ -23,7 +23,8 @@ import { CITED } from "./cited-figures";
      05 Why                  what it says about the practices it names
    then the patterns that get a practice named and the practice websites
    ChatGPT cites, then the NYC Dental Smiles sections together (where the
-   practice stands, then the site work), and how the report is built.
+   practice stands, the site work, then what to build), and how the report
+   is built.
    Order set by Walter, December 14.
 
    COUNTING RULES
@@ -64,6 +65,7 @@ export const ALL_SECTIONS: SectionDef[] = [
   { id: "cited", label: "Cited sites" },
   { id: "nycds", label: "NYC Dental Smiles" },
   { id: "site", label: "Site work" },
+  { id: "build", label: "What to build" },
   { id: "moves", label: "Next moves", internalOnly: true },
   { id: "notes", label: "Data notes", internalOnly: true },
   { id: "detail", label: "About" },
@@ -511,7 +513,7 @@ export const AI = {
       `The reviews row uses Google’s own count, the one the site shows: ${GREV} on ${GREV_ON} (Plaza District 308, Lenox Hill 61, Murray Hill 7). The reviews widget showed 374 the same day. Since December 11 a WPCode snippet refreshes the line on Home and About once a day from Google’s Places API. The Google Cloud billing account is a free trial that ends January 22, 2027; after that the count stops updating unless billing is upgraded. The homepage markup carries no review count (aggregateRating removed December 11). llms.txt still says 370 (Johana). The default description gives no count.`,
       `Visits from ChatGPT: ${GPT_VISITS} in 2026 (GA4, all countries, January 1 to December 13), the same as the Looker Studio table. chatgpt.com is tagged 3 ways: ai-assistant 10, referral 5, (not set) 1. By month: January 1, February 1, March 1, April 1, May 2, June 1, July 3, August 4, September 2, and none from October through December 13. The review page counts US visits only, January to September: 14, because a March and a May visit came from outside the US. Outside the US: India (March) and Pakistan (May). Landing pages: homepage 6, /about/ 2, /ourdoctors/ 1, /locations/ 1, /cosmetic-dentistry/ 1 (January), /comprehensive-care/ 1 (September), not recorded 4 (scripts/chatgpt-visits.mjs, December 14). Perplexity (February) and Copilot (March) sent 1 visit each, both from outside the US. These visits come from conversations outside the 5 tracked questions, most likely people asking about the practice or a doctor by name.`,
       `Recognition is left out of the table: training, credentials and awards come up in ${pct(reason("credentials").share)} of mentions. Dr. El Chaar’s Manhattan Magazine Top Doctor 2025 is a different list from the New York magazine list ChatGPT searched (${NYMAG} times).`,
-      "Order (Walter, December 14): What gets a practice named and the cited-sites breakout come before this chapter, so the NYC Dental Smiles sections sit together: this chapter, then the site work so far, whose internal box lists what is still open.",
+      "Order (Walter, December 14): What gets a practice named and the cited-sites breakout come before this chapter, so the NYC Dental Smiles sections sit together: this chapter, then the site work so far (its internal box lists what is still open), then What to build, which holds the comparison with the cited sites and the recommended steps.",
     ],
   },
 
@@ -593,6 +595,8 @@ export const AI = {
     },
     build: {
       title: "What to build into nycdentalsmiles.com",
+      sub: "How the site compares with the sites ChatGPT cites most, and the steps that would close the gap.",
+      listTitle: "Recommended steps",
       lede: "In order of evidence, strongest first. Each step copies something the most-cited sites do.",
       items: [
         {
@@ -763,7 +767,7 @@ export const AI = {
       { t: "Check the listings ChatGPT reads", b: `Zocdoc (cited ${zocdoc.weeks} of ${FIG.weeks} weeks), ADA Find-a-Dentist (searched ${ADA} times, cited ${FIG.topSites.find((x) => x.domain === "findadentist.ada.org")!.weeks} weeks), Yelp (searched ${YELP} times) and Healthgrades: one consistent practice name, all 4 offices, the services and the doctors. A December 8 web search found no profile under NYC Dental Smiles on Zocdoc, Yelp or Healthgrades, and older listings still read “Edgard El Chaar DDS PC” at 67 Park Ave (WebMD, Vitals, NewPatients).` },
       { t: "Get on the “best dentist” lists ChatGPT searches", b: `New York magazine’s list was searched ${NYMAG} times (it is not the Manhattan Magazine list Dr. El Chaar is on). Look at its timing and nomination route for the NYCDS doctors. Awards come up in only ${pct(reason("credentials").share)} of mentions, so this is a smaller lever than the website and listings.` },
       { t: "Ask Yoast to fix the brand match", b: `Its “Found” flag matches generic words (see Data notes). Ask for exact matching on “NYC Dental Smiles”, “New York City Dental Smiles” and the doctors’ full names. Until then, check each “Found” against the answer before reporting it.` },
-      { t: "Build the technology page and the office pages", b: "The 2 biggest gaps against the most-cited sites (Cited sites breakout). Both need input from the practice: the equipment list by brand, model and office, and the hours, doctors and photos for each office." },
+      { t: "Build the technology page and the office pages", b: "The 2 biggest gaps against the most-cited sites (What to build). Both need input from the practice: the equipment list by brand, model and office, and the hours, doctors and photos for each office." },
       { t: "Clear the open site items", b: "What’s left on the site: the Manhattan guide and Dr. Farahani’s case 2 images. After Johana’s December 8 changes (cookie banner and llms.txt, both done): check GA4 Realtime, Site Kit and Meta Pixel consent. The full list is in the Site work breakout." },
       { t: "Re-run this read monthly", b: "The analysis folder delivered with this route holds the scripts (report_data.py, reasons.py, make_figures.py); the weekly answers are captured from the Yoast page in Chrome. Watch for the first verified mention and for nycdentalsmiles.com in the citations." },
     ],
