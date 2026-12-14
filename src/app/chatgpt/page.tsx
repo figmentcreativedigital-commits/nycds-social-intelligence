@@ -1810,15 +1810,7 @@ export default function ChatGPTPage() {
         <Chapter id="sources" {...C.sources} figs={<><SourceKinds /><TopSites /></>} />
         <Chapter id="names" {...C.names} wash figs={<><Heatmap /><Tail /></>} wide={<Strips />} />
         <Chapter id="reasons" {...C.reasons} figs={<><Reasons /><Quotes /></>} />
-        <Chapter id="nycds" {...C.nycds} wash figs={
-          <>
-            <Alignment />
-            <GptVisits />
-            {IS_INTERNAL ? <div className="ch-int"><h4>Internal</h4>{C.nycds.internal.map((p) => <p key={p}>{p}</p>)}</div> : null}
-          </>
-        } />
-
-        <section id="learned" className="sec" aria-labelledby="learned-t">
+        <section id="learned" className="sec sec-wash" aria-labelledby="learned-t">
           <div className="wrap">
             <div className="sec-head">
               <h2 className="sec-t" id="learned-t">{C.learned.title}</h2>
@@ -1839,6 +1831,14 @@ export default function ChatGPTPage() {
         </section>
 
         <CitedBreakout />
+
+        <Chapter id="nycds" {...C.nycds} figs={
+          <>
+            <Alignment />
+            <GptVisits />
+            {IS_INTERNAL ? <div className="ch-int"><h4>Internal</h4>{C.nycds.internal.map((p) => <p key={p}>{p}</p>)}</div> : null}
+          </>
+        } />
 
         <SiteBreakout />
 
