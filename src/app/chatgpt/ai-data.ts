@@ -121,6 +121,16 @@ const GREV = 376, GREV_ON = "December 11";
    runs through the 13th. */
 const GPT_MONTHS = [1, 1, 1, 1, 2, 1, 3, 4, 2, 0, 0, 0] as const;
 const GPT_VISITS = GPT_MONTHS.reduce((a: number, b: number) => a + b, 0);
+/* Where those visits landed (scripts/chatgpt-visits.mjs, run December 14): homepage 6; /about/ 2,
+   /ourdoctors/ 1, /locations/ 1; /cosmetic-dentistry/ 1 (January), /comprehensive-care/ 1 (September);
+   landing page (not set) 4, sessions with no page view recorded. */
+const GPT_LANDED = [
+  { k: "Homepage", v: 6 },
+  { k: "About, Our Doctors, Locations", v: 4 },
+  { k: "Treatment pages", sub: "Cosmetic Dentistry, Comprehensive Care", v: 2 },
+  { k: "Page not recorded", v: 4, other: true },
+];
+if (GPT_LANDED.reduce((a, x) => a + x.v, 0) !== GPT_VISITS) throw new Error("ChatGPT landing pages do not add up to the visits");
 
 export const QUESTION_LABEL: Record<string, string> = {
   best: "Best practices",
@@ -453,6 +463,8 @@ export const AI = {
       title: "Visits from ChatGPT",
       sub: `${GPT_VISITS} visits to nycdentalsmiles.com in 2026, by month`,
       note: "Each visit is a person who clicked through to the site from ChatGPT. December runs through the 13th.",
+      landedTitle: "Where the visits landed",
+      landed: GPT_LANDED,
       months: GPT_MONTHS.map((v, i) => ({ m: `2026-${String(i + 1).padStart(2, "0")}`, v })),
     },
     table: {
@@ -495,7 +507,7 @@ export const AI = {
     internal: [
       `Yoast’s dashboard has marked NYC Dental Smiles “Found” in ${N.yoastFound} of these answers; none of them names the practice (Data notes). The client text doesn’t mention it.`,
       `The reviews row uses Google’s own count, the one the site shows: ${GREV} on ${GREV_ON} (Plaza District 308, Lenox Hill 61, Murray Hill 7). The reviews widget showed 374 the same day. Since December 11 a WPCode snippet refreshes the line on Home and About once a day from Google’s Places API. The Google Cloud billing account is a free trial that ends January 22, 2027; after that the count stops updating unless billing is upgraded. The homepage markup carries no review count (aggregateRating removed December 11). llms.txt still says 370 (Johana). The default description gives no count.`,
-      `Visits from ChatGPT: ${GPT_VISITS} in 2026 (GA4, all countries, January 1 to December 13), the same as the Looker Studio table. chatgpt.com is tagged 3 ways: ai-assistant 10, referral 5, (not set) 1. By month: January 1, February 1, March 1, April 1, May 2, June 1, July 3, August 4, September 2, and none from October through December 13. The review page counts US visits only, January to September: 14, because a March and a May visit came from outside the US. Perplexity (February) and Copilot (March) sent 1 visit each, both from outside the US. These visits come from conversations outside the 5 tracked questions, most likely people asking about the practice or a doctor by name.`,
+      `Visits from ChatGPT: ${GPT_VISITS} in 2026 (GA4, all countries, January 1 to December 13), the same as the Looker Studio table. chatgpt.com is tagged 3 ways: ai-assistant 10, referral 5, (not set) 1. By month: January 1, February 1, March 1, April 1, May 2, June 1, July 3, August 4, September 2, and none from October through December 13. The review page counts US visits only, January to September: 14, because a March and a May visit came from outside the US. Outside the US: India (March) and Pakistan (May). Landing pages: homepage 6, /about/ 2, /ourdoctors/ 1, /locations/ 1, /cosmetic-dentistry/ 1 (January), /comprehensive-care/ 1 (September), not recorded 4 (scripts/chatgpt-visits.mjs, December 14). Perplexity (February) and Copilot (March) sent 1 visit each, both from outside the US. These visits come from conversations outside the 5 tracked questions, most likely people asking about the practice or a doctor by name.`,
       `Recognition is left out of the table: training, credentials and awards come up in ${pct(reason("credentials").share)} of mentions. Dr. El Chaar’s Manhattan Magazine Top Doctor 2025 is a different list from the New York magazine list ChatGPT searched (${NYMAG} times).`,
       "After What gets a practice named come 2 breakouts: the practice websites ChatGPT cites, with what to build into nycdentalsmiles.com, and the site work so far, whose internal box lists what is still open.",
     ],

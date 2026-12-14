@@ -338,6 +338,7 @@ a { color: inherit; }
 .gv-p .cc-c.gr:hover::after, .gv-p .cc-c.gr:focus-visible::after { left: auto; right: 0; transform: none; }
 .gv-x { margin-left: 28px; font-size: 12px; }
 .gv-n { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.gv-h { font-size: 15px; font-weight: 800; color: var(--ink); margin: 26px 0 8px; padding-top: 18px; border-top: 1px solid var(--rule-soft); }
 @media (max-width: 560px) { .gv-x span { font-size: 0; } .gv-x span::first-letter { font-size: 12px; } }
 
 /* ---------- 05 in its words ---------- */
@@ -1516,8 +1517,10 @@ function GptVisits() {
         </div>
       </div>
       <div className="cc-x gv-x" style={{ ["--n" as string]: n } as React.CSSProperties} aria-hidden="true">{V.months.map((x) => <span key={x.m}>{name(x.m).slice(0, 3)}</span>)}</div>
-      <p className="gv-n">{V.note}</p>
       <TableView label={V.title} head={["Month", "Visits"]} rows={[...V.months.map((x) => [`${name(x.m)} 2026`, x.v] as (string | number)[]), ["2026", V.months.reduce((a, x) => a + x.v, 0)]]} />
+      <h4 className="gv-h">{V.landedTitle}</h4>
+      <RankBars max={Math.max(...V.landed.map((x) => x.v))} wide rows={V.landed.map((x) => ({ k: x.k, sub: "sub" in x ? x.sub : undefined, v: x.v, main: String(x.v), other: "other" in x ? x.other : false }))} />
+      <p className="gv-n">{V.note}</p>
     </div>
   );
 }
