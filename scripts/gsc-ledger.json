@@ -236,7 +236,17 @@
       "usPosition": 52.89,
       "usClicks": 50,
       "usImpressions": 3695,
-      "source": "gsc-pull 2026-12-07T15:17:12.686Z"
+      "source": "gsc-pull 2026-12-07T15:17:12.686Z",
+      "restated": "gsc-pull 2026-12-14T13:59:01.847Z"
+    },
+    "2026-12-07": {
+      "clicks": 49,
+      "impressions": 5504,
+      "ctr": 0.89,
+      "usPosition": 51.33,
+      "usClicks": 45,
+      "usImpressions": 4219,
+      "source": "gsc-pull 2026-12-14T13:59:01.847Z"
     }
   }
 }
