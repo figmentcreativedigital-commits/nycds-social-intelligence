@@ -107,6 +107,14 @@
      booking-request outcomes stay internal. Murray Hill's booking form keeps
      no record of its own (emails only); its count for the year is pending.
      Files: claude/nycds/weave-2026-12-11/ in the project.
+     BY DOCTOR (Walter, Dec 14: "add what you can and where it makes sense"):
+     completed and new-patient appointments by provider, Weave Appointment
+     Analytics (past appointments, provider filter), read Dec 14; every
+     window's total matches the Dec 11 figures (1,645 / 80, 3,310 / 149,
+     6,870 / 301). Bars beside the Calls and texts chapter (APPT_DOC_BARS).
+     Booking link clicks cannot be split by doctor: the Book with Dr. buttons
+     use each office's link (see BOOKING_INTERNAL). Doctor-page search clicks
+     stay internal, as Google lists only part of search by page.
 
    GOOGLE REVIEWS (Walter, Dec 11: "the widget on the NYCDS homepage is the
      authoritative place to get the total number of reviews") — the total and
@@ -370,7 +378,7 @@ const NUMBERS: Record<WinId, Row[]> = {
       noteInternal: `Weave reviews analytics: Lenox Hill 453, Plaza District 249, Upper East Side 168; 43 clicked (4.9%). Messaging analytics counts 881 review-request texts. Recorded from July 2026 like calls and texts, so the 6 and 12-month views give July to November on the chapter card: ${INV_INT_JN}` },
     { group: "Appointments", k: "New-patient appointments completed", v: "80", na: "Not compared: records changed in July 2026",
       note: `${NEWPT_DEF} ${APPT_NOT}`,
-      noteInternal: `${NEWPT_INT} 80 is 4.9% of the 1,645 completed.` },
+      noteInternal: `${NEWPT_INT} 80 is 4.9% of the 1,645 completed. By provider (read December 14): Dr. Elchami 30, Dr. Chesner 8, Dr. Kapparova 8, Dr. Tamay 5, Dr. Koo Min Chee 5, Dr. Farahani 3, other providers 21.` },
     { group: "Facebook", k: "Views a day", v: "26.3", prior: "37.9", c: "−30.6%",
       note: `Times the page’s content was seen, a day: 2,393 in all from September to November. The period before is June 1 to 21 and August, as ${FB_OUT}`,
       noteInternal: `${FB_INT} 2,393 over 91 days against 1,970 over 52 days (June 1–21 600, August 1,370). With the stretch, June – August read 22,021.` },
@@ -438,7 +446,7 @@ const NUMBERS: Record<WinId, Row[]> = {
       noteInternal: "Weave’s review history accounts for Lenox Hill 60 of 60 and Plaza District 305 of 308; the homepage widget’s feed (5-star reviews with text) has none from July 2025 to May 2026 either, and Murray Hill’s listing has 3 from July 2026 and 4 from about 3 years ago, so the December to May zero holds. The year before had a run at Lenox Hill: 35 from March to June 2025." },
     { group: "Appointments", k: "New-patient appointments completed", v: "149", na: "Not compared: records changed in July 2026",
       note: `${NEWPT_DEF} ${APPT_NOT}`,
-      noteInternal: `${NEWPT_INT} 149 is 4.5% of the 3,310 completed.` },
+      noteInternal: `${NEWPT_INT} 149 is 4.5% of the 3,310 completed. By provider (read December 14): Dr. Elchami 51, Dr. Chesner 17, Dr. Koo Min Chee 12, Dr. Kapparova 11, Dr. Tamay 9, Dr. Farahani 4, other providers 45.` },
     { group: "Facebook", k: "Views a day", v: "30.5", prior: "25.9", c: "+17.6%",
       note: `Times the page’s content was seen, a day: 4,363 in all from June to November. ${FB_OUT}`,
       noteInternal: `${FB_INT} 4,363 over 143 days against 4,720 over 182 days. With the stretch, June – November read 24,414.` },
@@ -484,7 +492,7 @@ const NUMBERS: Record<WinId, Row[]> = {
       noteInternal: "The year before (December 2024 – November 2025) had 42 on these 3 listings: Lenox Hill 35 from March to June 2025, Plaza District 7, Murray Hill none (Weave’s Upper East Side listing, which the homepage widget does not show, had 5 more). Not compared, as the 12-month view compares nothing this edition; the client view gives the year on its own." },
     { group: "Appointments", k: "New-patient appointments completed", v: "301", na: "Not compared: records changed in July 2026",
       note: `${NEWPT_DEF} ${APPT_NOT}`,
-      noteInternal: `${NEWPT_INT} 301 is 4.4% of the 6,870 completed.` },
+      noteInternal: `${NEWPT_INT} 301 is 4.4% of the 6,870 completed. By provider (read December 14): Dr. Elchami 86, Dr. Chesner 38, Dr. Koo Min Chee 24, Dr. Tamay 18, Dr. Kapparova 18, Dr. Farahani 6, Dr. Eisdorfer 3, Dr. Giraldo 2, other providers 106.` },
     { group: "Facebook", k: "Views", v: "9,083", na: "June 22 – July 31, 2026 left out",
       note: `Times the page’s content was seen over the year, 28 a day. ${FB_OUT}`,
       noteInternal: `${FB_INT} 9,083 over 325 days. With the stretch, the year read 29,134.` },
@@ -667,6 +675,7 @@ const SEARCH_TABLE = {
 };
 
 const SEARCH_INTERNAL = [
+  "Doctor pages by doctor, US, on Google’s listed page rows only (old /dr-… and new /doctors/dr-… addresses together), clicks from appearances. September – November: Dr. Chesner 10 from 203, Dr. Giraldo 4 from 46, Dr. Kapparova 3 from 63, Dr. Tamay 1 from 27, Dr. Farahani 1 from 13, Dr. Elchami 0 from 100, Dr. El Chaar 0 from 4, Dr. Koo Min Chee 0 from 4. June – November: Dr. Chesner 29 from 493, Dr. Giraldo 10 from 157, Dr. Farahani 5 from 47, Dr. Kapparova 4 from 80, Dr. Tamay 1 from 62, Dr. Elchami 0 from 179, Dr. Eisdorfer 0 from 16, Dr. El Chaar 0 from 4, Dr. Koo Min Chee 0 from 4. 12 months: Dr. Chesner 76 from 1,013 and Dr. Giraldo 10 from 188; the others as for June – November. Kept out of the client text with the other page figures.",
   "Google lists only part of US search by page: 163 of 539 US clicks for September to November, 813 of 2,798 over the 12 months. So the client text gives no page figures. On the listed rows, doctor pages took 19 clicks from 460 appearances (4.1%) against 30 from 582 (5.2%) at 3 months, and 49 from 1,042 (4.7%) against 47 from 551 (8.5%) at 6 months. The homepage took 105 of the 163 listed clicks; Locations 18, Meet Our Dentists 11, Dr. Chesner 10 (5 at each address), Services 7.",
   "The general searches: in June, 8 queries such as “dentist nyc”, “dentists in new york” and “dentist office new york ny” each drew between 1,123 and 1,411 appearances at average positions of 32 to 61, with no clicks. Listed queries beyond position 20 carried 19,951 of June’s 23,148 listed appearances. Clicks on queries at position 10 or better also eased, 234 (June to August) to 149 (September to November).",
   "Website (GA4): new visitors stop on September 30, 2026. October reads 14 US new visitors (23 all countries) on 323 sessions, 126 with no source; November 6 (12) on 218, 97 with no source. Every view ends in November, so the website is out of all 3. Through September, US visits from Google ran 290 (June), 249, 231 and 200; US new visitors 326, 451, 339 and 245. Johana switched the consent banner to WPConsent on December 8; website measures return once a full window is clean.",
@@ -714,6 +723,44 @@ const TOP_QUERIES: Record<WinId, { rows: Query[]; note: string }> = {
     { q: "dr farahani dentist", clicks: 18, appearances: 89 },
   ], note: "Each names the practice or one of its doctors. Google lists a search on its own only when enough people make it, and the listed searches account for 801 of the period’s 2,798 clicks." },
 };
+
+/* Appointments by doctor (Dec 14). Weave Appointment Analytics, past
+   appointments filtered by provider, Lenox Hill, Plaza District and Upper East
+   Side, read December 14, 2026 (aggregates only). `all` is completed
+   appointments and `np` those for new patients. Shown: the 5 doctors who work
+   at those 3 offices. Left out of the bars and given in the notes: other
+   providers on the schedule (hygienists and team columns), and other doctors:
+   Dr. Farahani and Dr. El Chaar (mostly Murray Hill, which is not on Weave),
+   Dr. Castillo, and Dr. Giraldo and Dr. Eisdorfer, who retired in 2026. */
+type DocAppt = { all: number; np: number };
+const APPT_DOC: Record<WinId, { period: string; total: DocAppt; docs: [string, DocAppt][]; otherDocs: DocAppt; others: DocAppt }> = {
+  "3m": { period: "September – November 2026", total: { all: 1645, np: 80 },
+    docs: [["Dr. Chesner", { all: 264, np: 8 }], ["Dr. Tamay", { all: 162, np: 5 }], ["Dr. Elchami", { all: 144, np: 30 }], ["Dr. Koo Min Chee", { all: 112, np: 5 }], ["Dr. Kapparova", { all: 36, np: 8 }]],
+    // Dr. Farahani 6 (3 new), Dr. El Chaar 1; Dr. Castillo, Dr. Giraldo and Dr. Eisdorfer 0.
+    otherDocs: { all: 7, np: 3 }, others: { all: 920, np: 21 } },
+  "6m": { period: "June – November 2026", total: { all: 3310, np: 149 },
+    docs: [["Dr. Chesner", { all: 517, np: 17 }], ["Dr. Tamay", { all: 293, np: 9 }], ["Dr. Elchami", { all: 270, np: 51 }], ["Dr. Koo Min Chee", { all: 239, np: 12 }], ["Dr. Kapparova", { all: 85, np: 11 }]],
+    // Dr. Giraldo 24, Dr. Farahani 13 (4 new), Dr. Castillo 8, Dr. Eisdorfer 2, Dr. El Chaar 1.
+    otherDocs: { all: 48, np: 4 }, others: { all: 1858, np: 45 } },
+  "12m": { period: "December 2025 – November 2026", total: { all: 6870, np: 301 },
+    docs: [["Dr. Chesner", { all: 1013, np: 38 }], ["Dr. Elchami", { all: 535, np: 86 }], ["Dr. Tamay", { all: 480, np: 18 }], ["Dr. Koo Min Chee", { all: 440, np: 24 }], ["Dr. Kapparova", { all: 181, np: 18 }]],
+    // Dr. Giraldo 266 (2 new), Dr. Eisdorfer 69 (3 new), Dr. Castillo 47, Dr. Farahani 25 (6 new), Dr. El Chaar 2.
+    otherDocs: { all: 409, np: 11 }, others: { all: 3812, np: 106 } },
+};
+export const APPT_DOC_CHECK = APPT_DOC; // read by the render check (sums)
+const pctOf = (v: number, of: number) => `${Math.round((v / of) * 100)}%`;
+const APPT_MH = "Murray Hill is not included, so Dr. Farahani’s and Dr. El Chaar’s appointments there are not counted.";
+const APPT_DOC_BARS: Record<WinId, Bars[]> = Object.fromEntries((["3m", "6m", "12m"] as WinId[]).map((w) => {
+  const d = APPT_DOC[w];
+  return [w, [
+    { title: "Appointments completed, by doctor", period: d.period,
+      rows: d.docs.map(([k, v]) => ({ k, v: v.all, tail: pctOf(v.all, d.total.all) })),
+      note: `Share of the ${d.total.all.toLocaleString("en-US")} appointments completed at ${LOC3}. Other providers on the schedule, such as the hygienists, completed ${d.others.all.toLocaleString("en-US")}, and other doctors ${d.otherDocs.all}. ${APPT_MH}` },
+    { title: "New-patient appointments, by doctor", period: d.period,
+      rows: [...d.docs].sort((a, b) => b[1].np - a[1].np).map(([k, v]) => ({ k, v: v.np, tail: pctOf(v.np, d.total.np) })),
+      note: `Share of the ${d.total.np} completed appointments for patients new to the practice. Other providers on the schedule, such as the hygienists, completed ${d.others.np}, and other doctors ${d.otherDocs.np}.` },
+  ]];
+})) as Record<WinId, Bars[]>;
 
 /* --------------------------------------------------------------- CHAPTERS */
 /* The story, in the order people meet the practice: seen on Instagram, found
@@ -964,18 +1011,19 @@ const CHAPTERS: Chapter[] = [
   { id: "phone", n: "08", step: "Answered", title: "Calls and texts",
     text: {
       "3m": { h: "The team answered 2,684 calls over the 3 months.",
-        b: `Patients also sent 4,263 texts, and the practice sent 3,571 appointment reminders. Patients completed 1,645 appointments at ${LOC3}, 80 of them for new patients. Calls and texts are recorded from July 2026, when the practice’s phone and texting system began.` },
+        b: `Patients also sent 4,263 texts, and the practice sent 3,571 appointment reminders. Patients completed 1,645 appointments at ${LOC3}, 80 of them for new patients. Among the doctors, Dr. Chesner completed the most, 264, and Dr. Elchami the most for new patients, 30. Calls and texts are recorded from July 2026, when the practice’s phone and texting system began.` },
       "6m": { h: "3,928 calls answered since the phone and texting system began in July.",
-        b: `From July to November patients sent 5,566 texts, and the practice sent 4,665 appointment reminders. Patients completed 3,310 appointments at ${LOC3} over the 6 months, 149 of them for new patients.` },
+        b: `From July to November patients sent 5,566 texts, and the practice sent 4,665 appointment reminders. Patients completed 3,310 appointments at ${LOC3} over the 6 months, 149 of them for new patients. Among the doctors, Dr. Chesner completed the most, 517, and Dr. Elchami the most for new patients, 51.` },
       "12m": { h: "Patients completed 6,870 appointments over the year, 301 of them for new patients.",
-        b: `They were at ${LOC3}. The practice’s phone and texting system began in July 2026. From July to November the team answered 3,928 calls, patients sent 5,566 texts, and the practice sent 4,665 appointment reminders.` },
+        b: `They were at ${LOC3}. Among the doctors, Dr. Chesner completed the most, 1,013, and Dr. Elchami the most for new patients, 86. The practice’s phone and texting system began in July 2026. From July to November the team answered 3,928 calls, patients sent 5,566 texts, and the practice sent 4,665 appointment reminders.` },
     },
     cards: {
       "3m": [card("3m", "Phone and text", "Calls answered"), card("3m", "Phone and text", "Texts from patients"), card("3m", "Appointments", "Appointments completed"), card("3m", "Appointments", "New-patient appointments completed", "For new patients")],
       "6m": [SINCE_JULY_CALLS, SINCE_JULY_TEXTS, card("6m", "Appointments", "Appointments completed"), card("6m", "Appointments", "New-patient appointments completed", "For new patients")],
       "12m": [card("12m", "Appointments", "Appointments completed"), card("12m", "Appointments", "New-patient appointments completed", "For new patients"), SINCE_JULY_CALLS, SINCE_JULY_TEXTS],
     },
-    charts: [CHART("c-calls"), CHART("c-texts")] },
+    charts: [CHART("c-calls"), CHART("c-texts")],
+    bars: APPT_DOC_BARS },
   { id: "reviews", n: "09", step: "Recommended", title: "Google reviews",
     text: {
       "3m": { h: "15 new Google reviews, up from 13 for June to August.",
@@ -992,6 +1040,7 @@ const CHAPTERS: Chapter[] = [
 
 /* Internal paragraphs under the booking chapter (Weave requests, Murray Hill's form). */
 const BOOKING_INTERNAL = [
+  "Booking by doctor (checked December 14): not available. The Book with Dr. buttons on the doctor pages (live November 30) use each office’s booking link, for example Dr. Chesner’s use /lenoxhill-booking-weave, the Lenox Hill link, so Short.io counts them under the office. Weave’s Request History has no provider column, and GA4 has undercounted since September 30. The chapter instead shows completed appointments by doctor from Weave, beside Calls and texts. For next year, Walter’s call: a short link per doctor’s button, or a GA4 event that records the doctor. Notes: claude/booking-by-doctor-2026-12-14.md.",
   "Online booking requests (Weave Request History, read December 11; counts only): 15 in all, for appointments from September 2 to December 16, against 497 clicks on the 4 Weave booking links from September to November (Lenox Hill 151, Plaza District 139, Upper East Side 125, all locations 82). Lenox Hill 8: 4 accepted, 3 dismissed, 1 rejected. Plaza District 6: all dismissed, on December 1–2. Upper East Side 1: pending since its October 27 appointment date, never reviewed. Weave records no source for any of them.",
   "The Upper East Side and all-locations links open Weave booking id 646d6584…, which is the practice’s Weave organization (the page where a patient picks a location), not a missing location. That answers the December 9 question.",
   "Murray Hill’s booking form (the site’s booking page and popup, nyc-dental-smiles-booking on Vercel) keeps no record: each request is an email through Resend to appointments@nycdentalsmile.com. Resend keeps 30 days (1 request, November 13, and no sends at all since) and Vercel 24 hours, so the year can only be counted from that inbox, which is not in Walter’s Gmail (searched December 11). Left out of the client view (Walter, December 11: “the things you can’t answer, leave out”). For scale, the Murray Hill booking link drew 122 clicks from September to November, and clicks that open the popup on the site never reach the link. 2 parts of the form can drop a real request while showing success: the hidden website field (a password manager could fill it) and the 3-second timing check, which compares the visitor’s clock with the server’s.",
@@ -1240,7 +1289,7 @@ const SOURCES: Record<string, string> = {
   website: "Google Analytics. Read December 7, 2026.",
   booking: "Short.io, which counts clicks on each office’s booking link. Since September 8, the links for Lenox Hill, Plaza District and the Upper East Side open Weave online booking. Read December 7, 2026.",
   email: "Constant Contact. Read December 9, 2026.",
-  phone: "Weave, the practice’s phone, texting and scheduling system. Read December 11, 2026.",
+  phone: "Weave, the practice’s phone, texting and scheduling system. Read December 11, 2026, and by doctor on December 14.",
   reviews: "Google, through the homepage reviews widget (Elfsight) and Weave. Read December 11, 2026.",
   ads: "Facebook and Instagram Ads Manager, each campaign’s results. Read December 11, 2026, and the December offer again on December 14.",
   work: "Figment Creative’s project records.",
