@@ -444,7 +444,7 @@ export const AI = {
     b: "ChatGPT finds the details it repeats on practice websites that state them plainly, and in the listings it checks.",
     pts: [
       "nycdentalsmiles.com describes the neighborhood, treatments, technology, specialists and the in-house lab",
-      `ChatGPT sent ${GPT_VISITS} visits to nycdentalsmiles.com in 2026`,
+      `ChatGPT sent ${GPT_VISITS} visits to nycdentalsmiles.com in 2026, from conversations beyond the 5 questions tracked here`,
     ],
     cards: [] as { k: string; v: string; c: string }[],
     table: {
